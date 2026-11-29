@@ -2511,6 +2511,16 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .hail-inl.is-list .hi-num input{font-size:20px;letter-spacing:-.01em}
 .hail-inl .hi-num small{white-space:normal;line-height:1.35}
 .hi-add{display:block;margin:10px auto 0;padding:6px 10px;border:0;background:transparent;color:var(--hail);font:600 13px inherit;font-family:inherit;cursor:pointer}
+
+/* ---------- Fareo 16.21 · Cash payer inline suggestion ---------- */
+.gh-wrap{position:relative;min-width:0}
+.gh-wrap>input{width:100%}
+.gh{position:absolute;inset:0;display:none;align-items:center;white-space:pre;overflow:hidden;pointer-events:none;box-sizing:border-box}
+.gh.on{display:flex}
+.gh-t{color:transparent}
+.gh-r{background:color-mix(in srgb,var(--accent) 26%,transparent);color:var(--head);border-radius:3px;padding:1px 0}
+.gh-k{margin-left:6px;font:700 9px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--bd2);border-radius:5px;padding:2px 4px;flex:none}
+.gh-wrap>input.gh-pop{animation:hiBump .28s var(--ease)}
 </style>
 </head>
 <body>
@@ -3646,8 +3656,12 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.20';
+var APP_VERSION='16.21';
 var CHANGELOG=[
+  {v:'16.21',date:'November 29, 2026',notes:[
+    ['UI/UX','Cash fares: no more dropdown for payer names. As you type, the rest of a name you\u2019ve used before shows highlighted in the box \u2014 press space to fill it in. Backspace straight after puts back what you typed plus the space, so you can carry on with a different name.'],
+    ['UI/UX','It suggests the name you use most (most recent if tied). Tab, Enter or \u2192 also accept on a keyboard; keep typing to ignore it.'],
+  ]},
   {v:'16.20',date:'November 28, 2026',notes:[
     ['UI/UX','Levy for several EOS is now one field: type the numbers with commas between them (e.g. 3, 2, 1) and Fareo adds them up \u2014 it shows 3 + 2 + 1 = 6 trips and the levy under the box. The per-EOS rows are gone.'],
     ['UI/UX','No comma on your keypad? Tap \u201c+ Another EOS\u201d to add one, or use the dot or a space in hail-trip mode. In dollar mode EFTPOS typing still works: 360 , 240 gives 3.60, 2.40 = $6.00.'],
@@ -5525,7 +5539,7 @@ function rowInputs(){
   var LA=settings.autocomplete?' list="nameList"':'';
   $('#eosRows').innerHTML=draft.eos.map(function(v,i){return '<div class="two" style="grid-template-columns:1fr 34px"><input type="number" min="0" inputmode="decimal" data-eos="'+i+'" value="'+esc(v||'')+'" placeholder="EOS '+(i+1)+'"><button class="x" data-deos="'+i+'">&times;</button></div>'}).join('');
   var hailEl=$('#hail');if(hailEl)hailEl.value=draft.hail==null||draft.hail===''?'':draft.hail;
-  $('#cashRows').innerHTML=draft.cash.map(function(r,i){return '<div class="mini"><input data-cn="'+i+'"'+LA+' value="'+esc(r.name||'')+'" placeholder="Payer"><input type="number" min="0" inputmode="decimal" data-ca="'+i+'" value="'+esc(r.amount||'')+'" placeholder="Amount"><button class="x" data-dc="'+i+'">&times;</button></div>'}).join('');
+  $('#cashRows').innerHTML=draft.cash.map(function(r,i){return '<div class="mini"><div class="gh-wrap"><input data-cn="'+i+'" autocomplete="off" autocapitalize="words" spellcheck="false" value="'+esc(r.name||'')+'" placeholder="Payer"><span class="gh" aria-hidden="true"><span class="gh-t"></span><mark class="gh-r"></mark><i class="gh-k">space</i></span></div><input type="number" min="0" inputmode="decimal" data-ca="'+i+'" value="'+esc(r.amount||'')+'" placeholder="Amount"><button class="x" data-dc="'+i+'">&times;</button></div>'}).join('');
   $('#squareRows').innerHTML=draft.square.map(function(r,i){return '<div class="mini"><input data-sn="'+i+'"'+LA+' value="'+esc(r.name||'')+'" placeholder="Payer"><input type="number" min="0" inputmode="decimal" data-sa="'+i+'" value="'+esc(r.amount||'')+'" placeholder="Amount"><button class="x" data-ds="'+i+'">&times;</button></div>'}).join('');
   renderAcctRows();
   /* Custom pay-type cards — each is its own reorderable field (order only; maths unchanged) */
@@ -6111,6 +6125,48 @@ function runStep(k,d){runMigrate();var key=k==='am'?'runsAM':'runsPM',n=Math.max
   if(i){i.classList.remove('bump');void i.offsetWidth;i.classList.add('bump')}}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rpstep]');if(!b)return;var k=b.dataset.rpstep.split(':');runStep(k[0],Number(k[1]));sfx('tap')});
 $$('.rp-in').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(this.id==='runAM'){var p=$('#runPM');if(p)p.focus()}else this.blur()}})});
+
+/* ---------- Cash payer names: inline highlighted suggestion, space accepts ----------
+   No dropdown. As you type, the rest of the best previous name shows highlighted in
+   the box; space fills it in (backspace straight after gives back your text + the space). */
+var ghState={el:null,sug:null,typed:'',undo:null};
+function ghNames(){var R={};
+  entries.forEach(function(e){var c=(e.snap&&e.snap.cash)||[];c.forEach(function(r){var n=String(r&&r.name||'').trim();if(!n)return;var k=n.toLowerCase(),o=R[k]||(R[k]={n:n,c:0,last:''});o.c++;if(String(e.date)>=o.last){o.last=String(e.date);o.n=n}})});
+  (draft.cash||[]).forEach(function(r){var n=String(r&&r.name||'').trim();if(n){var k=n.toLowerCase();if(!R[k])R[k]={n:n,c:0,last:''}}});
+  (names||[]).forEach(function(n){n=String(n||'').trim();var k=n.toLowerCase();if(k&&!R[k])R[k]={n:n,c:0,last:''}});
+  return R}
+var ghCache=null;
+function ghSuggest(typed){if(!settings.autocomplete)return null;var t=String(typed||'');if(!t.trim())return null;
+  var lt=t.toLowerCase(),R=ghCache||(ghCache=ghNames()),best=null;
+  for(var k in R){if(k.length>lt.length&&k.indexOf(lt)===0){var o=R[k];if(!best||o.c>best.c||(o.c===best.c&&o.last>best.last))best=o}}
+  return best?best.n:null}
+function ghPaint(el){var w=el.parentNode,g=w&&w.querySelector('.gh');if(!g)return;
+  var sug=document.activeElement===el?ghSuggest(el.value):null,atEnd=el.selectionStart==null||el.selectionStart===el.value.length;
+  if(!sug||!atEnd||el.scrollWidth>el.clientWidth+1){g.classList.remove('on');if(ghState.el===el)ghState.sug=null;return}
+  var cs=getComputedStyle(el);g.style.font=cs.font;g.style.letterSpacing=cs.letterSpacing;
+  g.style.paddingLeft=(parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth))+'px';g.style.paddingRight=(parseFloat(cs.paddingRight)+parseFloat(cs.borderRightWidth))+'px';
+  g.querySelector('.gh-t').textContent=el.value;g.querySelector('.gh-r').textContent=sug.slice(el.value.length);
+  g.classList.add('on');ghState.el=el;ghState.sug=sug;ghState.typed=el.value}
+function ghAccept(el){if(!ghState.sug||ghState.el!==el)return false;var typed=el.value,full=ghState.sug;
+  el.value=full;try{el.setSelectionRange(full.length,full.length)}catch(_){}
+  ghState.undo={el:el,typed:typed,full:full};ghState.sug=null;
+  el.dispatchEvent(new Event('input',{bubbles:true}));var g=el.parentNode.querySelector('.gh');if(g)g.classList.remove('on');
+  el.classList.remove('gh-pop');void el.offsetWidth;el.classList.add('gh-pop');buzz(6);return true}
+function isGhInput(el){return el&&el.tagName==='INPUT'&&el.dataset&&el.dataset.cn!=null}
+document.addEventListener('focusin',function(e){if(isGhInput(e.target)){ghCache=null;ghState.undo=null;ghPaint(e.target)}});
+document.addEventListener('focusout',function(e){if(isGhInput(e.target)){var g=e.target.parentNode.querySelector('.gh');if(g)g.classList.remove('on');ghState.sug=null}});
+document.addEventListener('beforeinput',function(e){var el=e.target;if(!isGhInput(el))return;
+  if(e.inputType==='insertText'&&e.data===' '&&ghState.el===el&&ghState.sug&&el.value===ghState.typed){e.preventDefault();ghAccept(el);return}
+  if(e.inputType==='deleteContentBackward'&&ghState.undo&&ghState.undo.el===el&&el.value===ghState.undo.full){e.preventDefault();var u=ghState.undo;ghState.undo=null;
+    el.value=u.typed+' ';ghState.typed=el.value;ghState.el=el;ghState.sug=null;el.dispatchEvent(new Event('input',{bubbles:true}));ghState.sug=null;var g=el.parentNode.querySelector('.gh');if(g)g.classList.remove('on');return}
+  if(e.inputType!=='deleteContentBackward')ghState.undo=null},true);
+/* Keyboards that won't let us cancel the space: catch it right after it lands. */
+document.addEventListener('input',function(e){var el=e.target;if(!isGhInput(el))return;
+  if(ghState.el===el&&ghState.sug&&el.value===ghState.typed+' '){el.value=ghState.typed;ghAccept(el);return}
+  ghPaint(el)},true);
+document.addEventListener('keydown',function(e){var el=e.target;if(!isGhInput(el))return;
+  if((e.key==='Tab'||e.key==='ArrowRight'||e.key==='Enter')&&ghState.el===el&&ghState.sug&&el.value===ghState.typed&&(el.selectionStart===el.value.length)){if(ghAccept(el)&&e.key!=='Enter')e.preventDefault()}},true);
+document.addEventListener('selectionchange',function(){var el=document.activeElement;if(isGhInput(el))ghPaint(el)});
 function nextStep(){
   if(curSub===1){
     if(dateGateFail())return;
