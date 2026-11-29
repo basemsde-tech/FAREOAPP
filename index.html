@@ -2521,9 +2521,50 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .gh-r{background:color-mix(in srgb,var(--accent) 26%,transparent);color:var(--head);border-radius:3px;padding:1px 0}
 .gh-k{margin-left:6px;font:700 9px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--bd2);border-radius:5px;padding:2px 4px;flex:none}
 .gh-wrap>input.gh-pop{animation:hiBump .28s var(--ease)}
+
+/* ---------- Fareo 16.22 · Loading & progress ---------- */
+#boot{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;background:var(--bg,#0B0D10);transition:opacity .35s ease}
+#boot.out{opacity:0;pointer-events:none}
+.bt-card{text-align:center;color:var(--head,#F2F4F7)}
+.bt-logo{position:relative;width:92px;height:92px;margin:0 auto 14px;display:grid;place-items:center}
+.bt-logo::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid color-mix(in srgb,var(--accent,#B8F23F) 22%,transparent);border-top-color:var(--accent,#B8F23F);animation:spin .9s linear infinite}
+.bt-logo img{width:62px;height:62px;border-radius:18px;animation:btPulse 1.6s ease-in-out infinite}
+@keyframes btPulse{50%{transform:scale(.94)}}
+.bt-card b{display:block;font-size:21px;letter-spacing:.02em}
+.bt-card small{display:block;margin-top:5px;font:600 12px var(--mono,ui-monospace,monospace);color:var(--mut,#98A2B3)}
+.bt-bar{width:120px;height:3px;margin:14px auto 0;border-radius:3px;background:color-mix(in srgb,var(--accent,#B8F23F) 18%,transparent);overflow:hidden;position:relative}
+.bt-bar i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:3px;background:var(--accent,#B8F23F);animation:bbSlide 1.1s ease-in-out infinite}
+#busyBar{position:fixed;top:0;left:0;right:0;height:3px;z-index:10040;pointer-events:none;opacity:0;transition:opacity .2s;overflow:hidden}
+#busyBar.on{opacity:1}
+#busyBar::before{content:"";position:absolute;top:0;bottom:0;left:-35%;width:35%;border-radius:0 3px 3px 0;background:linear-gradient(90deg,transparent,var(--accent));animation:bbSlide 1s cubic-bezier(.4,0,.2,1) infinite}
+#busyBar.fin::before{animation:none;left:0;width:100%;background:var(--accent);transition:width .3s}
+@keyframes bbSlide{from{left:-40%}to{left:105%}}
+#busyPill{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-16px);opacity:0;z-index:10039;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);padding:9px 15px 9px 11px;border-radius:999px;background:var(--card);border:1px solid var(--bd2);box-shadow:var(--shadow);font:600 12.5px/1.2 inherit;font-family:inherit;color:var(--head);pointer-events:none;transition:opacity .2s,transform .28s var(--ease)}
+#busyPill.on{opacity:1;transform:translate(-50%,0)}
+#busyPill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-spin{width:15px;height:15px;flex:none;border-radius:50%;border:2px solid var(--accent);border-top-color:transparent;animation:spin .7s linear infinite}
+.is-busy{position:relative;pointer-events:none}
+.is-busy::after{content:"";position:absolute;right:12px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite;opacity:.9}
+.ex.is-busy>span,.btn.is-busy{opacity:.7}
+.screen[data-tab="reports"].is-calc>.card{position:relative;overflow:hidden}
+.screen[data-tab="reports"].is-calc>.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--head) 8%,transparent) 50%,transparent 70%);background-size:220% 100%;animation:shimmer .9s linear infinite}
+.screen[data-tab="reports"].is-calc .tally,.screen[data-tab="reports"].is-calc .ov-hero b,.screen[data-tab="reports"].is-calc .te-hero-t b{opacity:.4;transition:opacity .15s}
+.upd-flow.msg .uf-msg{display:block;animation:riseIn .4s var(--ease) both}
+.uf-mi{width:96px;height:96px;margin:0 auto 14px}
+.uf-mi svg{width:100%;height:100%}
+.uf-mi circle{fill:var(--accent-dim);stroke:var(--accent);stroke-width:4;stroke-dasharray:327;stroke-dashoffset:327;animation:draw .5s var(--ease) forwards}
+.uf-mi path{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:draw .35s var(--ease) .4s forwards}
+.uf-mi.warn circle{fill:color-mix(in srgb,#F0B44C 14%,transparent);stroke:#F0B44C}
+.uf-mi.warn path{stroke:#F0B44C}
+.uf-msg .btn[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#busyBar::before,.bt-bar i{animation-duration:2.4s}.screen[data-tab="reports"].is-calc>.card::after{animation:none}}
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><div class="bt-card"><div class="bt-logo"><img src="icon-192-v100.png" alt=""></div><b>Fareo</b><small id="bootMsg">Loading your shifts&hellip;</small><div class="bt-bar"><i></i></div></div></div>
+<script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.classList.add('out')},5000)</script>
+<div id="busyBar" aria-hidden="true"></div>
+<div id="busyPill" role="status" aria-live="polite"><i class="bp-spin" aria-hidden="true"></i><span id="busyLbl">Working&hellip;</span></div>
 <main class="app">
   <div class="top">
     <div class="top-l">
@@ -3449,6 +3490,13 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       <p class="uf-sub" id="ufSub">Your shifts and clients stay on this phone.</p>
       <ol class="uf-steps" id="ufSteps"><li>Fetching the new build</li><li>Installing</li><li>Restarting</li></ol>
     </div>
+    <div class="uf-stage uf-msg">
+      <div class="uf-mi" id="ufMi"></div>
+      <b class="uf-title" id="ufMTitle">You&rsquo;re up to date</b>
+      <p class="uf-sub" id="ufMSub"></p>
+      <button class="btn" id="ufMOk" type="button">Done</button>
+      <button class="btn neutral" id="ufMAlt" type="button" style="margin-top:9px">Refresh anyway</button>
+    </div>
     <div class="uf-stage uf-done">
       <div class="uf-check"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><path d="M38 62l15 15 30-32"/></svg></div>
       <span class="eyebrow">Update complete</span>
@@ -3656,8 +3704,13 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.21';
+var APP_VERSION='16.22';
 var CHANGELOG=[
+  {v:'16.22',date:'November 29, 2026',notes:[
+    ['UI/UX','Smarter updates: Check for updates now checks the live version first. If you\u2019re current it says so straight away (with Refresh anyway); if there\u2019s a new version the progress ring follows the real download, install and restart. No connection? It tells you instead of reloading.'],
+    ['UI/UX','Loading everywhere: a start-up screen while Fareo opens, a thin progress bar at the top, and a small status pill for anything that takes a moment \u2014 building a PDF, CSVs, backups, restoring, preparing photos to share, reading hail from EOS photos and saving shift photos.'],
+    ['UI/UX','Reports: switching range shows a quick shimmer and \u201cCalculating\u2026\u201d while the numbers are worked out, then they count up. Buttons that start a job show a spinner and can\u2019t be double-tapped.'],
+  ]},
   {v:'16.21',date:'November 29, 2026',notes:[
     ['UI/UX','Cash fares: no more dropdown for payer names. As you type, the rest of a name you\u2019ve used before shows highlighted in the box \u2014 press space to fill it in. Backspace straight after puts back what you typed plus the space, so you can carry on with a different name.'],
     ['UI/UX','It suggests the name you use most (most recent if tied). Tab, Enter or \u2192 also accept on a keyboard; keep typing to ignore it.'],
@@ -6167,6 +6220,42 @@ document.addEventListener('input',function(e){var el=e.target;if(!isGhInput(el))
 document.addEventListener('keydown',function(e){var el=e.target;if(!isGhInput(el))return;
   if((e.key==='Tab'||e.key==='ArrowRight'||e.key==='Enter')&&ghState.el===el&&ghState.sug&&el.value===ghState.typed&&(el.selectionStart===el.value.length)){if(ghAccept(el)&&e.key!=='Enter')e.preventDefault()}},true);
 document.addEventListener('selectionchange',function(){var el=document.activeElement;if(isGhInput(el))ghPaint(el)});
+
+/* ---------- Fareo 16.22 · Loading, progress & busy states ----------
+   busyStart(label) → done(): thin progress bar at the top straight away, and a
+   status pill if the work takes longer than a blink. btnBusy() spins a button.
+   nextPaint() lets the screen show the indicator before heavy work starts. */
+function nextPaint(){return new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,0)})})}
+var busyN=0,busyT=null,busyLabels=[];
+function busyStart(label){
+  busyN++;busyLabels.push(label||'Working…');
+  var bar=$('#busyBar'),pill=$('#busyPill');if(bar){bar.classList.remove('fin');bar.classList.add('on')}
+  var l=$('#busyLbl');if(l)l.textContent=busyLabels[busyLabels.length-1];
+  clearTimeout(busyT);busyT=setTimeout(function(){if(busyN>0&&pill)pill.classList.add('on')},260);
+  var ended=false,me=label;
+  return function done(){if(ended)return;ended=true;busyN=Math.max(0,busyN-1);var ix=busyLabels.lastIndexOf(me);if(ix>=0)busyLabels.splice(ix,1);
+    if(busyN>0){if(l)l.textContent=busyLabels[busyLabels.length-1]||'Working…';return}
+    clearTimeout(busyT);if(pill)pill.classList.remove('on');
+    if(bar){bar.classList.add('fin');setTimeout(function(){if(!busyN)bar.classList.remove('on','fin')},380)}}
+}
+function busyLabel(t){var l=$('#busyLbl');if(l&&t)l.textContent=t}
+function btnBusy(b,on){if(!b)return;b.classList.toggle('is-busy',!!on);if(on)b.setAttribute('aria-busy','true');else b.removeAttribute('aria-busy')}
+async function busyRun(label,fn,btn){if(btn&&btn.classList.contains('is-busy'))return;var done=busyStart(label);btnBusy(btn,true);
+  try{await nextPaint();return await fn()}finally{done();btnBusy(btn,false)}}
+/* Wrap an existing button's click handler so it shows a busy state first. */
+function busyWrap(sel,label){var b=$(sel);if(!b||!b.onclick||b._busyWrapped)return;var o=b.onclick;b._busyWrapped=true;
+  b.onclick=function(e){var self=this;return busyRun(label,function(){return o.call(self,e)},self)}}
+/* Reports: shimmer the cards and show "Calculating…" while a new range is worked out. */
+function repCalc(fn){var sc=document.querySelector('.screen[data-tab="reports"]');if(sc)sc.classList.add('is-calc');var done=busyStart('Calculating…'),t0=performance.now();
+  nextPaint().then(function(){try{fn()}finally{setTimeout(function(){if(sc)sc.classList.remove('is-calc');done()},Math.max(0,240-(performance.now()-t0)))}})}
+function busyHookUp(){
+  /* heavy jobs that already exist: give them a visible busy state */
+  if(typeof buildReceiptCollageFile==='function'){var _c=buildReceiptCollageFile;buildReceiptCollageFile=async function(){var d=busyStart('Preparing photos…');try{return await _c.apply(this,arguments)}finally{d()}}}
+  if(typeof ocrHailFromUrl==='function'){var _o=ocrHailFromUrl;ocrHailFromUrl=async function(){var d=busyStart('Reading hail from your EOS photo…');try{return await _o.apply(this,arguments)}finally{d()}}}
+  if(typeof doRestoreBackup==='function'){var _r=doRestoreBackup;doRestoreBackup=function(){var d=busyStart('Restoring your data…');try{var out=_r.apply(this,arguments);if(out&&out.then)return out.finally(d);d();return out}catch(e){d();throw e}}}
+  busyWrap('#csvBtn','Preparing shifts CSV…');busyWrap('#costCsvBtn','Preparing costs CSV…');
+  busyWrap('#exportBtn','Packing your backup…');busyWrap('#shareSummary','Preparing summary…');busyWrap('#shareWeek','Drawing your week…');
+}
 function nextStep(){
   if(curSub===1){
     if(dateGateFail())return;
@@ -6301,6 +6390,7 @@ if($('#rvShare'))$('#rvShare').onclick=function(){var r=getReceipt(rvCurrent);if
    rest are labelled "photo 2 of 3". Every photo keeps entryId so a later
    change of date or rego moves it too. */
 function archiveShiftAttachments(entry,eosList,fuelList,acctList){
+  var _bd=((eosList||[]).length+(fuelList||[]).length+(acctList||[]).length)?busyStart('Saving shift photos\u2026'):null;setTimeout(function(){if(_bd)_bd()},6000);
   var sp=entry.snap||{},rego=entry.rego||'No rego',jobs=[],kinds={eos:0,fuel:0,acct:0};
   var eosPics=(eosList||[]).filter(function(r){return r&&r.file});
   var slips=(sp.eos||[]).map(nn).filter(function(v){return v>0});var eosTot=slips.reduce(function(a,b){return a+b},0)||nn(entry.eos);
@@ -6325,6 +6415,7 @@ function archiveShiftAttachments(entry,eosList,fuelList,acctList){
     if(n<want){toast((want-n)+' shift photo'+(want-n===1?'':'s')+' couldn’t be archived — storage may be full','error');return}
     if(!receiptsOk){storageWarn('shift photos');return}
     var bits=[];if(kinds.eos)bits.push(kinds.eos+' EOS');if(kinds.fuel)bits.push(kinds.fuel+' fuel');if(kinds.acct)bits.push(kinds.acct+' account');
+    if(_bd){_bd();_bd=null}
     toast(bits.join(' + ')+' photo'+(n===1?'':'s')+' archived to '+fmtDayDMY(entry.date),'success');try{renderJarMeta()}catch(_){}
   }).catch(function(){toast('Shift photos couldn’t be archived','error')});
 }
@@ -7077,7 +7168,7 @@ function showPayQuarter(pq){
   repRange.from=iso(pq.from);repRange.to=iso(pq.to);repRange.name='Quarter';
   trackQ=pq.q;
 }
-function openQuarter(){var qs=quartersList(),y=fyStart(new Date());$('#qFy').textContent='FY'+String(y).slice(2)+'-'+String(y+1).slice(2);$('#qGrid').innerHTML=qs.map(function(x){var f=iso(x.f),t=iso(x.t);var on=(repRange.from===f&&repRange.to===t);return '<button class="preset'+(on?' on':'')+'" data-f="'+f+'" data-t="'+t+'"><span>'+x.l+'</span><small>'+x.m+'</small></button>'}).join('');$$('#qGrid .preset').forEach(function(b){b.onclick=function(){repRange.from=b.dataset.f;repRange.to=b.dataset.t;repRange.name='Quarter';renderReports();closeModal('quarterModal')}});showModal('quarterModal')}
+function openQuarter(){var qs=quartersList(),y=fyStart(new Date());$('#qFy').textContent='FY'+String(y).slice(2)+'-'+String(y+1).slice(2);$('#qGrid').innerHTML=qs.map(function(x){var f=iso(x.f),t=iso(x.t);var on=(repRange.from===f&&repRange.to===t);return '<button class="preset'+(on?' on':'')+'" data-f="'+f+'" data-t="'+t+'"><span>'+x.l+'</span><small>'+x.m+'</small></button>'}).join('');$$('#qGrid .preset').forEach(function(b){b.onclick=function(){repRange.from=b.dataset.f;repRange.to=b.dataset.t;repRange.name='Quarter';closeModal('quarterModal');repCalc(renderReports)}});showModal('quarterModal')}
 function setFilter(key){if(key==='custom'){openCustom();return}if(key==='quarter'){openQuarter();return}var r=filterRange(key);repRange.from=r[0];repRange.to=r[1];repRange.name=r[2];renderReports()}
 function openCustom(){$('#repFrom').value=repRange.from||'';$('#repTo').value=repRange.to||'';showModal('rangeModal')}
 function advanceRecur(d,fr){
@@ -7429,12 +7520,13 @@ function printPdfBlob(blob,name){
   setTimeout(function(){try{f.remove()}catch(_){}URL.revokeObjectURL(u)},120000);
 }
 function exportPdf(kind,mode,btn){
-  if(btn){if(btn.classList.contains('busy'))return;btn.classList.add('busy')}
-  function done(){if(btn)btn.classList.remove('busy')}
-  function run(){try{var r=buildReportPdf(kind);if(mode==='print')printPdfBlob(r.blob,r.name);else deliverFile(r.blob,r.name,'Fareo report','PDF ready · '+r.name)}catch(e){toast('Couldn’t build the PDF','error');try{console.error(e)}catch(_){}}done()}
+  if(btn&&btn.classList.contains('is-busy'))return;
+  var end=busyStart(mode==='print'?'Getting your report ready to print\u2026':'Building your PDF\u2026');btnBusy(btn,true);
+  function done(){end();btnBusy(btn,false)}
+  function run(){nextPaint().then(function(){try{var r=buildReportPdf(kind);if(mode==='print')printPdfBlob(r.blob,r.name);else deliverFile(r.blob,r.name,'Fareo report','PDF ready · '+r.name)}catch(e){toast('Couldn’t build the PDF','error');try{console.error(e)}catch(_){}}done()})}
   if(pdfLibReady()){run();return}
-  toast('Preparing PDF…');
-  pdfReady().then(run).catch(function(){done();toast('PDF tools need a connection the first time','error')});
+  busyLabel('Getting PDF tools (first time only)\u2026');
+  pdfReady().then(function(){busyLabel(mode==='print'?'Getting your report ready to print\u2026':'Building your PDF\u2026');run()}).catch(function(){done();toast('PDF tools need a connection the first time','error')});
 }
 function renderExportCard(a){
   var l=$('#exRangeLbl');if(l)l.textContent=(repRange.name||'This range')+' · '+fmtDMY(repRange.from)+' - '+fmtDMY(repRange.to);
@@ -8223,9 +8315,9 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('fold-head')){e.preventDefault();repToggle(e.target.closest('.card').id)}});
 (function(){var orig=renderReports;renderReports=function(){var r=orig.apply(this,arguments);try{repFoldInit();repFoldPeek()}catch(_){}return r}})();
-$$('#filterRow .filt').forEach(function(b){b.onclick=function(){setFilter(b.dataset.k)}});
+$$('#filterRow .filt').forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(k==='quarter'||k==='custom'){setFilter(k);return}$$('#filterRow .filt').forEach(function(x){x.classList.toggle('on',x===b)});repCalc(function(){setFilter(k)})}});
 /* [F10] auto-swap inverted ranges */
-$('#applyCustom').onclick=function(){var f=$('#repFrom').value,t=$('#repTo').value;if(!f||!t){toast('Pick both dates');return}if(f>t){var tmp=f;f=t;t=tmp;toast('Dates were swapped')}repRange.from=f;repRange.to=t;repRange.name='Custom';renderReports();closeModal('rangeModal')};
+$('#applyCustom').onclick=function(){var f=$('#repFrom').value,t=$('#repTo').value;if(!f||!t){toast('Pick both dates');return}if(f>t){var tmp=f;f=t;t=tmp;toast('Dates were swapped')}repRange.from=f;repRange.to=t;repRange.name='Custom';closeModal('rangeModal');repCalc(renderReports)};
 var expCat='Other',expRcptFile=null,expGstOn=true,expRecurOn=false;
 var expPlace={Tolls:'e.g. CityLink trip',Cleaning:'e.g. car wash',Maintenance:'e.g. oil change',Insurance:'e.g. taxi insurance',Other:'e.g. what did you pay for?'};
 function updateExpGstHint(){
@@ -8750,22 +8842,48 @@ if($('#setOcrHail'))$('#setOcrHail').onclick=function(){
 };
 $('#addRego').onclick=function(){var v=$('#newRego').value.trim().toUpperCase();if(!v){toast('Enter a rego');return}if(settings.regos.indexOf(v)<0)settings.regos.push(v);$('#newRego').value='';persist();renderSettings();rowInputs();toast('Rego added')};
 $('#newFy').onclick=function(){ask('Start a new financial year?','Clears shifts, income, deductions and manual fuel. Settings, receipt jar and address book stay.','Clear year',function(){entries=[];deductions=[];fuelManual=[];draft=freshDraft(settings.regos[0]||'');persist();toast('New financial year started');rowInputs();render();renderWeekly();renderReports()})};
+/* Check for updates: fetch the live app, compare versions, and only update when
+   there's something newer. Progress follows the real download / install. */
+async function forceClear(){
+  try{if('serviceWorker' in navigator){var regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(function(r){return r.unregister()}))}}catch(_){}
+  try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k)}))}}catch(_){}
+}
+async function forceRefresh(){
+  ufReal(['Clearing the app cache','Restarting'],'Refreshing Fareo');ufStep(0,0.35,'Clearing saved app files…');
+  await forceClear();ufStep(1,0.9,'Restarting…');
+  try{sessionStorage.setItem('fareo_upd_from',APP_VERSION)}catch(_){}
+  ufSet(1);setTimeout(function(){location.reload()},350);
+}
+async function ufFetchText(url,onp){
+  var res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
+  if(!res.body||!res.body.getReader||typeof TextDecoder==='undefined'){var t0=await res.text();onp&&onp(1);return t0}
+  var total=Number(res.headers.get('content-length'))||0,est=Math.max(total,document.documentElement.outerHTML.length*0.98),rd=res.body.getReader(),dec=new TextDecoder(),got=0,out='';
+  for(;;){var r=await rd.read();if(r.done)break;got+=r.value.length;out+=dec.decode(r.value,{stream:true});onp&&onp(Math.min(0.99,got/Math.max(est,got*1.01)))}
+  out+=dec.decode();onp&&onp(1);return out;
+}
+function ufWaitInstalled(reg,ms,onp){return new Promise(function(res){
+  var t0=performance.now(),done=false;function fin(){if(!done){done=true;res(!!reg.waiting)}}
+  if(reg.waiting)return fin();
+  (function tick(){if(done)return;var k=Math.min(1,(performance.now()-t0)/ms);onp&&onp(k);if(reg.waiting||k>=1)fin();else setTimeout(tick,120)})();
+})}
 async function fullRefresh(){
-  var t0=updFlowStart(['Clearing the app cache','Checking for updates','Restarting'],'Checking for updates');
-  try{
-    /* 1. Unregister all service workers so stale SW doesn't re-cache old assets */
-    if('serviceWorker' in navigator){
-      var regs=await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(function(r){return r.unregister()}));
-    }
-    /* 2. Delete every entry in Cache Storage (the SW cache, precache, runtime, etc.) */
-    if('caches' in window){
-      var keys=await caches.keys();
-      await Promise.all(keys.map(function(k){return caches.delete(k)}));
-    }
-  }catch(e){/* offline or blocked — still reload */}
-  /* 3. Reload after storage/SW cleanup; the next request cannot use those caches. */
-  updFlowFinish(t0,function(){location.reload()});
+  ufReal(['Checking for a new version','Downloading','Installing','Restarting'],'Checking for updates');
+  ufStep(0,0.04,'Contacting the update server…');
+  var txt=null;
+  try{txt=await ufFetchText('index.html?check='+Date.now(),function(k){ufStep(1,0.06+0.52*k,'Downloading… '+Math.round(k*100)+'%')})}catch(_){txt=null}
+  if(txt==null){ufMsg('warn','Can’t reach the update server','Check your connection and try again. Fareo keeps working offline.','Close','Try again',fullRefresh);return}
+  var m=txt.match(/var APP_VERSION='([\d.]+)'/),nv=m?m[1]:null;
+  if(nv&&nv===APP_VERSION){ufStep(1,1,'');setTimeout(function(){ufMsg('ok','You’re up to date','Fareo '+APP_VERSION+' is the latest version.','Done','Refresh anyway',forceRefresh)},260);return}
+  ufStep(2,0.62,'Installing Fareo '+(nv||'update')+'…');
+  var reg=null;try{reg=updReg||(navigator.serviceWorker&&await navigator.serviceWorker.getRegistration())}catch(_){}
+  if(reg){try{await Promise.race([reg.update(),new Promise(function(r){setTimeout(r,5000)})])}catch(_){}
+    await ufWaitInstalled(reg,7000,function(k){ufSet(0.62+0.28*k)})}
+  ufStep(3,0.93,'Restarting…');
+  try{sessionStorage.setItem('fareo_upd_from',APP_VERSION)}catch(_){}
+  var gone=false;function rl(){if(gone)return;gone=true;ufSet(1);setTimeout(function(){location.reload()},280)}
+  try{navigator.serviceWorker.addEventListener('controllerchange',rl)}catch(_){}
+  if(reg&&reg.waiting){try{reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(_){}setTimeout(async function(){if(!gone){await forceClear();rl()}},2500);return}
+  await forceClear();rl();
 }
 $('#clearCache').onclick=fullRefresh;
 
@@ -10689,10 +10807,31 @@ if($('#clDelete'))$('#clDelete').onclick=function(){
 /* ---------- update popup ---------- */
 var updReg=null,updShown=false;
 /* ---------- update flow: progress → reload → celebration ---------- */
-var UF_MIN=1700;
+var UF_MIN=900;
 function ufSet(p){var bar=$('#ufBar'),pc=$('#ufPct');var C=2*Math.PI*52;if(bar){bar.style.strokeDasharray=C;bar.style.strokeDashoffset=C*(1-p)}if(pc)pc.textContent=Math.round(p*100)+'%';
+  if(ufSet._manual)return;
   $$('#ufSteps li').forEach(function(li,i,all){var at=(i+1)/(all.length+0.4);li.classList.toggle('done',p>=at);li.classList.toggle('on',p<at&&p>=i/(all.length+0.4))})}
-function updFlowStart(steps,title){
+function ufReal(steps,title){
+  var f=$('#updFlow');if(!f)return;updFlowStart._done=true;ufSet._manual=true;
+  $('#ufTitle').textContent=title||'Updating Fareo';var sb=$('#ufSub');if(sb)sb.textContent='Your shifts and clients stay on this phone.';
+  $('#ufSteps').innerHTML=steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+  f.classList.remove('done','msg','out');f.classList.add('show','prog');f.setAttribute('aria-hidden','false');
+  closeModal('updModal');var ban=$('#updBanner');if(ban)ban.classList.remove('show');ufSet(0);
+}
+function ufStep(i,p,sub){$$('#ufSteps li').forEach(function(li,k){li.classList.toggle('done',k<i||(k===i&&p>=1&&i===$$('#ufSteps li').length-1));li.classList.toggle('on',k===i)});
+  if(p!=null)ufSet(Math.max(0,Math.min(1,p)));if(sub!=null&&sub!==''){var sb=$('#ufSub');if(sb)sb.textContent=sub}}
+function ufMsg(kind,title,sub,okLbl,altLbl,altFn){
+  var f=$('#updFlow');if(!f)return;ufSet._manual=false;
+  $('#ufMi').className='uf-mi '+(kind==='ok'?'ok':'warn');
+  $('#ufMi').innerHTML=kind==='ok'?'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><path d="M38 62l15 15 30-32"/></svg>':'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><path d="M60 36v32M60 84v2"/></svg>';
+  $('#ufMTitle').textContent=title;$('#ufMSub').textContent=sub||'';
+  var ok=$('#ufMOk'),alt=$('#ufMAlt');ok.textContent=okLbl||'Done';alt.textContent=altLbl||'';alt.hidden=!altLbl;
+  ok.onclick=function(){f.classList.add('out');setTimeout(function(){f.classList.remove('show','msg','prog','out');f.setAttribute('aria-hidden','true')},300)};
+  alt.onclick=function(){f.classList.remove('msg');if(altFn)altFn()};
+  f.classList.remove('prog','done');f.classList.add('show','msg');
+  if(kind==='ok'){sfx('success');buzz(10)}else buzz([10,40,10]);
+}
+function updFlowStart(steps,title){ufSet._manual=false;
   var f=$('#updFlow');if(!f)return Date.now();
   try{sessionStorage.setItem('fareo_upd_from',APP_VERSION)}catch(_){}
   if(title)$('#ufTitle').textContent=title;
@@ -10726,8 +10865,10 @@ function updFlowCelebrate(){
 if($('#ufGo'))$('#ufGo').onclick=function(){var f=$('#updFlow');f.classList.add('out');setTimeout(function(){f.classList.remove('show','done','out');f.setAttribute('aria-hidden','true')},320)};
 function applyWaitingUpdate(){
   if(applyWaitingUpdate._go)return;
-  var t0=updFlowStart(['Fetching the new build','Installing','Restarting'],'Updating Fareo');
-  function go(){if(applyWaitingUpdate._go)return;applyWaitingUpdate._go=true;updFlowFinish(t0,function(){location.reload()})}
+  ufReal(['Installing the new build','Restarting'],'Updating Fareo');ufStep(0,0.35,'Installing\u2026');
+  try{sessionStorage.setItem('fareo_upd_from',APP_VERSION)}catch(_){}
+  var ip=0.35,iv=setInterval(function(){ip=Math.min(0.85,ip+0.04);ufSet(ip)},120);
+  function go(){if(applyWaitingUpdate._go)return;applyWaitingUpdate._go=true;clearInterval(iv);ufStep(1,0.95,'Restarting\u2026');setTimeout(function(){ufSet(1);setTimeout(function(){location.reload()},250)},250)}
   try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',go)}catch(_){}
   try{if(updReg&&updReg.waiting)updReg.waiting.postMessage({type:'SKIP_WAITING'})}catch(_){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:'CLEAR_ROLLBACK'})}catch(_){}
@@ -11381,6 +11522,8 @@ if($('#waClear'))$('#waClear').onclick=function(){ask('Remove WhatsApp contact?'
 (function(){var h=HOLD.filter(function(x){return x.sel==='#wkRows .wk-row'})[0];if(!h)return;var g=h.get;
   h.get=function(el){var m=g(el);if(m&&waReady()){var e=holdEntry(el.dataset.id);m.items.splice(4,0,{t:waLabel(),s:'WhatsApp'+(waWithPhoto()&&waEntryPhotos(e).length?' · with EOS photo':' · '+waPretty(waNum())),i:'share',wa:1,fn:function(){waSendEntry(e)}})}return m}})();
 updateWaUI();
+try{busyHookUp()}catch(_){}
+(function(){var b=document.getElementById('boot');if(!b)return;var m=document.getElementById('bootMsg');if(m)m.textContent='Ready';requestAnimationFrame(function(){b.classList.add('out');setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},420)})})();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){bindUpdateReg(reg)}).catch(function(){})})}
 </script>
 </body>
