@@ -2558,6 +2558,29 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .uf-mi.warn path{stroke:#F0B44C}
 .uf-msg .btn[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#busyBar::before,.bt-bar i{animation-duration:2.4s}.screen[data-tab="reports"].is-calc>.card::after{animation:none}}
+
+/* ---------- Fareo 16.23 · Cash on hand ---------- */
+.cc-head{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.cc-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 18px var(--mono);background:color-mix(in srgb,var(--ok,#3EE6C1) 15%,transparent);color:var(--ok,#3EE6C1)}
+.cc-ht b{display:block;font-size:15px;color:var(--head);margin-top:2px}
+.cc-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;margin:14px 0 4px;border-radius:12px;background:var(--field);border:1px solid var(--bd)}
+.cc-seg button{border:0;background:transparent;border-radius:9px;min-height:34px;font:650 12.5px inherit;font-family:inherit;color:var(--mut);cursor:pointer}
+.cc-seg button.on{background:var(--card);color:var(--head);box-shadow:var(--shadow)}
+.cc-hero{margin:12px 0 4px}
+.cc-hero b{display:block;font-family:var(--mono);font-size:clamp(32px,9vw,42px);font-weight:700;color:var(--ok,#3EE6C1);font-variant-numeric:tabular-nums;line-height:1.1}
+.cc-hero small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.cc-draft{margin:6px 0 0;font-size:12px;color:var(--body)}
+.cc-days{margin-top:12px}
+.cc-day{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:baseline;padding:9px 2px;border-top:1px dashed var(--bd);animation:riseIn .3s var(--ease) both;animation-delay:calc(var(--i) * 30ms)}
+.cc-day span{font-size:13.5px;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-day small{font:600 11px var(--mono);color:var(--mut)}
+.cc-day b{font:700 14px var(--mono);color:var(--head);font-variant-numeric:tabular-nums}
+.cc-more{margin:6px 0 0;font:600 11.5px var(--mono);color:var(--mut);text-align:right}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.cc-foot span{font-size:12px;color:var(--mut)}
+.cc-bank{border:1px solid color-mix(in srgb,var(--ok,#3EE6C1) 45%,var(--bd2));background:transparent;color:var(--ok,#3EE6C1);border-radius:999px;padding:8px 14px;font:650 12.5px inherit;font-family:inherit;cursor:pointer;flex:none}
+.cc-bank:disabled{opacity:.4}
+.screen[data-tab="reports"].on>#cashCard{animation-delay:.07s}
 </style>
 </head>
 <body>
@@ -2879,6 +2902,14 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       <details class="te-det rep-more" id="ovMore"><summary><span>Where your share goes</span><small id="ovMoreSum"></small></summary><div class="rm-in">
       <div class="ov-split"><div class="ov-bar" id="ovBar"></div><div class="ov-leg" id="ovLeg"></div></div>
       <div class="ov-stats" id="ovStats"></div></div></details>
+    </div>
+    <div class="card cash-card" id="cashCard">
+      <div class="cc-head"><span class="cc-ico" aria-hidden="true">$</span><div class="cc-ht"><span class="eyebrow">Cash on hand</span><b>You should be holding</b></div><span class="ov-shifts" id="ccCount">0 fares</span></div>
+      <div class="cc-seg" role="group" aria-label="Cash period"><button type="button" data-ccm="range" class="on">This range</button><button type="button" data-ccm="bank">Since last banked</button></div>
+      <div class="cc-hero"><b class="tally" id="ccAmt">$0.00</b><small id="ccSub">Cash fares in this range</small></div>
+      <p class="cc-draft" id="ccDraft" hidden></p>
+      <div class="cc-days" id="ccDays"></div>
+      <div class="cc-foot"><span id="ccBankTxt">Not marked as banked yet</span><button type="button" class="cc-bank" id="ccBanked">I&rsquo;ve banked it</button></div>
     </div>
     <div class="card te-card" id="taxEngCard">
       <div class="ph-head te-head"><span class="ph-ico te-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div class="ph-t"><b>Tax &amp; BAS engine <span class="help" data-help="Fareo works out GST (1A and 1B), the levy you remit, your claimed deductions and an income-tax set-aside from ATO resident rates, all automatically from your shifts and costs. Smart checks flag missing records and common driver deductions you haven&rsquo;t logged this financial year. It&rsquo;s an estimate to plan with, not tax advice." aria-label="Help">?</span></b><p id="teSub">Automatic</p></div><span class="te-q" id="teQ"></span></div>
@@ -3704,8 +3735,12 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.22';
+var APP_VERSION='16.23';
 var CHANGELOG=[
+  {v:'16.23',date:'November 29, 2026',notes:[
+    ['Feature','Cash on hand (Reports): how much cash you should be holding. Pick a range with Week / Quarter / FY / All / Dates (filters apply too) and see the total, the number of cash fares and a day-by-day list.'],
+    ['Feature','Since last banked: tap I\u2019ve banked it when you bank or hand in your cash and the card counts only cash taken after that. Cash typed into the shift you\u2019re logging shows as a separate line until you save it.'],
+  ]},
   {v:'16.22',date:'November 29, 2026',notes:[
     ['UI/UX','Smarter updates: Check for updates now checks the live version first. If you\u2019re current it says so straight away (with Refresh anyway); if there\u2019s a new version the progress ring follows the real download, install and restart. No connection? It tells you instead of reloading.'],
     ['UI/UX','Loading everywhere: a start-up screen while Fareo opens, a thin progress bar at the top, and a small status pill for anything that takes a moment \u2014 building a PDF, CSVs, backups, restoring, preparing photos to share, reading hail from EOS photos and saving shift photos.'],
@@ -6256,6 +6291,35 @@ function busyHookUp(){
   busyWrap('#csvBtn','Preparing shifts CSV…');busyWrap('#costCsvBtn','Preparing costs CSV…');
   busyWrap('#exportBtn','Packing your backup…');busyWrap('#shareSummary','Preparing summary…');busyWrap('#shareWeek','Drawing your week…');
 }
+
+/* ---------- Fareo 16.23 · Cash on hand ----------
+   Cash fares you collected, for the Reports range (and filters) or since you last
+   marked your cash as banked / handed in. Square goes to the bank, so it's not here. */
+function ccMode(){return settings.cashMode==='bank'?'bank':'range'}
+function ccFares(e){var c=(e.snap&&e.snap.cash)||null;if(c&&c.length)return c.filter(function(r){return nn(r&&r.amount)>0}).length;return nn(e.cash)>0?1:0}
+function ccBankedDay(){var t=Number(settings.cashBankedAt)||0;return t?iso(new Date(t)):null}
+function ccSinceBank(e){var t=Number(settings.cashBankedAt)||0;if(!t)return true;var d=iso(new Date(t));if(e.date>d)return true;if(e.date<d)return false;return (Number(e.savedAt)||Number(e.id)||0)>t}
+function ccEntries(){if(ccMode()==='bank')return entries.filter(function(e){return nn(e.cash)>0&&ccSinceBank(e)});
+  return entries.filter(function(e){return nn(e.cash)>0&&inRange(e.date)&&(!repFiltOn||passFilt(e))})}
+function renderCash(){var card=$('#cashCard');if(!card)return;
+  var mode=ccMode(),es=ccEntries().slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+  var tot=es.reduce(function(a,e){return a+nn(e.cash)},0),fares=es.reduce(function(a,e){return a+ccFares(e)},0),days={};
+  es.forEach(function(e){var o=days[e.date]||(days[e.date]={d:e.date,a:0,n:0,s:0});o.a+=nn(e.cash);o.n+=ccFares(e);o.s++});
+  $$('#cashCard [data-ccm]').forEach(function(b){b.classList.toggle('on',b.dataset.ccm===mode)});
+  tally($('#ccAmt'),tot,{dur:420});
+  $('#ccCount').textContent=fares+(fares===1?' fare':' fares');
+  var bd=ccBankedDay(),nd=Object.keys(days).length;
+  $('#ccSub').textContent=mode==='bank'?(bd?'Cash fares since you banked on '+fmtDayLong(bd):'All cash fares — you haven’t marked any as banked yet'):(nd?'Cash fares · '+(repRange.name||'this range')+' · '+nd+(nd===1?' day':' days'):'No cash fares in this range');
+  var dc=nn((draft.cash||[]).reduce(function(a,r){return a+nn(r&&r.amount)},0)),dr=$('#ccDraft');
+  dr.hidden=!(dc>0&&!draft._edit);if(!dr.hidden)dr.textContent='+ '+money(dc)+' in the shift you’re logging (not saved yet)';
+  var list=Object.keys(days).sort().reverse().map(function(k){return days[k]}),show=list.slice(0,7);
+  $('#ccDays').innerHTML=show.length?show.map(function(o,i){return '<div class="cc-day" style="--i:'+i+'"><span>'+esc(fmtDayLong(o.d))+'</span><small>'+o.n+(o.n===1?' fare':' fares')+'</small><b>'+money(o.a)+'</b></div>'}).join('')+(list.length>7?'<p class="cc-more">+ '+(list.length-7)+' more day'+(list.length-7===1?'':'s')+' · '+money(list.slice(7).reduce(function(a,o){return a+o.a},0))+'</p>':''):'';
+  $('#ccBankTxt').textContent=bd?'Last banked '+fmtDayLong(bd):'Not marked as banked yet';
+  var btn=$('#ccBanked');btn.disabled=!(entries.some(function(e){return nn(e.cash)>0&&ccSinceBank(e)}));
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cashCard [data-ccm]');if(b){settings.cashMode=b.dataset.ccm==='bank'?'bank':'range';persist();sfx('tap');renderCash();return}
+  if(e.target.closest&&e.target.closest('#ccBanked')){var amt=entries.filter(function(x){return nn(x.cash)>0&&ccSinceBank(x)}).reduce(function(a,x){return a+nn(x.cash)},0);
+    ask('Mark cash as banked?','You’ve banked or handed in '+money(amt)+'. “Since last banked” starts again from zero; your shifts don’t change.','Mark banked',function(){settings.cashBankedAt=Date.now();settings.cashMode='bank';persist();renderCash();sfx('success');buzz(10)})}});
 function nextStep(){
   if(curSub===1){
     if(dateGateFail())return;
@@ -6443,7 +6507,7 @@ function saveShift(shared){
   var srcId=draft._sourceEntryId;
   var e={id:srcId||Date.now(),date:draft.date,rego:draft.rego,take:takeT(),gross:g,share:fareShareT(),cash:cashT(),square:squareT(),
     accounts:acctT(),fuel:fuelT(),fuelIPaid:fuelIPaidT(),fuelOpPaid:fuelOpPaidT(),fuelByType:{Diesel:0,Petrol:0,LPG:0},
-    custom:custom,hail:nn(draft.hail),levyMode:levyByAmount()?'amount':'trips',levyAmt:levyByAmount()?round2(nn(draft.levyAmt)):round2(nn(draft.hail)*levyRate()),eos:eosT(),runs:nn(draft.runs),receipt:draft.receipt,
+    custom:custom,savedAt:Date.now(),hail:nn(draft.hail),levyMode:levyByAmount()?'amount':'trips',levyAmt:levyByAmount()?round2(nn(draft.levyAmt)):round2(nn(draft.hail)*levyRate()),eos:eosT(),runs:nn(draft.runs),receipt:draft.receipt,
     fuelCount:draft.fuel.filter(function(f){return nn(f.amount)>0}).length,
     snap:JSON.parse(JSON.stringify({date:draft.date,rego:draft.rego,eos:draft.eos,cash:draft.cash,square:draft.square,accounts:draft.accounts,runs:draft.runs,runsAM:draft.runsAM,runsPM:draft.runsPM,fuel:draft.fuel,hail:draft.hail,levyAmt:draft.levyAmt,hailList:draft.hailList||null,levyList:draft.levyList||null,custom:draft.custom}))};
   draft.fuel.forEach(function(f){e.fuelByType[f.type]=(e.fuelByType[f.type]||0)+nn(f.amount)});
@@ -8151,7 +8215,7 @@ function renderFilters(){var f=repFilt(),n=f.regos.length+f.days.length+f.pay.le
   if(f.days.length)chips.push(['days','*',filtLabel().split(' · ').filter(function(x,i,arr){return /Weekdays|Weekends|Sun|Mon|Tue|Wed|Thu|Fri|Sat/.test(x)})[0]||'Days']);
   f.pay.forEach(function(k){chips.push(['pay',k,RF_PAY.filter(function(p){return p[0]===k})[0][1]])});
   $('#rfChips').innerHTML=chips.map(function(c,i){return '<button type="button" class="rf-chip" style="--i:'+i+'" data-rfx="'+c[0]+'" data-v="'+esc(c[1])+'">'+esc(c[2])+'<i aria-hidden="true">×</i></button>'}).join('')}
-var rfRaf=0;function rfApply(){cancelAnimationFrame(rfRaf);rfRaf=requestAnimationFrame(function(){save('fareo_settings',settings);renderFilters();renderOverview();sfx('tap')})}
+var rfRaf=0;function rfApply(){cancelAnimationFrame(rfRaf);rfRaf=requestAnimationFrame(function(){save('fareo_settings',settings);renderFilters();renderOverview();renderCash();sfx('tap')})}
 document.addEventListener('click',function(e){var t=e.target,x;
   if(t.closest&&t.closest('#rfBtn')){var pnl=$('#rfPanel'),open=!pnl.classList.contains('open');pnl.classList.toggle('open',open);$('#rfBtn').setAttribute('aria-expanded',open);if(open)renderFilters();sfx('tap');return}
   if((x=t.closest&&t.closest('[data-rf]'))){var f=repFilt(),k=x.dataset.rf,v=k==='days'?Number(x.dataset.v):x.dataset.v,L=f[k],i=L.indexOf(v);if(i>=0)L.splice(i,1);else L.push(v);rfApply();return}
@@ -8258,13 +8322,14 @@ function repMoreSums(){
   var ex=$('#exRangeLbl');if(ex)ex.textContent='Export & print';
   var ck=$('#teChkDet');if(ck){var n=$$('#teFinder .tf').length+$$('#taxCheck .tcx').length;ck.hidden=!n;ck.classList.toggle('warn',/review/.test(($('#teChkN')||{}).textContent||''))}
 }
-(function(){var orig=renderReports;renderReports=function(){var r=orig.apply(this,arguments);try{renderFilters();renderOverview();renderTaxEngine();renderCostBars();repMoreSums()}catch(err){console.error(err)}try{repFoldPeek()}catch(_){}return r}})();
+(function(){var orig=renderReports;renderReports=function(){var r=orig.apply(this,arguments);try{renderFilters();renderOverview();renderCash();renderTaxEngine();renderCostBars();repMoreSums()}catch(err){console.error(err)}try{repFoldPeek()}catch(_){}return r}})();
 /* ---------- Reports: fold, hide and focus cards ----------
    Each card's header folds it. Folded cards show one key figure. Cards can
    be hidden from Customise, and "one at a time" keeps a single card open.
    Stored in settings.repUI so it comes back with a backup. */
 var REP_CARDS=[
   {id:'ovCard',name:'Overview',head:'.ov-head',peek:function(){return 'Kept '+txt('#ovKept')+' \u00b7 share '+txt('#ovShare')}},
+  {id:'cashCard',name:'Cash on hand',head:'.cc-head',peek:function(){return 'Holding '+txt('#ccAmt')+' \u00b7 '+txt('#ccCount')}},
   {id:'taxEngCard',name:'Tax & BAS engine',head:'.te-head',peek:function(){return 'Put aside '+txt('#teSet')+' \u00b7 '+txt('#teQ')}},
   {id:'taxCard',name:'Costs & deductions',head:'.ph-head',peek:function(){var t=txt('#taxRangeLbl');return t||'No costs yet'}},
   {id:'exportCard',name:'Export & print',head:'.ex-head',peek:function(){return 'PDF, print and CSV \u00b7 '+txt('#exCount')}}
