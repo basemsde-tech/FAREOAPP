@@ -2581,6 +2581,12 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .cc-bank{border:1px solid color-mix(in srgb,var(--ok,#3EE6C1) 45%,var(--bd2));background:transparent;color:var(--ok,#3EE6C1);border-radius:999px;padding:8px 14px;font:650 12.5px inherit;font-family:inherit;cursor:pointer;flex:none}
 .cc-bank:disabled{opacity:.4}
 .screen[data-tab="reports"].on>#cashCard{animation-delay:.07s}
+
+/* ---------- Fareo 16.24 · Gallery-first attach ---------- */
+.att-alt{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.att-alt button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd2);background:transparent;color:var(--body);border-radius:999px;padding:7px 12px;font-weight:600;font-size:12px;font-family:inherit;cursor:pointer}
+.att-alt button svg{width:14px;height:14px}
+.att-alt button:active{scale:.96}
 </style>
 </head>
 <body>
@@ -2727,7 +2733,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       <div class="review-attach">
         <div class="card attach-compact">
           <h5><span class="dot" style="background:var(--inc)"></span>EOS slips <span style="font-size:10px;margin-left:auto;color:var(--mut)">optional</span><span class="help" id="eosAttachHelp" data-help="Attach EOS slip photo(s) if you have them. You can share without a photo — Fareo will ask you to confirm. When Hail OCR is on, Rank/Hail is read automatically." aria-label="Help">?</span></h5>
-          <button class="att optional" id="rcpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="rcptTxt">Add EOS photo / PDF</span></button>
+          <button class="att optional" id="rcpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="rcptTxt">Add EOS photo</span></button>
           <input id="rcptFile" type="file" accept="image/*,image/jpeg,image/png,image/heic,image/heif,application/pdf" multiple style="display:none">
           <div class="shift-rcpt-thumbs" id="rcptThumbs"></div>
           <div class="shift-rcpt-frame" id="rcptPreview" style="display:none">
@@ -3735,8 +3741,12 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.23';
+var APP_VERSION='16.24';
 var CHANGELOG=[
+  {v:'16.24',date:'December 8, 2026',notes:[
+    ['UI/UX','Attach photos straight from your gallery: tapping Add EOS photo (and fuel, expense and account receipts) now opens your phone\u2019s photo picker instead of the Files app.'],
+    ['UI/UX','Need something else? Small Camera and PDF / file buttons sit under the attach button. For account jobs, press and hold the job for Take a photo or Attach a PDF or file.'],
+  ]},
   {v:'16.23',date:'November 29, 2026',notes:[
     ['Feature','Cash on hand (Reports): how much cash you should be holding. Pick a range with Week / Quarter / FY / All / Dates (filters apply too) and see the total, the number of cash fares and a day-by-day list.'],
     ['Feature','Since last banked: tap I\u2019ve banked it when you bank or hand in your cash and the card counts only cash taken after that. Cash typed into the shift you\u2019re logging shows as a separate line until you save it.'],
@@ -4719,7 +4729,7 @@ function updateReceiptUI(){
   syncEosFieldsToAttachCount();
   var n=eosReceipts.length, cur=currentEosReceipt(), has=n>0;
   var rc=$('#rcpt');if(rc)rc.classList.toggle('done',has);
-  var txt=$('#rcptTxt');if(txt)txt.textContent=has?('Add more EOS ('+n+')'):'Add EOS photo / PDF';
+  var txt=$('#rcptTxt');if(txt)txt.textContent=has?('Add more EOS ('+n+')'):'Add EOS photo';
   renderAttachFrame($('#rcptPreview'), cur, 'No EOS attachment yet', 'Optional — attach a slip if you have one.');
   var preview=$('#rcptPreview');if(preview)preview.style.display=has?'':'none';
   var nav=$('#rcptNav');
@@ -6320,6 +6330,33 @@ function renderCash(){var card=$('#cashCard');if(!card)return;
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cashCard [data-ccm]');if(b){settings.cashMode=b.dataset.ccm==='bank'?'bank':'range';persist();sfx('tap');renderCash();return}
   if(e.target.closest&&e.target.closest('#ccBanked')){var amt=entries.filter(function(x){return nn(x.cash)>0&&ccSinceBank(x)}).reduce(function(a,x){return a+nn(x.cash)},0);
     ask('Mark cash as banked?','You’ve banked or handed in '+money(amt)+'. “Since last banked” starts again from zero; your shifts don’t change.','Mark banked',function(){settings.cashBankedAt=Date.now();settings.cashMode='bank';persist();renderCash();sfx('success');buzz(10)})}});
+
+/* ---------- Fareo 16.24 · Photos straight from the gallery ----------
+   A file box that also accepts PDFs makes Android open the Files app. Main
+   attach buttons now use an images-only box (Android opens the photo picker /
+   gallery); Camera and PDF / file sit underneath as small links. */
+var GAL_ICO={cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'};
+function galMake(f,suf,cam){var i=document.createElement('input');i.type='file';i.id=f.id+suf;i.accept='image/*';i.multiple=!!f.multiple&&!cam;i.style.display='none';i.tabIndex=-1;
+  if(cam)i.setAttribute('capture','environment');
+  i.addEventListener('change',function(){if(typeof f.onchange==='function')f.onchange.call(i,{target:i})});
+  f.parentNode.insertBefore(i,f.nextSibling);return i}
+function galWire(fileId,btnIds,opts){var f=$('#'+fileId);if(!f||f._gal)return;f._gal=1;opts=opts||{};
+  var gal=galMake(f,'Gal',false),cam=galMake(f,'Cam',true);
+  (btnIds||[]).forEach(function(id){var b=$('#'+id);if(b)b.onclick=function(){gal.value='';gal.click()}});
+  var main=btnIds&&$('#'+btnIds[0]);if(!main||opts.noRow)return;
+  var row=document.createElement('div');row.className='att-alt';
+  row.innerHTML='<button type="button" data-galcam>'+GAL_ICO.cam+'Camera</button><button type="button" data-galfile>'+GAL_ICO.file+'PDF / file</button>';
+  row.querySelector('[data-galcam]').onclick=function(){cam.value='';cam.click()};
+  row.querySelector('[data-galfile]').onclick=function(){f.value='';f.click()};
+  main.parentNode.insertBefore(row,main.nextSibling)}
+function galHookUp(){
+  galWire('rcptFile',['rcpt','rcptAddMore']);
+  galWire('fuelRcptFile',['fuelRcpt','fuelRcptAddMore']);
+  galWire('expRcptFile',['expRcpt']);
+  galWire('fmRcptFile',['fmRcpt']);
+  var a=$('#acctRcFile');if(a&&!a._gal){a._gal=1;galMake(a,'Gal',false);galMake(a,'Cam',true)}
+}
 function nextStep(){
   if(curSub===1){
     if(dateGateFail())return;
@@ -6435,12 +6472,12 @@ function acctRcShare(id){var r=acctRcpts[id],a=acctById(id);if(!r||!a)return;
   shareReceiptFile(f,acctRcText(draft.date,String(a.name||'').trim()||'Account',a.amount,'account'),'Account receipt')}
 document.addEventListener('click',function(e){var t=e.target,x;
   if((x=t.closest&&t.closest('[data-arc-add]'))){var id=x.dataset.arcAdd;if(acctRcpts[id]){var r0=acctRcpts[id],a0=acctById(id);if(r0.url&&!/pdf/.test(r0.type))openReceiptZoom(r0.url,(a0&&a0.name||'Account')+' \u00b7 '+money(nn(a0&&a0.amount)));return}
-    acctRcTarget=id;var fi=$('#acctRcFile');if(fi){fi.value='';fi.click()}return}
+    acctRcTarget=id;var fi=$('#acctRcFileGal')||$('#acctRcFile');if(fi){fi.value='';fi.click()}return}
   if((x=t.closest&&t.closest('[data-arc-view]'))){var r1=acctRcpts[x.dataset.arcView],a1=acctById(x.dataset.arcView);if(r1&&r1.url){if(/pdf/.test(r1.type))window.open(r1.url,'_blank');else openReceiptZoom(r1.url,(a1&&a1.name||'Account')+' \u00b7 '+money(nn(a1&&a1.amount)))}return}
   if((x=t.closest&&t.closest('[data-arc-share]'))){acctRcShare(x.dataset.arcShare);return}
   if((x=t.closest&&t.closest('[data-arc-del]'))){acctRcDrop(x.dataset.arcDel);renderAcctRows();sfx('tap');toast('Receipt removed');return}
 });
-document.addEventListener('change',function(e){if(e.target.id!=='acctRcFile')return;var f=e.target.files&&e.target.files[0],id=acctRcTarget;acctRcTarget=null;if(!f||!id||!acctById(id))return;
+document.addEventListener('change',function(e){if(!/^acctRcFile/.test(e.target.id||''))return;var f=e.target.files&&e.target.files[0],id=acctRcTarget;acctRcTarget=null;if(!f||!id||!acctById(id))return;
   acctRcDrop(id);acctRcpts[id]={file:f,name:f.name,type:f.type||'image/jpeg',url:URL.createObjectURL(f)};
   var a=acctById(id);renderAcctRows();sfx('success');buzz(8);toast('Receipt attached to '+(String(a.name||'').trim()||'account'),'success');e.target.value=''});
 /* archived receipts: Share from the receipt viewer */
@@ -11434,7 +11471,9 @@ var HOLD=[
       {t:'Delete',i:'del',danger:1,fn:function(){rvCurrent=id;$('#rvDelete').click()}}]}}},
   {sel:'#acctRows .acct-row',get:function(el){var i=Number(el.dataset.ai),r=draft.accounts[i];if(!r)return null;
     return {eb:'Account job '+(i+1),t:(r.name||'Unnamed job')+(nn(r.amount)?' · '+money(nn(r.amount)):''),items:[
-      {t:acctRcpts[r.id]?'Change receipt':'Attach receipt',i:'cam',fn:function(){var b=el.querySelector('.qa-rc');if(b)b.click()}},
+      {t:acctRcpts[r.id]?'Change receipt':'Attach receipt',s:'From your gallery',i:'cam',fn:function(){var b=el.querySelector('.qa-rc');if(b)b.click()}},
+      {t:'Take a photo',i:'cam',fn:function(){acctRcTarget=r.id;var c=$('#acctRcFileCam');if(c){c.value='';c.click()}}},
+      {t:'Attach a PDF or file',i:'dl',fn:function(){acctRcTarget=r.id;var f=$('#acctRcFile');if(f){f.value='';f.click()}}},
       {t:'Duplicate job',s:'Same account and amount',i:'copy',fn:function(){draft.accounts.splice(i+1,0,{name:r.name||'',amount:r.amount||''});renderAcctRows();render();persist();focusAcct(i+1,'amt');toast('Job duplicated')}},
       {t:'Clear amount',i:'x',fn:function(){r.amount='';renderAcctRows();render();persist();focusAcct(i,'amt')}},
       {t:'Remove job',i:'del',danger:1,fn:function(){var b=el.querySelector('[data-da]');if(b)b.click()}}]}}},
@@ -11588,6 +11627,7 @@ if($('#waClear'))$('#waClear').onclick=function(){ask('Remove WhatsApp contact?'
   h.get=function(el){var m=g(el);if(m&&waReady()){var e=holdEntry(el.dataset.id);m.items.splice(4,0,{t:waLabel(),s:'WhatsApp'+(waWithPhoto()&&waEntryPhotos(e).length?' · with EOS photo':' · '+waPretty(waNum())),i:'share',wa:1,fn:function(){waSendEntry(e)}})}return m}})();
 updateWaUI();
 try{busyHookUp()}catch(_){}
+try{galHookUp()}catch(_){}
 (function(){var b=document.getElementById('boot');if(!b)return;var m=document.getElementById('bootMsg');if(m)m.textContent='Ready';requestAnimationFrame(function(){b.classList.add('out');setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},420)})})();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){bindUpdateReg(reg)}).catch(function(){})})}
 </script>
