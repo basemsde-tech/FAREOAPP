@@ -853,6 +853,61 @@ a.addr-link{display:inline;font-size:12.5px}
 .cl-search{margin-bottom:10px}
 .cli-need{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .cli-need i{font-style:normal;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--hail-bg);color:var(--hail)}
+/* intelligent address book */
+.ab-top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.ab-search{flex:1;min-width:0;position:relative;display:block}
+.ab-search>svg{position:absolute;left:12px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.ab-search .cl-search{margin:0;padding-left:38px;padding-right:38px;width:100%}
+.ab-search .cl-search::-webkit-search-cancel-button{display:none}
+.ab-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:var(--bd);color:var(--head);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.ab-plus{width:44px;height:44px;flex:0 0 auto;border-radius:12px;border:0;background:var(--inc);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .12s}
+.ab-plus:active{transform:scale(.92)}
+.ab-plus svg{width:20px;height:20px}
+.ab-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ab-chips::-webkit-scrollbar{display:none}
+.ab-chip{flex:0 0 auto;border:1px solid var(--bd2);background:var(--card);color:var(--head);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.ab-chip i{font-style:normal;font-weight:800;opacity:.6;margin-left:4px}
+.ab-chip.is-on{background:var(--inc);border-color:var(--inc);color:#fff}
+.ab-chip.is-on i{opacity:.85}
+.ab-sort{margin-left:8px;border:1px solid var(--bd2);background:var(--field);color:var(--head);border-radius:8px;padding:4px 8px;font-size:10.5px;font-weight:800;cursor:pointer;letter-spacing:.2px}
+.ab-grp{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);padding:12px 0 2px;display:flex;align-items:center;gap:6px}
+.ab-grp:first-child{padding-top:2px}
+.ab-grp::after{content:"";flex:1;height:1px;background:var(--bd)}
+.cli mark,.ab-dup mark{background:rgba(255,196,0,.38);color:inherit;border-radius:3px;padding:0 1px}
+.ab-why{display:block;font-size:11px;color:var(--inc);font-weight:700;margin-top:2px}
+.ab-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.3px;padding:1px 6px;border-radius:999px;background:var(--inc-bg);color:var(--on-inc);margin-left:6px;vertical-align:2px}
+.cli-go.cli-call{color:var(--head);text-decoration:none}
+.ab-more{border:0;background:none;color:var(--inc);font-size:11.5px;font-weight:800;padding:2px 0 0;cursor:pointer;text-align:left}
+#abNoHit{padding:14px 2px 4px;text-align:center}
+#abNoHit p{margin:0 0 10px;font-size:13px;color:var(--mut)}
+#abNoHit .btn{margin-top:6px}
+.ab-sug{border-radius:14px;border:1px dashed var(--bd2);background:var(--card);padding:10px 12px;margin-bottom:10px}
+.ab-sug h6{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);display:flex;gap:6px;align-items:center}
+.ab-sug-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd)}
+.ab-sug-row:first-of-type{border-top:0}
+.ab-sug-row div{flex:1;min-width:0}
+.ab-sug-row b{display:block;font-size:13.5px;color:var(--head)}
+.ab-sug-row small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-sug-row button{border:1px solid var(--inc);background:var(--inc-bg);color:var(--on-inc);border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.ab-sug-row button.ab-no{border-color:var(--bd2);background:transparent;color:var(--mut);padding:6px 8px}
+.ab-smart{margin:2px 0 10px}
+.ab-smart-go{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px dashed var(--inc);background:var(--inc-bg);color:var(--on-inc);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ab-smart-go svg{width:22px;height:22px;flex:0 0 auto}
+.ab-smart-go b{display:block;font-size:13.5px}
+.ab-smart-go small{display:block;font-size:11px;opacity:.8;margin-top:1px}
+.ab-smart-box{margin-top:8px}
+.ab-smart-box textarea{width:100%;border-radius:9px;padding:10px;font-size:14px;background:var(--field);border:1.5px solid var(--bd2);color:var(--fink);-webkit-text-fill-color:var(--fink);font-weight:600;resize:vertical;box-sizing:border-box}
+.ab-smart-row{display:flex;gap:8px;margin-top:8px}
+.ab-smart-row .btn{flex:1;margin:0;padding:10px}
+.ab-smart-out{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ab-smart-out:empty{display:none}
+.ab-smart-out span{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--field);border:1px solid var(--bd);color:var(--head)}
+.ab-smart-out span.is-miss{color:var(--mut);border-style:dashed}
+.ab-dup{margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--head);background:var(--hail-bg);border-radius:10px;padding:8px 10px}
+.ab-dup span{flex:1;min-width:0}
+.ab-dup small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-dup button{border:1px solid var(--bd2);background:var(--card);color:var(--head);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.sugg button small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:1px}
 .upd-banner{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:min(480px,calc(100% - 20px));z-index:45;background:var(--inc);color:var(--btn-ink);border-radius:14px;padding:11px 12px;display:none;align-items:center;gap:10px;box-shadow:var(--shadow)}
 .upd-banner.show{display:flex}
 .upd-banner div{flex:1;min-width:0}
@@ -2866,10 +2921,16 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 
   </div>
     <div data-cpane="book" hidden>
-    <input class="cl-search" id="bookSearch" placeholder="Search name, nickname, or address" autocomplete="off">
+    <div class="ab-top">
+      <label class="ab-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="cl-search" id="bookSearch" type="search" enterkeyhint="search" placeholder="Name, suburb, phone or need" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search clients"><button type="button" class="ab-x" id="abClear" aria-label="Clear search" hidden>&times;</button></label>
+      <button type="button" class="ab-plus" id="abQuickAdd" aria-label="Add client" title="Add client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <div class="ab-chips" id="abChips" role="tablist" aria-label="Filter clients"></div>
+    <div id="abSuggest"></div>
     <div class="card" style="margin-bottom:0">
-      <h5><span class="dot" style="background:var(--inc)"></span>Clients<span style="margin-left:auto;font-size:11px;color:var(--mut);font-weight:600" id="cliCount">0</span></h5>
+      <h5><span class="dot" style="background:var(--inc)"></span><span id="abHead">Clients</span><span style="margin-left:auto;font-size:11px;color:var(--mut);font-weight:600" id="cliCount">0</span><button type="button" class="ab-sort" id="abSort" aria-label="Change sort order"></button></h5>
       <div id="cliList"></div>
+      <div id="abNoHit" hidden></div>
       <div class="ded-empty" id="cliEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>No clients yet</b><span>Add a passenger, then save Home, Work, Day program, or a custom address.</span></div>
       <button class="btn" id="addClient" style="margin-top:10px">+ Add client</button>
     </div>
@@ -3578,8 +3639,18 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
   <div class="grip"></div>
   <h3><span id="clTitle">Client &amp; Address</span> <span class="help" data-help="Name the passenger, pick Home / Work / School / Day program / Custom, then type the street. Custom lets you name it (Nanna’s, gym, church). Commas in the name field link extra riders to the same contact." aria-label="Help">?</span></h3>
   
+  <div class="ab-smart" id="clSmart">
+    <button type="button" class="ab-smart-go" id="clSmartGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5.5h2A1.5 1.5 0 0 1 18.5 7v12A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V7A1.5 1.5 0 0 1 7 5.5h2"/><path d="m9 13 2 2 4-4"/></svg><span><b>Paste a booking message</b><small>Fareo picks out the name, phone, addresses and needs</small></span></button>
+    <div class="ab-smart-box" id="clSmartBox" hidden>
+      <textarea id="clSmartTxt" rows="3" placeholder="Paste the text or SMS here, e.g.&#10;Holly Nguyen 0412 345 678&#10;Home 12 Smith St Dandenong, wheelchair"></textarea>
+      <div class="ab-smart-row"><button type="button" class="btn neutral" id="clSmartPaste">Paste</button><button type="button" class="btn" id="clSmartFill">Fill in</button></div>
+      <div class="ab-smart-out" id="clSmartOut"></div>
+    </div>
+  </div>
+
   <label class="fl">Passenger Name(s)</label>
-  <input id="clName" placeholder="e.g. Holly Nguyen, David Nguyen" autocomplete="name">
+  <input id="clName" placeholder="e.g. Holly Nguyen, David Nguyen" autocomplete="off" autocapitalize="words">
+  <div class="ab-dup" id="clDupHint" hidden></div>
 
   <label class="fl" style="margin-top:8px">Addresses <span class="help" data-help="Tap a kind, then type the street or paste a Maps link. Custom asks what the address is called." aria-label="Help">?</span></label>
   <div id="clAddrs"></div>
@@ -3590,7 +3661,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
   <div id="clMoreWrap" style="display:none;margin-top:8px">
     <label class="fl">Nickname</label><input id="clNick" placeholder="e.g. Hol" autocomplete="off">
     <div class="two">
-      <div><label class="fl">Phone</label><input id="clPhone" type="tel" placeholder="Optional"></div>
+      <div><label class="fl">Phone</label><input id="clPhone" type="tel" inputmode="tel" placeholder="Optional"></div>
       <div><label class="fl">Carer / contact</label><input id="clCarer" placeholder="Optional"></div>
     </div>
     <label class="fl">Needs</label>
@@ -3741,8 +3812,15 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.24';
+var APP_VERSION='16.25';
 var CHANGELOG=[
+  {v:'16.25',date:'December 11, 2026',notes:[
+    ['Feature','Smarter address book search: find clients by name, nickname, initials (HN), suburb, street, phone digits, needs (wheelchair) or notes. Small typos still match, several words narrow it down, and matches are highlighted.'],
+    ['Feature','Paste a booking message: in New client, paste an SMS or email and Fareo fills in the name, phone, carer, needs and addresses, including places like schools and hospitals.'],
+    ['Feature','Smart order: today\u2019s school run comes first, then the clients you use most. Filter chips for Today\u2019s run, Needs help, No address and your busiest suburbs. Tap Smart to switch to A to Z.'],
+    ['Feature','Fareo suggests people from your bookings who aren\u2019t in the address book yet, with their phone and usual addresses ready to save.'],
+    ['UI/UX','Adding a client warns when the name or phone is already saved, tidies capitals and phone numbers, offers addresses from your bookings and other clients first, and labels schools and day programs automatically.'],
+    ['UI/UX','Call button on clients with a phone number, Enter in search opens the only match or starts a new client, and long addresses lists fold to two.']]},
   {v:'16.24',date:'December 8, 2026',notes:[
     ['UI/UX','Attach photos straight from your gallery: tapping Add EOS photo (and fuel, expense and account receipts) now opens your phone\u2019s photo picker instead of the Files app.'],
     ['UI/UX','Need something else? Small Camera and PDF / file buttons sit under the attach button. For account jobs, press and hold the job for Take a photo or Attach a PDF or file.'],
@@ -9529,7 +9607,7 @@ document.addEventListener('click',function(e){var t=e.target,c=function(sel){ret
     if(L.indexOf(v)>=0){settings.bkHot=L.filter(function(a){return a!==v});toast('Removed from hotspots')}else{settings.bkHot=[v].concat(L).slice(0,12);settings.bkHotHidden=(settings.bkHotHidden||[]).filter(function(a){return a!==v});toast('Saved as a hotspot','success')}
     save('fareo_settings',settings);bkRenderEditor();return}
   if(c('#bkSwap')){var f=$('#bkFrom'),tt=$('#bkTo'),tmp=f.value;f.value=tt.value;tt.value=tmp;bkDraft.from=f.value;bkDraft.to=tt.value;bkRenderEditor();sfx('tap');return}
-  if((x=c('#bkNameSug [data-cli]'))){var cl=(clients||[]).filter(function(q){return String(q.id)===x.dataset.cli})[0];if(!cl)return;$('#bkName').value=clientLabel(cl);if(cl.phone&&!$('#bkPhone').value)$('#bkPhone').value=cl.phone;
+  if((x=c('#bkNameSug [data-cli]'))){var cl=(clients||[]).filter(function(q){return String(q.id)===x.dataset.cli})[0];if(!cl)return;$('#bkName').value=clientLabel(cl);abTouch(cl);if(cl.phone&&!$('#bkPhone').value)$('#bkPhone').value=cl.phone;
     var pa=pickupAddr(cl),da=dropAddr(cl);if(pa&&!$('#bkFrom').value.trim())$('#bkFrom').value=pa.line;if(da&&da!==pa&&!$('#bkTo').value.trim())$('#bkTo').value=da.line;$('#bkNameSug').innerHTML='';bkRenderEditor();sfx('tap');return}
   if(t.id==='bkSave'){bkSaveDraft();return}
   if(t.id==='bkCancel'){closeModal('bkModal');return}
@@ -10404,6 +10482,7 @@ if($('#addStopConfirmBtn')) $('#addStopConfirmBtn').onclick = function(){
   if(cid){
     var c = findClient(cid);
     if(c){
+      abTouch(c);
       var typed = ($('#addStopNewLine') ? $('#addStopNewLine').value : '').trim();
       var typedInp = $('#addStopNewLine');
       var addr = null;
@@ -10557,49 +10636,260 @@ function cleanOrphanClients(){
   });
 }
 
+/* ---------- intelligent address book ---------- */
+var abFilter='all',abOpen={};
+var AB_ST=/\b(st|street|rd|road|ave?|avenue|dr|drive|ct|crt|court|pl|place|cres|crescent|cr|bvd|blvd|boulevard|hwy|highway|pde|parade|way|lane|ln|tce|terrace|cl|close|gr|grove|cct|circuit|sq|square|esp|esplanade|mews|rise|walk|gdns|gardens|loop|row|link|vista|view|fwy|freeway)\b\.?/i;
+var AB_STATE=/^(vic|victoria|nsw|new south wales|qld|queensland|sa|south australia|wa|western australia|tas|tasmania|act|australian capital territory|nt|northern territory|australia)$/i;
+function abNorm(s){return String(s||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function abTitle(s){return String(s||'').toLowerCase().replace(/(^|[\s\-'’])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+function abTidyName(s){s=String(s||'').replace(/\s+/g,' ').trim();if(!s)return s;
+  return s.split(',').map(function(p){p=p.trim();return (p===p.toLowerCase()||p===p.toUpperCase())?abTitle(p):p}).filter(Boolean).join(', ')}
+function abDigits(s){return String(s||'').replace(/\D/g,'')}
+function abPhone(s){var d=abDigits(s);if(/^61[2-478]\d{8}$/.test(d))d='0'+d.slice(2);
+  if(/^04\d{8}$/.test(d))return d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7);
+  if(/^0[2378]\d{8}$/.test(d))return d.slice(0,2)+' '+d.slice(2,6)+' '+d.slice(6);
+  if(/^1[38]00\d{6}$/.test(d))return d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7);
+  return String(s||'').trim()}
+function abSuburb(line){
+  var s=String(line||'').trim();if(!s||/^-?\d+(\.\d+)?\s*,\s*-?\d/.test(s))return '';
+  var parts=s.split(',').map(function(p){return p.trim().replace(/\s+(vic|nsw|qld|sa|wa|tas|act|nt)\b.*$/i,'').replace(/\s+\d{4}$/,'').trim()})
+    .filter(function(p){return p&&!/^\d+[a-z]?([\/-]\d+[a-z]?)?$/i.test(p)&&!AB_STATE.test(p)&&!/^\d{4}$/.test(p)});
+  var sub='';
+  if(parts.length>=2){var i=-1;for(var k=0;k<parts.length;k++)if(AB_ST.test(parts[k])){i=k;break}sub=(i>=0&&parts[i+1])?parts[i+1]:parts[1]}
+  else if(parts.length===1){var m=parts[0].match(AB_ST);if(m){sub=parts[0].slice(m.index+m[0].length).trim()}}
+  sub=sub.replace(/^\d+\s*/,'').trim();
+  return sub&&sub.length<=30?abTitle(sub):'';
+}
+/* typo check: within 1 edit (2 for long words), swaps count as one */
+function abNear(a,b){
+  if(a===b)return true;var la=a.length,lb=b.length,max=la>=7?2:1;if(Math.abs(la-lb)>max)return false;
+  var d=[];for(var i=0;i<=la;i++){d[i]=[i];}for(var j=0;j<=lb;j++)d[0][j]=j;
+  for(i=1;i<=la;i++){var low=99;for(j=1;j<=lb;j++){var c=a[i-1]===b[j-1]?0:1;var v=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,d[i-2][j-2]+1);d[i][j]=v;if(v<low)low=v}if(low>max)return false}
+  return d[la][lb]<=max}
+function abPeopleNames(c){var out=[];(c.addresses||[]).forEach(function(a){(a&&a.people||[]).forEach(function(p){if(p&&p.name)out.push(p.name)})});return out}
+function abIndex(c){
+  var nw=abNorm((c.name||'')+' '+(c.nick||'')).split(' ').filter(Boolean);
+  var ini=abNorm(c.name||c.nick||'').split(' ').filter(Boolean).map(function(w){return w[0]}).join('');
+  var f=c.flags||{},needs=[];if(f.wheelchair)needs.push('wheelchair','wc','chair');if(f.nonverbal)needs.push('nonverbal','non','verbal');if(f.extra)needs.push('extra','seat','booster');if(f.assist)needs.push('assistance','assist','help');
+  return {nw:nw,ini:ini,ph:abDigits(c.phone),needs:needs,
+    pw:abNorm(abPeopleNames(c).join(' ')).split(' ').filter(Boolean),
+    other:abNorm((c.carer||'')+' '+(c.notes||'')),
+    addrs:filledAddrs(c).map(function(a){var n=abNorm(a.line);return {a:a,n:n,w:n.split(' '),t:abNorm(a.title),sub:abNorm(abSuburb(a.line))}})};
+}
+function abTok(ix,t){
+  var best={s:0,f:''};function hit(s,f,a){if(s>best.s)best={s:s,f:f,a:a||null}}
+  var fz=t.length>=4&&/[a-z]/.test(t);
+  ix.nw.forEach(function(w){if(w===t)hit(120,'name');else if(w.indexOf(t)===0)hit(100,'name');else if(t.length>=3&&w.indexOf(t)>0)hit(50,'name');else if(fz&&(abNear(t,w)||(w.length>t.length&&abNear(t,w.slice(0,t.length)))))hit(42,'fuzzy')});
+  if(/^[a-z]{2,4}$/.test(t)&&ix.ini.length>=2&&ix.ini.indexOf(t)===0)hit(85,'name');
+  var dg=t.replace(/\D/g,'');if(dg.length>=3&&dg.length===t.length&&ix.ph&&ix.ph.indexOf(dg)>=0)hit(95,'phone');
+  ix.pw.forEach(function(w){if(w.indexOf(t)===0)hit(70,'with')});
+  ix.needs.forEach(function(w){if(w.indexOf(t)===0&&t.length>=2)hit(65,'need')});
+  ix.addrs.forEach(function(x){
+    if(x.sub&&x.sub.indexOf(t)===0)hit(78,'sub',x.a);
+    if(x.t&&x.t.indexOf(t)===0&&t.length>=2)hit(48,'addr',x.a);
+    x.w.forEach(function(w){if(w.indexOf(t)===0)hit(t.length>=2?60:15,'addr',x.a)});
+    if(t.length>=3&&x.n.indexOf(t)>=0)hit(34,'addr',x.a);
+    if(fz&&x.sub&&x.sub.split(' ').some(function(w){return abNear(t,w)||(w.length>t.length&&abNear(t,w.slice(0,t.length)))}))hit(30,'sub',x.a);
+  });
+  if(t.length>=3&&ix.other.indexOf(t)>=0)hit(24,'note');
+  return best;
+}
+function abFrec(c){var u=Number(c.uses)||0;if(!u)return 0;var days=Math.max(0,(Date.now()-(Number(c.usedAt)||0))/864e5);return u/(1+days/14)}
+function abTouch(c){if(!c||!c.id)return;var real=findClient(c.id);if(!real)return;real.uses=(Number(real.uses)||0)+1;real.usedAt=Date.now();try{save('fareo_clients',clients)}catch(_){}}
+function abToday(c){var s=c&&c.school||{};return !!(s.on&&(s.days||[]).indexOf(new Date().getDay())>=0)}
+function abHasNeeds(c){var f=c.flags||{};return !!(f.wheelchair||f.nonverbal||f.extra||f.assist)}
+function abSearch(list,q){
+  var toks=abNorm(q).split(' ').filter(Boolean);if(!toks.length)return list.map(function(c){return {c:c,s:0}});
+  var out=[];
+  list.forEach(function(c){var ix=abIndex(c),tot=0,why=[],addr=null,ok=true;
+    for(var i=0;i<toks.length;i++){var b=abTok(ix,toks[i]);if(!b.s){ok=false;break}tot+=b.s;why.push(b.f);if(b.a&&!addr)addr=b.a}
+    if(ok)out.push({c:c,s:tot+Math.min(20,abFrec(c)*4),why:why,addr:addr,toks:toks})});
+  return out.sort(function(a,b){return b.s-a.s||clientLabel(a.c).localeCompare(clientLabel(b.c))});
+}
+/* wrap the parts of text that match the search words */
+function abMark(text,toks){
+  text=String(text||'');if(!toks||!toks.length)return esc(text);
+  var low=text.toLowerCase(),rng=[];
+  toks.forEach(function(t){if(!t)return;var re=new RegExp('(^|[^a-z0-9])('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),m;
+    while((m=re.exec(low))){var st=m.index+m[1].length;rng.push([st,st+m[2].length]);if(re.lastIndex===m.index)re.lastIndex++}
+    if(/^\d{3,}$/.test(t)){var dg='',map=[];for(var i=0;i<text.length;i++)if(/\d/.test(text[i])){dg+=text[i];map.push(i)}var k=dg.indexOf(t);if(k>=0)rng.push([map[k],map[k+t.length-1]+1])}});
+  if(!rng.length)return esc(text);
+  rng.sort(function(a,b){return a[0]-b[0]});var mg=[rng[0]];rng.slice(1).forEach(function(r){var l=mg[mg.length-1];if(r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else mg.push(r)});
+  var out='',p=0;mg.forEach(function(r){out+=esc(text.slice(p,r[0]))+'<mark>'+esc(text.slice(r[0],r[1]))+'</mark>';p=r[1]});return out+esc(text.slice(p));
+}
+function abSuburbCounts(){var m={};clients.forEach(function(c){var seen={};filledAddrs(c).forEach(function(a){var s=abSuburb(a.line);if(s&&!seen[s]){seen[s]=1;m[s]=(m[s]||0)+1}})});return m}
+function abChipsHtml(){
+  var n=clients.length,today=clients.filter(abToday).length,needs=clients.filter(abHasNeeds).length,noaddr=clients.filter(function(c){return !filledAddrs(c).length}).length;
+  var subs=abSuburbCounts(),top=Object.keys(subs).filter(function(k){return subs[k]>=2}).sort(function(a,b){return subs[b]-subs[a]||a.localeCompare(b)}).slice(0,5);
+  var chips=[['all','All',n]];if(today)chips.push(['today','Today’s run',today]);if(needs)chips.push(['needs','Needs help',needs]);if(noaddr)chips.push(['noaddr','No address',noaddr]);
+  top.forEach(function(s){chips.push(['sub:'+s,s,subs[s]])});
+  if(!chips.some(function(c){return c[0]===abFilter}))abFilter='all';
+  return n?chips.map(function(c){return '<button type="button" role="tab" class="ab-chip'+(c[0]===abFilter?' is-on':'')+'" data-abf="'+esc(c[0])+'" aria-selected="'+(c[0]===abFilter)+'">'+esc(c[1])+'<i>'+c[2]+'</i></button>'}).join(''):'';
+}
+function abPass(c){
+  if(abFilter==='all')return true;if(abFilter==='today')return abToday(c);if(abFilter==='needs')return abHasNeeds(c);
+  if(abFilter==='noaddr')return !filledAddrs(c).length;
+  if(abFilter.indexOf('sub:')===0){var s=abFilter.slice(4);return filledAddrs(c).some(function(a){return abSuburb(a.line)===s})}
+  return true;
+}
+/* people in bookings who are not in the address book yet */
+function abBookingSuggest(){
+  if(typeof bookings==='undefined'||!Array.isArray(bookings)||!bookings.length)return [];
+  var names=clients.map(function(c){return abNorm((c.name||'')+' '+(c.nick||'')+' '+abPeopleNames(c).join(' ')).split(' ')});
+  function known(k){var t=k.split(' ');return names.some(function(w){return t.every(function(x){return w.indexOf(x)>=0})})}
+  var dis=settings.abDismiss||[],map={},order=[];
+  bookings.slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)}).forEach(function(b){
+    var nm=String(b&&b.name||'').trim(),k=abNorm(nm);if(!k||k.length<2||/^\d+$/.test(k)||dis.indexOf(k)>=0||known(k))return;
+    var m=map[k];if(!m){m=map[k]={k:k,name:abTidyName(nm),phone:'',from:{},to:{},n:0};order.push(m)}
+    m.n++;if(!m.phone&&b.phone)m.phone=b.phone;if(b.from)m.from[b.from]=(m.from[b.from]||0)+1;if(b.to)m.to[b.to]=(m.to[b.to]||0)+1});
+  function top(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]})[0]||''}
+  return order.sort(function(a,b){return b.n-a.n}).slice(0,3).map(function(m){m.line=top(m.from);m.line2=top(m.to);if(m.line2===m.line)m.line2='';return m});
+}
+function abSuggestHtml(){
+  var L=abBookingSuggest();if(!L.length)return '';
+  return '<div class="ab-sug"><h6>Add from your bookings</h6>'+L.map(function(m){
+    return '<div class="ab-sug-row"><div><b>'+esc(m.name)+'</b><small>'+m.n+' booking'+(m.n>1?'s':'')+(m.line?' · '+esc(m.line):'')+'</small></div>'
+      +'<button type="button" data-absug="'+esc(m.k)+'">Add</button><button type="button" class="ab-no" data-abnot="'+esc(m.k)+'" aria-label="Not a client">✕</button></div>'}).join('')+'</div>';
+}
+var AB_ICO={call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>'};
+function abCardHtml(r){
+  var c=r.c,toks=r.toks||null,fl=flagLabels(c),addrs=filledAddrs(c),n=addrs.length;
+  if(r.addr){addrs=[r.addr].concat(addrs.filter(function(a){return a!==r.addr}))}
+  var why='';
+  if(toks&&r.why){
+    if(r.why.indexOf('phone')>=0&&c.phone)why='Phone '+c.phone;
+    else if(r.why.indexOf('with')>=0)why='Rides with '+abPeopleNames(c).join(', ');
+    else if(r.why.indexOf('note')>=0&&r.why.indexOf('name')<0){var src=(c.notes||'')+' '+(c.carer||'');why='Note: '+src.trim().slice(0,60)}
+    else if(r.why.every(function(w){return w==='fuzzy'}))why='Close match';
+  }
+  var sub=clientSub(c)||(n===1?'':(n?n+' addresses':'No address yet'));
+  if(!sub&&n===1)sub=abSuburb(addrs[0].line)||'';
+  var tag=abToday(c)?'<span class="ab-tag">Today</span>':'';
+  var showAll=!!abOpen[c.id]||n<=2,shown=showAll?addrs:addrs.slice(0,2);
+  var addrHtml=n?shown.map(function(a){
+      var u=mapsUrl(a);
+      return '<div class="cli-addr" data-aid="'+esc(a.id)+'">'
+        +'<div class="cli-addr-row"><div class="cli-addr-meta"><span class="cli-addr-kind">'+abMark(addrLabel(a),toks)+'</span>'
+        +'<span class="cli-addr-line">'+(u?'<a class="addr-link" href="'+esc(u)+'" target="_blank" rel="noopener" data-ext data-abuse="'+esc(c.id)+'">'+abMark(a.line,toks)+'</a>':abMark(a.line,toks))+'</span></div>'
+        +'<div class="cli-addr-acts">'
+          +'<button type="button" data-aedit="'+esc(c.id)+'" data-aid="'+esc(a.id)+'">Edit</button>'
+          +'<button type="button" class="del" data-adel="'+esc(c.id)+'" data-aid="'+esc(a.id)+'">Delete</button>'
+        +'</div></div></div>';
+    }).join('')+(showAll?'':'<button type="button" class="ab-more" data-abmore="'+esc(c.id)+'">Show '+(n-2)+' more address'+(n-2>1?'es':'')+'</button>')
+    :'<div class="cli-addrs-empty">No addresses yet. Tap the name to add Home, Work, Day program, or Custom.</div>';
+  return '<div class="cli" data-cid="'+esc(c.id)+'">'
+    +'<div class="cli-main">'
+    +'<div class="cli-av">'+esc(clientInitials(c))+'</div>'
+    +'<div class="cli-meta"><b>'+abMark(clientLabel(c),toks)+tag+'</b>'+(sub?'<span class="cli-sub">'+abMark(sub,toks)+'</span>':'')+(why?'<span class="ab-why">'+abMark(why,toks)+'</span>':'')
+      +(fl.length?'<div class="cli-need">'+fl.map(function(x){return '<i>'+esc(x)+'</i>'}).join('')+'</div>':'')+'</div>'
+    +'<div style="display:flex;gap:6px;flex:0 0 auto">'
+      +(c.phone?'<a class="cli-go cli-call" href="tel:'+esc(abDigits(c.phone))+'" data-call="'+esc(c.id)+'" title="Call '+esc(c.phone)+'" aria-label="Call">'+AB_ICO.call+'</a>':'')
+      +'<button type="button" class="cli-go cli-share" data-share="'+esc(c.id)+'" title="Share address" aria-label="Share">'+AB_ICO.share+'</button>'
+      +'<button type="button" class="cli-go cli-nav" data-nav="'+esc(c.id)+'" title="Open in Maps" aria-label="Navigate">'+AB_ICO.nav+'</button>'
+    +'</div></div>'
+    +'<div class="cli-addrs">'+addrHtml+'</div>'
+  +'</div>';
+}
 function renderBook(){
   cleanOrphanClients();
-  var q=bookQ.toLowerCase();
-  var list=clients.filter(function(c){
-    if(!q)return true;
-    return (c.name||'').toLowerCase().indexOf(q)>=0||(c.nick||'').toLowerCase().indexOf(q)>=0||(c.notes||'').toLowerCase().indexOf(q)>=0||(c.addresses||[]).some(function(a){return ((a.title||'')+' '+(a.line||'')).toLowerCase().indexOf(q)>=0});
-  }).sort(function(a,b){return clientLabel(a).localeCompare(clientLabel(b))});
-  var cc=$('#cliCount');if(cc)cc.textContent=String(list.length);
-  var empty=$('#cliEmpty');if(empty)empty.style.display=list.length?'none':'block';
+  var q=String(bookQ||'').trim(),searching=!!abNorm(q);
+  var chips=$('#abChips');if(chips){chips.innerHTML=abChipsHtml();chips.hidden=!clients.length}
+  var sort=settings.abSort==='az'?'az':'smart';
+  var sb=$('#abSort');if(sb){sb.textContent=sort==='az'?'A–Z':'Smart';sb.title=sort==='az'?'Sorted A to Z. Tap for smart order':'Today’s run and your most used first. Tap for A to Z';sb.hidden=searching||clients.length<2}
+  var cx=$('#abClear');if(cx)cx.hidden=!q;
+  var pool=clients.filter(abPass),rows,html='';
+  if(searching){
+    rows=abSearch(pool,q);
+    html=rows.map(abCardHtml).join('');
+  }else{
+    var az=function(a,b){return clientLabel(a).localeCompare(clientLabel(b))};
+    if(sort==='smart'){
+      var today=abFilter==='today'?[]:pool.filter(abToday).sort(az);
+      var rest=pool.filter(function(c){return today.indexOf(c)<0});
+      var freq=rest.filter(function(c){return abFrec(c)>0.05}).sort(function(a,b){return abFrec(b)-abFrec(a)}).slice(0,6);
+      var others=rest.filter(function(c){return freq.indexOf(c)<0}).sort(az);
+      var groups=[];if(today.length)groups.push(['Today’s run',today]);if(freq.length)groups.push(['Most used',freq]);
+      if(groups.length&&others.length)groups.push(['Everyone else',others]);else if(others.length)groups.push(['',others]);
+      rows=[];groups.forEach(function(g){if(g[0])html+='<div class="ab-grp">'+esc(g[0])+'</div>';g[1].forEach(function(c){rows.push(c);html+=abCardHtml({c:c})})});
+    }else{
+      rows=pool.slice().sort(az);var last='',big=rows.length>8;
+      rows.forEach(function(c){var L=(clientLabel(c)[0]||'#').toUpperCase();if(!/[A-Z]/.test(L))L='#';if(big&&L!==last){html+='<div class="ab-grp">'+L+'</div>';last=L}html+=abCardHtml({c:c})});
+    }
+  }
+  var cc=$('#cliCount');if(cc)cc.textContent=searching?(rows.length+' match'+(rows.length===1?'':'es')):String(rows.length);
+  var hd=$('#abHead');if(hd)hd.textContent=searching?'Results':(abFilter==='all'?'Clients':(($('#abChips .is-on')||{}).firstChild||{}).textContent||'Clients');
+  var empty=$('#cliEmpty');if(empty)empty.style.display=clients.length?'none':'block';
+  var sg=$('#abSuggest');if(sg)sg.innerHTML=(!searching&&abFilter==='all')?abSuggestHtml():'';
+  var nh=$('#abNoHit');
+  if(nh){
+    if(clients.length&&!rows.length){
+      var p=abParse(q);
+      var what=p.line?'at “'+esc(p.line)+'”':(p.phone&&!p.name?'with phone '+esc(abPhone(p.phone)):'“'+esc(p.name||q)+'”');
+      nh.innerHTML=searching?'<p>No client matches “'+esc(q)+'”'+(abFilter!=='all'?' in this filter':'')+'.</p>'+(abFilter!=='all'?'<button type="button" class="btn neutral" data-abf="all">Search all clients</button>':'')+'<button type="button" class="btn" id="abAddQ">+ Add new client '+what+'</button>':'<p>No clients here.</p>';
+      nh.hidden=false;
+    }else{nh.hidden=true;nh.innerHTML=''}
+  }
   var box=$('#cliList');
   if(box){
-    box.innerHTML=list.map(function(c){
-      var fl=flagLabels(c);
-      var addrs=filledAddrs(c);
-      var n=addrs.length;
-      var sub=clientSub(c)||(n===1?addrs[0].line:(n?n+' addresses':'No address yet'));
-      var addrHtml=n?addrs.map(function(a){
-        return '<div class="cli-addr" data-aid="'+esc(a.id)+'">'
-          +'<div class="cli-addr-row"><div class="cli-addr-meta"><span class="cli-addr-kind">'+esc(addrLabel(a))+'</span>'
-          +'<span class="cli-addr-line">'+mapsAnchor(a,a.line)+'</span></div>'
-          +'<div class="cli-addr-acts">'
-            +'<button type="button" data-aedit="'+esc(c.id)+'" data-aid="'+esc(a.id)+'">Edit</button>'
-            +'<button type="button" class="del" data-adel="'+esc(c.id)+'" data-aid="'+esc(a.id)+'">Delete</button>'
-          +'</div></div></div>';
-      }).join(''):'<div class="cli-addrs-empty">No addresses yet. Tap the name to add Home, Work, Day program, or Custom.</div>';
-      return '<div class="cli" data-cid="'+esc(c.id)+'">'
-        +'<div class="cli-main">'
-        +'<div class="cli-av">'+esc(clientInitials(c))+'</div>'
-        +'<div class="cli-meta"><b>'+esc(clientLabel(c))+'</b><span class="cli-sub">'+esc(sub)+'</span>'+(fl.length?'<div class="cli-need">'+fl.map(function(x){return '<i>'+esc(x)+'</i>'}).join('')+'</div>':'')+'</div>'
-        +'<div style="display:flex;gap:6px;flex:0 0 auto">'
-          +'<button type="button" class="cli-go cli-share" data-share="'+esc(c.id)+'" title="Share address" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>'
-          +'<button type="button" class="cli-go cli-nav" data-nav="'+esc(c.id)+'" title="Open in Maps" aria-label="Navigate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></button>'
-        +'</div></div>'
-        +'<div class="cli-addrs">'+addrHtml+'</div>'
-      +'</div>';
-    }).join('');
+    box.innerHTML=html;
     $$('#cliList .cli-main').forEach(function(row){row.onclick=function(){var card=row.closest('.cli');if(card)openClient(card.dataset.cid)}});
-    $$('#cliList [data-nav]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var c=findClient(b.dataset.nav);openMaps(firstFilledAddr(c))}});
-    $$('#cliList [data-share]').forEach(function(b){b.onclick=function(e){e.stopPropagation();openSharePicker(findClient(b.dataset.share))}});
+    $$('#cliList [data-nav]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var c=findClient(b.dataset.nav);abTouch(c);openMaps(firstFilledAddr(c))}});
+    $$('#cliList [data-share]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var c=findClient(b.dataset.share);abTouch(c);openSharePicker(c)}});
+    $$('#cliList [data-call]').forEach(function(b){b.onclick=function(e){e.stopPropagation();abTouch(findClient(b.dataset.call))}});
     $$('#cliList [data-aedit]').forEach(function(b){b.onclick=function(e){e.stopPropagation();openClient(b.dataset.aedit,b.dataset.aid)}});
     $$('#cliList [data-adel]').forEach(function(b){b.onclick=function(e){e.stopPropagation();deleteClientAddr(b.dataset.adel,b.dataset.aid)}});
-    $$('#cliList [data-ext]').forEach(function(a){a.onclick=function(e){e.stopPropagation()}});
+    $$('#cliList [data-abmore]').forEach(function(b){b.onclick=function(e){e.stopPropagation();abOpen[b.dataset.abmore]=1;renderBook()}});
+    $$('#cliList [data-ext]').forEach(function(a){a.onclick=function(e){e.stopPropagation();if(a.dataset.abuse)abTouch(findClient(a.dataset.abuse))}});
   }
+}
+/* ----- read a pasted booking message ----- */
+var AB_ADDR_RE=/(?:\b(?:unit|u|apt|flat|shop|lvl|level)\s*\d+[a-z]?\s*[,\/]?\s*)?\b\d+[a-z]?(?:\s*[\/-]\s*\d+[a-z]?)?\s+(?:[a-z][a-z'’.-]*\s+){0,4}?(?:st|street|rd|road|ave?|avenue|dr|drive|ct|crt|court|pl|place|cres|crescent|cr|bvd|blvd|boulevard|hwy|highway|pde|parade|way|lane|ln|tce|terrace|cl|close|gr|grove|cct|circuit|sq|square|esp|esplanade|mews|rise|walk|gdns|gardens|loop|row|link|vista|view|fwy|freeway)\b\.?(?:[ ,]+(?!(?:vic|nsw|qld|sa|wa|tas|act|nt)\b)(?!(?:wheel|non|extra|ph|phone|mob|call|carer|contact|pick|pickup|drop|at|to|from|and|then|by|needs?|notes?|home|work|school)\b)[a-z][a-z'’-]*){0,3}(?:[ ,]+(?:vic|nsw|qld|sa|wa|tas|act|nt)\b)?(?:[ ,]+\d{4}\b)?/ig;
+function abKindNear(txt){var s=String(txt||'').toLowerCase();
+  if(/day\s*(program|service|centre|center)/.test(s))return 'Day program';
+  if(/\b(school|college|kinder)\b/.test(s))return 'School';
+  if(/\b(work|job|office)\b/.test(s))return 'Work';
+  if(/\b(home|house|lives|address|pick ?up|pu)\b/.test(s))return 'Home';
+  return ''}
+function abGuessKind(line){var s=String(line||'').toLowerCase();
+  if(/\b(school|college|primary|secondary|grammar|academy|kindergarten|kinder)\b/.test(s))return 'School';
+  if(/day\s*(program|service|centre|center)|adult day|disability service|activity cent(re|er)|adult training/.test(s))return 'Day program';
+  return ''}
+function abParse(text){
+  var raw=String(text||'').replace(/\r/g,''),out={name:'',phone:'',carer:'',notes:'',flags:{},addrs:[]};if(!raw.trim())return out;
+  var rest=raw;
+  function lab(re){var m=rest.match(re);if(m){rest=rest.replace(m[0],'\n');return m[1].trim()}return ''}
+  out.carer=lab(/(?:^|\n|[.;]\s)\s*(?:carer|contact|guardian|parent|mum|dad)\s*[:\-]\s*([^\n]+)/i);
+  out.notes=lab(/(?:^|\n|[.;]\s)\s*(?:notes?|info|comments?)\s*[:\-]\s*([^\n]+)/i);
+  out.name=lab(/(?:^|\n|[.;]\s)\s*(?:name|passenger|pax|client|customer|for)\s*[:\-]\s*([^\n]+)/i);
+  var maps=rest.match(/https?:\/\/\S*(?:maps|goo\.gl)\S*/i);if(maps){var mp=parseMapsPaste(maps[0]);if(mp){out.addrs.push({title:abKindNear(rest.slice(Math.max(0,rest.indexOf(maps[0])-25),rest.indexOf(maps[0])))||'',line:mp.line,lat:mp.lat,lng:mp.lng})}rest=rest.replace(maps[0],' ')}
+  var ph=rest.match(/(?:\+?61[\s-]?|\b0)[2-478](?:[\s-]?\d){8}\b/);if(ph){out.phone=abPhone(ph[0]);rest=rest.replace(ph[0],' ')}
+  var f=out.flags;if(/wheel\s*chair|\bwc\b|\bw\/c\b/i.test(raw))f.wheelchair=true;if(/non[\s-]?verbal/i.test(raw))f.nonverbal=true;if(/extra\s+seat|booster|car\s*seat/i.test(raw))f.extra=true;if(/\bassist(ance)?\b|walking frame|\bwalker\b|needs help/i.test(raw))f.assist=true;
+  var m,found=[];AB_ADDR_RE.lastIndex=0;
+  while((m=AB_ADDR_RE.exec(rest))){found.push({s:m.index,e:m.index+m[0].length,t:m[0]})}
+  found.forEach(function(x){var before=rest.slice(Math.max(0,x.s-28),x.s);var line=x.t.replace(/\s+/g,' ').replace(/[\s,]+$/,'').trim();
+    if(line===line.toLowerCase()||line===line.toUpperCase())line=abTitle(line).replace(/\b(Vic|Nsw|Qld|Sa|Wa|Tas|Act|Nt)\b/g,function(z){return z.toUpperCase()});
+    out.addrs.push({title:abGuessKind(line)||abKindNear(before.split(/[\n.;]/).pop()),line:line,lat:null,lng:null})});
+  for(var i=found.length-1;i>=0;i--)rest=rest.slice(0,found[i].s)+'\n'+rest.slice(found[i].e);
+  var PL=/\b((?:[A-Z][A-Za-z'\u2019&-]*\s+){0,4}(?:College|School|Primary|Hospital|Medical Centre|Centre|Center|Clinic|Station|Plaza|Library|Church|Kindergarten|Kinder|Day Program|Services|Shopping Centre|Airport|Terminal \d))\b(?:,\s*([A-Z][a-z]+(?:\s[A-Z][a-z]+)?))?/g,pm,pls=[];
+  while((pm=PL.exec(rest))){var nm=pm[1].trim();if(nm.split(/\s+/).length<2)continue;pls.push({s:pm.index,e:pm.index+pm[0].length,line:nm+(pm[2]?', '+pm[2]:'')})}
+  pls.forEach(function(x){if(dupAddrIn(out.addrs,x.line))return;var before=rest.slice(Math.max(0,x.s-28),x.s);out.addrs.push({title:abGuessKind(x.line)||abKindNear(before.split(/[\n.;]/).pop())||'',line:x.line,lat:null,lng:null})});
+  for(i=pls.length-1;i>=0;i--)rest=rest.slice(0,pls[i].s)+'\n'+rest.slice(pls[i].e);
+  if(!out.addrs.length){var al=rest.match(/(?:^|\n)\s*(?:address|addr|pick\s*up|pickup|pu|from|home)\s*[:\-]\s*([^\n]+)/i);if(al){out.addrs.push({title:abKindNear(al[0]),line:al[1].trim(),lat:null,lng:null});rest=rest.replace(al[0],'\n')}}
+  if(!out.name){
+    var STOP=/^(hi|hello|hey|g'?day|good\s+(morning|afternoon|evening)|thanks?|thank\s+you|cheers|regards|booking|pick\s*up|pickup|drop|please|pls|can\s+you|could\s+you|tomorrow|today|tonight|mon|tue|wed|thu|fri|sat|sun|am|pm|from|to|at|phone|mob(ile)?|ph|wheelchair|home|work|school|and|the|a|for|with|needs?|is|on|in|of|this|that|here|there|vic|nsw|qld|my|our|his|her|name|address)$/i;
+    var lines=rest.split(/\n|[,;.]\s|\s[-–]\s/).map(function(l){return l.replace(/^\s*(?:name|passenger|pax|client|for)\s*[:\-]?\s*/i,'').trim()});
+    for(var k=0;k<lines.length&&!out.name;k++){
+      var words=lines[k].split(/\s+/).filter(Boolean),pick=[];
+      for(var w=0;w<words.length;w++){var wd=words[w].replace(/[^A-Za-z'’-]/g,'');
+        if(!wd||/\d/.test(words[w])||STOP.test(wd)||/^(wheel|non|extra|assist)/i.test(wd)){if(pick.length)break;continue}
+        if(pick.length||/^[A-Z]/.test(wd)||lines.length===1)pick.push(wd);if(pick.length>=3)break}
+      if(pick.length&&pick.join('').length>=2)out.name=abTidyName(pick.join(' '));
+    }
+  }else out.name=abTidyName(out.name);
+  return out;
 }
 if($('#bookSearch'))$('#bookSearch').oninput=function(){bookQ=this.value||'';renderBook()};
 if($('#addClient'))$('#addClient').onclick=function(){openClient(null)};
@@ -10660,6 +10950,8 @@ function renderClAddrs(focusAid,focusKey){
         addr.line=pick.line;addr.lat=pick.lat;addr.lng=pick.lng;
         if(inp)inp.value=pick.line;
         if(sug)sug.style.display='none';
+        var gk=abGuessKind((pick.src||'')+' '+pick.line);
+        if(gk&&!addr._kindSet&&String(addr.title||'').toLowerCase()==='home'&&gk.toLowerCase()!=='home'){addr.title=gk;addr.kind=gk.toLowerCase();renderClAddrs();renderClSchool();toast('Saved as '+gk+' — tap another kind to change');return}
         fillAddrSelects();
       }
       var dup=dupAddrIn(clDraft.addresses,pick.line,addr&&addr.id);
@@ -10681,19 +10973,25 @@ function renderClAddrs(focusAid,focusKey){
             return;
           }
           addr.line=inp.value;addr.lat=null;addr.lng=null;
-          var sug=$('[data-sugg]',card);
-          auSuggest(inp.value,function(rows){
+          var sug=$('[data-sugg]',card),qv=inp.value.trim();
+          var loc=[];try{if(qv.length>=2)loc=bkLocal(qv).filter(function(o){return !/^Hotspot|^Your hotspot/.test(o.src)||qv.length>=3}).filter(function(o){return !dupAddrIn(clDraft.addresses,o.line)}).slice(0,4).map(function(o){return {line:o.line,lat:null,lng:null,src:o.src}})}catch(_){loc=[]}
+          function drawSug(rows){
             if(!sug)return;
+            if(inp.value.trim()!==qv)return;
+            function hd(l){return normAddrLine(String(l).split(',')[0])}
+            rows=loc.concat((rows||[]).filter(function(r){return !loc.some(function(l){return hd(l.line)===hd(r.line)})})).slice(0,7);
             if(!rows.length){sug.style.display='none';sug.innerHTML='';return}
             sug.style.display='block';
-            sug.innerHTML=rows.map(function(r,n){return '<button type="button" data-si="'+n+'">'+esc(r.line)+'</button>'}).join('');
+            sug.innerHTML=rows.map(function(r,n){return '<button type="button" data-si="'+n+'">'+esc(r.line)+(r.src?'<small>'+esc(r.src)+'</small>':'')+'</button>'}).join('');
             sug._rows=rows;
             $$('button',sug).forEach(function(b){b.onclick=function(){
               var pick=sug._rows[Number(b.dataset.si)];
               if(!pick||!addr)return;
               applyPick(pick,inp,sug);
             }});
-          });
+          }
+          drawSug([]);
+          auSuggest(qv,function(rows){drawSug(rows)});
         }else{
           addr[inp.dataset.k]=inp.value;
           if(inp.dataset.k==='title'){
@@ -10707,7 +11005,7 @@ function renderClAddrs(focusAid,focusKey){
     });
     $$('[data-pre]',card).forEach(function(p){p.onclick=function(){
       if(!addr)return;
-      var pre=p.dataset.pre;
+      var pre=p.dataset.pre;addr._kindSet=true;
       if(pre==='Custom'){
         if(isNamedAddrKind(addr.title)||String(addr.title||'').toLowerCase()==='custom')addr.title='';
         addr.kind='custom';
@@ -10804,7 +11102,9 @@ function openClient(id,focusAid){
   if(moreChev) moreChev.style.transform = 'rotate(0deg)';
 
   var del=$('#clDelete');if(del)del.style.display=c?'block':'none';
-  renderClNeeds();renderClSchool();renderClAddrs();
+  var sbx=$('#clSmartBox');if(sbx)sbx.hidden=true;var stx=$('#clSmartTxt');if(stx)stx.value='';var sot=$('#clSmartOut');if(sot)sot.innerHTML='';
+  var sgo=$('#clSmartGo');if(sgo){var sb2=sgo.querySelector('b');if(sb2)sb2.textContent=c?'Paste a message to add details':'Paste a booking message'}
+  renderClNeeds();renderClSchool();renderClAddrs();abDupCheck();
   showModal('clientModal');
   if(focusAid){
     setTimeout(function(){
@@ -10833,9 +11133,9 @@ if($('#clAddAddr'))$('#clAddAddr').onclick=function(){
 if($('#clCancel'))$('#clCancel').onclick=function(){closeModal('clientModal');clDraft=null};
 function syncClDraftFields(){
   if(!clDraft)return false;
-  clDraft.name=($('#clName').value||'').trim();
+  clDraft.name=abTidyName($('#clName').value||'');
   clDraft.nick=($('#clNick').value||'').trim();
-  clDraft.phone=($('#clPhone').value||'').trim();
+  clDraft.phone=abPhone($('#clPhone').value||'');
   clDraft.carer=($('#clCarer').value||'').trim();
   clDraft.notes=($('#clNotes').value||'').trim();
   $$('#clAddrs .addr-card').forEach(function(card){
@@ -10845,6 +11145,7 @@ function syncClDraftFields(){
     if(!a.title)a.title=isNamedAddrKind(a.kind)?'Home':'Custom';
     if(!a.kind)a.kind=String(a.title).toLowerCase();
   });
+  (clDraft.addresses||[]).forEach(function(a){if(a)delete a._kindSet});
   var filled=(clDraft.addresses||[]).filter(function(a){return a&&String(a.line||'').trim()});
   clDraft.addresses=filled.length?filled:(clDraft.addresses&&clDraft.addresses[0]?[clDraft.addresses[0]]: [blankAddr()]);
   return true;
@@ -10878,6 +11179,13 @@ if($('#clSave'))$('#clSave').onclick=function(){
   if(!clDraft)return;
   if(!syncClDraftFields())return;
   if(!clDraft.name&&!clDraft.nick){toast('Add a passenger name');return}
+  var isNewCl=!findClient(clDraft.id),selfId=clDraft.id;
+  if(isNewCl&&!clDraft._dupOk){
+    var nk=abNorm(clDraft.name),pk=abDigits(clDraft.phone).slice(-8);
+    var twin=clients.filter(function(c){return c.id!==selfId&&((nk&&abNorm(c.name)===nk)||(pk.length===8&&abDigits(c.phone).slice(-8)===pk))})[0];
+    if(twin){ask(clientLabel(twin)+' is already saved',(abNorm(twin.name)===nk?'A client with this name':'A client with this phone number')+' is in your address book. Save a second one anyway?','Save anyway',function(){if(clDraft){clDraft._dupOk=1;$('#clSave').click()}},{danger:false,noLbl:'Go back',noUndo:true});return}
+  }
+  delete clDraft._dupOk;
   var dup=firstDupAddr(clDraft.addresses);
   if(dup){
     ask('This address already exists',
@@ -10906,6 +11214,84 @@ if($('#clDelete'))$('#clDelete').onclick=function(){
   });
 };
 
+/* address book: wiring */
+function abFillDraft(p){
+  if(!clDraft||!p)return [];
+  var got=[];
+  var nm=$('#clName');if(p.name&&nm&&!nm.value.trim()){nm.value=p.name;got.push('Name')}
+  var more=false;
+  if(p.phone&&!$('#clPhone').value.trim()){$('#clPhone').value=p.phone;got.push('Phone');more=true}
+  if(p.carer&&!$('#clCarer').value.trim()){$('#clCarer').value=p.carer;got.push('Carer');more=true}
+  if(p.notes&&!$('#clNotes').value.trim()){$('#clNotes').value=p.notes;got.push('Notes');more=true}
+  var fl=Object.keys(p.flags||{}).filter(function(k){return p.flags[k]});
+  if(fl.length){if(!clDraft.flags)clDraft.flags={};fl.forEach(function(k){clDraft.flags[k]=true});got.push(fl.length>1?fl.length+' needs':'Needs');more=true}
+  var n=0;
+  (p.addrs||[]).forEach(function(x){
+    if(!x.line||dupAddrIn(clDraft.addresses,x.line))return;
+    var slot=(clDraft.addresses||[]).filter(function(a){return !String(a.line||'').trim()})[0];
+    if(!slot){slot=blankAddr();slot.title=nextAddrPreset(clDraft.addresses);clDraft.addresses.push(slot)}
+    var used=(clDraft.addresses||[]).some(function(a){return a!==slot&&String(a.line||'').trim()&&String(a.title||'').toLowerCase()===String(x.title||'').toLowerCase()});
+    if(x.title&&!used){slot.title=x.title;slot._kindSet=true}
+    else if(!slot._kindSet&&(clDraft.addresses||[]).some(function(a){return a!==slot&&String(a.line||'').trim()&&String(a.title).toLowerCase()===String(slot.title).toLowerCase()})||(!x.title&&n>0)){var place=String(x.line).split(',')[0].trim();slot.title=(place&&!/\d/.test(place)&&place.length<=28)?place:'Custom'}
+    slot.kind=String(slot.title).toLowerCase();slot.line=x.line;slot.lat=x.lat;slot.lng=x.lng;n++;
+  });
+  if(n)got.push(n>1?n+' addresses':'Address');
+  if(more){var w=$('#clMoreWrap'),ch=$('#clMoreChev');if(w)w.style.display='block';if(ch)ch.style.transform='rotate(90deg)'}
+  renderClNeeds();renderClAddrs();renderClSchool();abDupCheck();
+  return got;
+}
+function abSmartRun(){
+  var t=$('#clSmartTxt'),out=$('#clSmartOut');if(!t||!clDraft)return;
+  var txt=t.value;if(!txt.trim()){toast('Paste the message first');t.focus();return}
+  var p=abParse(txt),got=abFillDraft(p);
+  var all=['Name','Phone','Address'];
+  if(out)out.innerHTML=got.map(function(g){return '<span>✓ '+esc(g)+'</span>'}).join('')+all.filter(function(a){return !got.some(function(g){return g.indexOf(a)>=0||(a==='Address'&&/address/.test(g))})}).map(function(a){return '<span class="is-miss">No '+a.toLowerCase()+' found</span>'}).join('');
+  if(got.length){toast('Filled '+got.join(', ').replace(/, ([^,]*)$/,' and $1'));try{sfx('success');buzz(8)}catch(_){}}
+  else toast('Couldn’t find details in that text');
+}
+function openClientPrefill(p){openClient(null);if(p)abFillDraft(p)}
+function abDupCheck(){
+  var box=$('#clDupHint');if(!box||!clDraft)return;
+  var nm=abNorm(($('#clName').value||'').split(',')[0]),ph=abDigits($('#clPhone')&&$('#clPhone').value);
+  var hit=null,why='';
+  if(nm.length>=3){
+    var toks=nm.split(' ');
+    clients.some(function(c){if(c.id===clDraft.id)return false;var w=abNorm((c.name||'')+' '+(c.nick||'')).split(' ');
+      var ok=toks.every(function(t,i){return w.some(function(x){return x===t||(i===toks.length-1&&t.length>=3&&x.indexOf(t)===0)||(t.length>=4&&abNear(t,x))})});
+      if(ok){hit=c;why='name'}return ok});
+  }
+  if(!hit&&ph.length>=8)clients.some(function(c){if(c.id!==clDraft.id&&abDigits(c.phone).slice(-8)===ph.slice(-8)){hit=c;why='phone';return true}return false});
+  if(!hit){box.hidden=true;box.innerHTML='';return}
+  var a=firstFilledAddr(hit);
+  box.innerHTML='<span>'+(why==='phone'?'Same phone as ':'Already saved: ')+'<b>'+abMark(clientLabel(hit),why==='name'?nm.split(' '):null)+'</b><small>'+esc(a?a.line:(hit.phone||'No address yet'))+'</small></span><button type="button" data-abopen="'+esc(hit.id)+'">Open</button>';
+  box.hidden=false;
+}
+document.addEventListener('click',function(e){
+  var t=e.target,x;if(!t||!t.closest)return;
+  if((x=t.closest('[data-abf]'))&&(x.closest('#abChips')||x.closest('#abNoHit'))){abFilter=x.dataset.abf;try{sfx('tap')}catch(_){}renderBook();var on=$('#abChips .is-on');if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:'nearest',block:'nearest'})}catch(_){}return}
+  if(t.closest('#abSort')){settings.abSort=settings.abSort==='az'?'smart':'az';save('fareo_settings',settings);renderBook();toast(settings.abSort==='az'?'Sorted A to Z':'Today’s run and most used first');return}
+  if(t.closest('#abClear')){bookQ='';var s=$('#bookSearch');if(s){s.value='';s.focus()}renderBook();return}
+  if(t.closest('#abQuickAdd')){var q=String(bookQ||'').trim();openClientPrefill(q?abParse(q):null);return}
+  if(t.closest('#abAddQ')){openClientPrefill(abParse(bookQ));return}
+  if((x=t.closest('[data-absug]'))){var m=abBookingSuggest().filter(function(z){return z.k===x.dataset.absug})[0];if(!m)return;
+    var adds=[];if(m.line)adds.push({title:abGuessKind(m.line)||'',line:m.line,lat:null,lng:null});if(m.line2)adds.push({title:abGuessKind(m.line2)||'',line:m.line2,lat:null,lng:null});
+    openClientPrefill({name:m.name,phone:m.phone?abPhone(m.phone):'',flags:{},addrs:adds});return}
+  if((x=t.closest('[data-abnot]'))){var k=x.dataset.abnot;settings.abDismiss=(settings.abDismiss||[]).concat([k]).slice(-60);save('fareo_settings',settings);renderBook();toast('Won’t suggest them again');return}
+  if((x=t.closest('[data-abopen]'))){var id=x.dataset.abopen;closeModal('clientModal');clDraft=null;setTimeout(function(){openClient(id)},180);return}
+  if(t.closest('#clSmartGo')){var b=$('#clSmartBox');if(b){b.hidden=!b.hidden;if(!b.hidden){var ta=$('#clSmartTxt');if(ta)try{ta.focus()}catch(_){}}}return}
+  if(t.closest('#clSmartFill')){abSmartRun();return}
+  if(t.closest('#clSmartPaste')){var ta2=$('#clSmartTxt');
+    if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(v){if(!v||!v.trim()){toast('Clipboard is empty');return}ta2.value=v;abSmartRun()}).catch(function(){toast('Long-press the box and choose Paste');try{ta2.focus()}catch(_){}})}
+    else{toast('Long-press the box and choose Paste');try{ta2.focus()}catch(_){}}
+    return}
+});
+document.addEventListener('paste',function(e){if(e.target&&e.target.id==='clSmartTxt')setTimeout(abSmartRun,40)});
+document.addEventListener('input',function(e){var id=e.target&&e.target.id;if(id==='clName'||id==='clPhone')abDupCheck()});
+document.addEventListener('focusout',function(e){var t=e.target;if(!t)return;
+  if(t.id==='clPhone'&&t.value.trim()){var f=abPhone(t.value);if(f!==t.value)t.value=f}
+  if(t.id==='clName'&&t.value.trim()){var n=abTidyName(t.value);if(n!==t.value)t.value=n}});
+if($('#bookSearch'))$('#bookSearch').onkeydown=function(e){if(e.key!=='Enter')return;e.preventDefault();var cards=$$('#cliList .cli');
+  if(cards.length===1)openClient(cards[0].dataset.cid);else if(!cards.length&&String(bookQ||'').trim())openClientPrefill(abParse(bookQ));else{try{this.blur()}catch(_){}}};
 /* ---------- update popup ---------- */
 var updReg=null,updShown=false;
 /* ---------- update flow: progress → reload → celebration ---------- */
@@ -11408,7 +11794,7 @@ updateInstallUI();
    Hold a Home tile, the Home button, a Weekly shift, a booking, an archived
    receipt, an account job or a client for a pop-up of extra actions. Taps
    still do what they always did; right-click does the same on a computer. */
-var HOLD_ICO={open:'M5 12h14M13 6l6 6-6 6',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',share:'M4 12v8h16v-8M12 3v13M7 8l5-5 5 5',del:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6',
+var HOLD_ICO={phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z',open:'M5 12h14M13 6l6 6-6 6',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',share:'M4 12v8h16v-8M12 3v13M7 8l5-5 5 5',del:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6',
   eye:'M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',plus:'M12 5v14M5 12h14',cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',check:'M5 12l5 5L20 7',nav:'M3 11l19-9-9 19-2-8z',
   cash:'M2 6h20v12H2zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',again:'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',dl:'M12 3v12M7 10l5 5 5-5M4 21h16',upd:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',home:'M3 11l9-8 9 8v10H3z',
   copy:'M8 8h12v12H8zM4 16V4h12',cam:'M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',x:'M6 6l12 12M18 6L6 18',car:'M5 17h14M6 17l1.5-6h9L18 17M7 17v2M17 17v2M8 14h.01M16 14h.01',chart:'M3 3v18h18M7 15l4-4 3 3 5-7',
@@ -11480,8 +11866,8 @@ var HOLD=[
   {sel:'#cliList .cli-main',get:function(el){var card=el.closest('.cli'),id=card&&card.dataset.cid,c=id&&findClient(id);if(!c)return null;
     return {eb:'Client',t:clientLabel(c),items:[
       {t:'Open client',i:'edit',fn:function(){openClient(id)}},
-      {t:'Navigate',s:'Open the first address in Maps',i:'nav',fn:function(){openMaps(firstFilledAddr(c))}},
-      {t:'Share address',i:'share',fn:function(){openSharePicker(c)}}]}}}
+      {t:'Navigate',s:'Open the first address in Maps',i:'nav',fn:function(){abTouch(c);openMaps(firstFilledAddr(c))}},
+      {t:'Share address',i:'share',fn:function(){abTouch(c);openSharePicker(c)}}].concat(c.phone?[{t:'Call',s:c.phone,i:'phone',fn:function(){abTouch(c);location.href='tel:'+abDigits(c.phone)}}]:[]).concat([{t:'Copy details',s:'Name, phone and addresses',i:'copy',fn:function(){copyTxt(clientCardText(c))}}])}}}
 ];
 var holdActs=[];
 function openHold(menu,el){if(!menu||!menu.items||!menu.items.length)return;holdActs=menu.items;
