@@ -908,6 +908,85 @@ a.addr-link{display:inline;font-size:12.5px}
 .ab-dup small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ab-dup button{border:1px solid var(--bd2);background:var(--card);color:var(--head);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;flex:0 0 auto}
 .sugg button small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:1px}
+/* get started + feature locks */
+.onb{position:fixed;inset:0;z-index:480;background:var(--pg);overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center}
+.onb[hidden]{display:none}
+.onb-in{width:100%;max-width:520px;min-height:100%;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 14px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column}
+.onb-top{display:flex;align-items:center;gap:10px;min-height:40px}
+.onb-back{width:38px;height:38px;border-radius:12px;border:1px solid var(--bd2);background:var(--card);color:var(--head);display:grid;place-items:center;cursor:pointer;padding:0}
+.onb-back svg{width:18px;height:18px}
+.onb-dots{display:flex;gap:6px;flex:1}
+.onb-dots i{height:5px;flex:1;max-width:46px;border-radius:9px;background:var(--bd2);transition:background .3s}
+.onb-dots i.is-on{background:var(--accent,var(--inc))}
+.onb-n{font-size:11.5px;font-weight:700;color:var(--mut)}
+.onb-step{flex:1;padding-top:18px;animation:onbIn .35s var(--ease,ease) both}
+@keyframes onbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.onb-step h2{font-size:27px;line-height:1.15;margin:6px 0 8px;color:var(--head);letter-spacing:-.4px}
+.onb-sub{margin:0 0 16px;color:var(--mut);font-size:14.5px;line-height:1.45}
+.onb-logo img{width:64px;height:64px;border-radius:18px;display:block;margin:6px 0 10px}
+.onb-from{margin:-6px 0 14px;font-size:13px;font-weight:700;color:var(--head);background:var(--inc-bg);border-radius:10px;padding:9px 11px}
+.onb-note{font-size:12px;color:var(--mut);margin:12px 0 0;line-height:1.45}
+.onb-hint{font-size:12px;color:var(--mut);margin:8px 0 2px;min-height:16px}
+.onb input,.onb select{width:100%;box-sizing:border-box}
+.onb-pcts{display:flex;flex-wrap:wrap;gap:8px}
+.onb-pcts button{flex:1 0 60px;border:1.5px solid var(--bd2);background:var(--card);color:var(--head);border-radius:12px;padding:12px 6px;font-size:16px;font-weight:800;cursor:pointer}
+.onb-pcts button.is-on{border-color:var(--accent,var(--inc));background:var(--inc-bg);color:var(--on-inc)}
+.onb-pct-other{display:flex;align-items:center;gap:8px;margin-top:8px}
+.onb-pct-other span{font-weight:800;color:var(--mut)}
+.onb-core{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--field);border:1px solid var(--bd);margin-bottom:10px}
+.onb-core svg{width:20px;height:20px;color:var(--inc);flex:0 0 auto}
+.onb-core b{display:block;font-size:13px;color:var(--head)}.onb-core small{display:block;font-size:11.5px;color:var(--mut)}
+.onb-feats{display:flex;flex-direction:column;gap:8px}
+.onb-feat{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--bd2);background:var(--card);border-radius:14px;padding:12px;cursor:pointer;color:var(--head);transition:border-color .15s,background .15s}
+.onb-feat .of-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--field);flex:0 0 auto;color:var(--head)}
+.onb-feat .of-ico svg{width:20px;height:20px}
+.onb-feat span.of-t{flex:1;min-width:0}
+.onb-feat b{display:block;font-size:14.5px}
+.onb-feat small{display:block;font-size:12px;color:var(--mut);margin-top:2px;line-height:1.35}
+.onb-feat .of-tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--bd2);flex:0 0 auto;display:grid;place-items:center}
+.onb-feat .of-tick svg{width:14px;height:14px;opacity:0}
+.onb-feat[aria-pressed="true"]{border-color:var(--accent,var(--inc));background:var(--inc-bg)}
+.onb-feat[aria-pressed="true"] .of-tick{background:var(--accent,var(--inc));border-color:var(--accent,var(--inc));color:#0b0f14}
+.onb-feat[aria-pressed="true"] .of-tick svg{opacity:1}
+.onb-done-ico{width:64px;height:64px;border-radius:50%;background:var(--inc-bg);color:var(--on-inc);display:grid;place-items:center;margin:10px 0 6px}
+.onb-done-ico svg{width:32px;height:32px}
+.onb-sum{display:flex;flex-direction:column;gap:6px}
+.onb-sum div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:var(--field);border:1px solid var(--bd);font-size:13px;color:var(--head)}
+.onb-sum div span{color:var(--mut)}
+.onb-sum div b{text-align:right}
+.onb-foot{position:sticky;bottom:0;padding-top:14px;background:linear-gradient(transparent,var(--pg) 30%)}
+.onb-foot .btn{width:100%;margin:0}
+.hub-sat.is-locked{opacity:.55}
+.hub-sat.is-locked::after{content:"";position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/10px no-repeat;border:1px solid var(--bd2)}
+
+html.lk-bookings #bkHome,html.lk-backup #gdHomeRestore,html.lk-backup #gdDue,html.lk-backup .sp-sec:has(.gd-card),html.lk-backup #shSync,html.lk-weather #wxCard,html.lk-weather .sn[data-sp="weather"],html.lk-weather .set-pane[data-spane="weather"]{display:none!important}
+.lk-ico{width:52px;height:52px;border-radius:16px;background:var(--field);border:1px solid var(--bd2);display:grid;place-items:center;color:var(--head);margin:2px 0 8px}
+.lk-ico svg{width:26px;height:26px}
+.lk-code{display:flex;gap:8px}
+.lk-code input{flex:1;min-width:0;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+.lk-code .btn{width:auto;margin:0;padding:10px 16px}
+.lk-state{font-size:12px;color:var(--mut);margin:8px 0 0;text-align:center}
+.pf-card{padding:14px}
+.pf-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pf-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pf-h b{font-size:14px;color:var(--head)}
+.pf-tag{font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:3px 8px;border-radius:999px;background:var(--inc-bg);color:var(--on-inc)}
+.pf-feat{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}
+.pf-feat:first-of-type{border-top:0}
+.pf-feat i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--field);flex:0 0 auto;color:var(--head);font-style:normal}
+.pf-feat i svg{width:16px;height:16px}
+.pf-feat span{flex:1;min-width:0}
+.pf-feat span b{display:block;font-size:13.5px;color:var(--head)}
+.pf-feat span small{display:block;font-size:11.5px;color:var(--mut)}
+.pf-feat .pf-on{font-size:11px;font-weight:800;color:var(--inc)}
+.pf-feat button{border:1px solid var(--bd2);background:var(--card);color:var(--head);border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.pf-feat.is-locked span b{color:var(--mut)}
+.pf-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pf-acts .btn{flex:1 1 140px;margin:0;padding:10px}
+.cm-out{margin-top:12px;border-radius:12px;background:var(--inc-bg);color:var(--on-inc);padding:12px;text-align:center}
+.cm-out small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.cm-out b{display:block;font-size:30px;letter-spacing:6px;margin:4px 0 10px;font-family:ui-monospace,monospace}
+.cm-out .btn{margin:0}
 .upd-banner{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:min(480px,calc(100% - 20px));z-index:45;background:var(--inc);color:var(--btn-ink);border-radius:14px;padding:11px 12px;display:none;align-items:center;gap:10px;box-shadow:var(--shadow)}
 .upd-banner.show{display:flex}
 .upd-banner div{flex:1;min-width:0}
@@ -3170,6 +3249,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       <section class="set-pane" data-spane="profile" style="--tone:var(--accent)" aria-label="Profile &amp; vehicle">
         <header class="sp-head"><button type="button" class="sp-back" aria-label="All settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></span><h2>Profile &amp; vehicle</h2></header>
         <div class="sp-sec">
+        <div class="card set-card pf-card" id="profCard"></div>
         <div class="card set-card">
       <div class="set"><div class="sl"><b>Your name</b><p>Used for your greeting and initials</p></div><input id="setName" type="text" placeholder="Driver" autocomplete="given-name" maxlength="24"></div>
       <div class="set" style="display:block"><div class="sl"><b>Vehicle regos</b><p>Pick one on each shift</p></div>
@@ -3285,6 +3365,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
         <header class="sp-head"><button type="button" class="sp-back" aria-label="All settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span><h2>Help &amp; updates</h2></header>
         <div class="sp-sec">
         <div class="card set-card">
+      <div class="set" id="shareApp"><div class="sl"><b>Share Fareo</b><p>Send the app link to another driver</p></div><span class="chev">&rsaquo;</span></div>
       <div class="set" id="installApp"><div class="sl"><b>Install Fareo app</b><p id="installSub">Add to your home screen or desktop</p></div><span class="chev">&darr;</span></div>
       <div class="set" id="clearCache"><div class="sl"><b>Check for updates</b><p>Clears the app cache and reloads &middot; data is kept</p></div><span class="chev">&rsaquo;</span></div>
       <div class="set" id="rollbackUpdate"><div class="sl"><b>Roll back last update</b><p>Go back one version if this one misbehaves</p></div><span class="chev">&larr;</span></div>
@@ -3689,6 +3770,74 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
   <button class="btn" id="clSave" style="margin-top:14px">Save client</button>
   <div class="two" style="margin-top:9px"><button class="btn neutral" id="clCancel">Cancel</button><button class="btn neutral" id="clDelete" style="border-color:var(--dgr);color:var(--dgr);display:none">Delete</button></div>
 </div></div>
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onbT1" hidden>
+  <div class="onb-in">
+    <div class="onb-top"><button type="button" class="onb-back" id="onbBack" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="onb-dots" id="onbDots"><i></i><i></i><i></i><i></i></div><span class="onb-n" id="onbN">1 of 4</span></div>
+    <section class="onb-step" data-os="1">
+      <div class="onb-logo"><img src="icon-192-v100.png" alt=""></div>
+      <h2 id="onbT1">Welcome to Fareo</h2>
+      <p class="onb-sub">Your shifts, pay and tax in one place. Let&rsquo;s set it up for you &mdash; it takes about a minute.</p>
+      <p class="onb-from" id="onbFrom" hidden></p>
+      <label class="fl" for="onbName">What should we call you?</label>
+      <input id="onbName" type="text" maxlength="24" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
+      <p class="onb-note">Already use Fareo on another phone? Finish this, then restore your backup in Settings.</p>
+    </section>
+    <section class="onb-step" data-os="2" hidden>
+      <h2>How you&rsquo;re paid</h2>
+      <p class="onb-sub">Fareo works out your share of every shift from this.</p>
+      <label class="fl">Your driver share (commission)</label>
+      <div class="onb-pcts" id="onbPcts"></div>
+      <div class="onb-pct-other" id="onbPctOther" hidden><input id="onbPct" type="number" inputmode="decimal" min="1" max="100" step="0.5" placeholder="e.g. 52.5"><span>%</span></div>
+      <p class="onb-hint" id="onbPctHint"></p>
+      <div class="two">
+        <div><label class="fl" for="onbWs">Week starts on</label><select id="onbWs"></select></div>
+        <div><label class="fl" for="onbCd">Paid on</label><select id="onbCd"></select></div>
+      </div>
+      <div class="two">
+        <div><label class="fl" for="onbRego">Car rego</label><input id="onbRego" type="text" placeholder="e.g. 1234AB" autocapitalize="characters" autocomplete="off" maxlength="40"></div>
+        <div><label class="fl" for="onbState">State</label><select id="onbState"><option value="VIC">VIC</option><option value="NSW">NSW</option><option value="QLD">QLD</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="ACT">ACT</option><option value="NT">NT</option></select></div>
+      </div>
+      <p class="onb-note">More than one car? Separate regos with a comma. You can change all of this later in Settings.</p>
+    </section>
+    <section class="onb-step" data-os="3" hidden>
+      <h2>Pick your features</h2>
+      <p class="onb-sub">Choose what you&rsquo;ll use. Anything you leave out stays locked until you ask for it.</p>
+      <div class="onb-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Always included</b><small>Log Shift, Weekly totals and Settings</small></span></div>
+      <div class="onb-feats" id="onbFeats"></div>
+    </section>
+    <section class="onb-step" data-os="4" hidden>
+      <div class="onb-done-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2 id="onbDoneT">You&rsquo;re all set</h2>
+      <p class="onb-sub" id="onbDoneSub"></p>
+      <div class="onb-sum" id="onbSum"></div>
+    </section>
+    <div class="onb-foot"><button type="button" class="btn" id="onbNext">Get started</button></div>
+  </div>
+</div>
+<div class="modal" id="lockModal"><div class="sheet">
+  <div class="grip"></div>
+  <div class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+  <h3 id="lkTitle">Locked</h3>
+  <p class="csub" id="lkSub"></p>
+  <button type="button" class="btn" id="lkAsk">Ask to unlock</button>
+  <p class="lk-state" id="lkState" hidden></p>
+  <label class="fl" for="lkCode" style="margin-top:12px">Got an unlock code?</label>
+  <div class="lk-code"><input id="lkCode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" placeholder="CODE"><button type="button" class="btn neutral" id="lkGo">Unlock</button></div>
+  <button type="button" class="btn neutral" id="lkClose" style="margin-top:10px">Not now</button>
+</div></div>
+<div class="modal" id="codeModal"><div class="sheet" style="max-height:92vh;overflow:auto">
+  <div class="grip"></div>
+  <h3>Make an unlock code</h3>
+  <p class="csub">Paste the request a driver sent you. Each code only works on that driver&rsquo;s phone.</p>
+  <textarea id="cmReq" rows="3" placeholder="Paste the message, or just the request ID e.g. FX-RPT-7K3QX9" style="width:100%;box-sizing:border-box;border-radius:9px;padding:10px;font-size:14px;background:var(--field);border:1.5px solid var(--bd2);color:var(--fink);-webkit-text-fill-color:var(--fink);font-weight:600"></textarea>
+  <label class="fl">Unlock</label>
+  <select id="cmFeat"></select>
+  <div class="cm-out" id="cmOut" hidden></div>
+  <label class="fl" for="cmPhone" style="margin-top:12px">Your WhatsApp number</label>
+  <input id="cmPhone" type="tel" inputmode="tel" placeholder="So drivers you invite can message you">
+  <p class="onb-note" style="margin-top:4px">Saved on this phone and added to links you share, so requests come straight to you.</p>
+  <button type="button" class="btn neutral" id="cmClose" style="margin-top:10px">Done</button>
+</div></div>
 <div class="modal" id="shareAddrModal"><div class="sheet">
   <div class="grip"></div>
   <h3>Share address</h3>
@@ -3812,8 +3961,13 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.25';
+var APP_VERSION='16.26';
 var CHANGELOG=[
+  {v:'16.26',date:'December 11, 2026',notes:[
+    ['Feature','Get started: a new driver sets up Fareo in four short steps \u2014 name, driver share (commission), week and pay day, car rego, then picks the features they want.'],
+    ['Feature','Features they don\u2019t pick stay locked. Tapping a locked one sends you a WhatsApp request; you make a code in Settings \u203a Profile \u203a Make an unlock code, and it only works on their phone.'],
+    ['Feature','Share Fareo: send the app link from Settings \u203a Profile or Settings \u203a Help. Drivers who open your link see who shared it and their requests come to you.'],
+    ['UI/UX','Settings \u203a Profile now shows Your Fareo: which features are on, which are locked, and where to enter a code.']]},
   {v:'16.25',date:'December 11, 2026',notes:[
     ['Feature','Smarter address book search: find clients by name, nickname, initials (HN), suburb, street, phone digits, needs (wheelchair) or notes. Small typos still match, several words narrow it down, and matches are highlighted.'],
     ['Feature','Paste a booking message: in New client, paste an SMS or email and Fareo fills in the name, phone, carer, needs and addresses, including places like schools and hospitals.'],
@@ -4329,9 +4483,10 @@ var CHANGELOG=[
   ]}
 ];
 
+var FX_FRESH=!localStorage.getItem('fareo_settings');
 var settings=load('fareo_settings',{pct:55,levy:1.20,fuel:'Diesel',regos:['5088M'],theme:'dark',weekStart:4,creditedDay:5,autocomplete:true,fuelMode:'reimbursed',gstBase:'weekly',basWeeklyV1:1,state:'VIC'});
 function migrateSettings(){
-  if(!settings.regos||!settings.regos.length)settings.regos=['5088M'];
+  if(!settings.regos||!settings.regos.length)settings.regos=(settings.onbPending||settings.onboarded||FX_FRESH)?[]:['5088M'];
   if(settings.creditedDay==null)settings.creditedDay=5;
   if(settings.autocomplete==null)settings.autocomplete=true;
   if(settings.fuelMode!=='driver'&&settings.fuelMode!=='reimbursed')settings.fuelMode='reimbursed';
@@ -8910,7 +9065,7 @@ $('#csvBtn').onclick=function(){
   deliverFile(csvBlob(shiftsCsvRows()),'Fareo-shifts_'+fileStamp()+'.csv','Fareo shifts','Shifts CSV ready');
 };
 /* ---------- settings ---------- */
-function renderSettings(){try{updateWaUI()}catch(_){}
+function renderSettings(){try{updateWaUI()}catch(_){}try{renderProf()}catch(_){}
   $('#setPct').value=settings.pct;$('#setLevy').value=settings.levy;if($('#setLevyMode'))$('#setLevyMode').value=levyByAmount()?'amount':'trips';levyModeUI();$('#setFuel').value=settings.fuel;if($('#setEftpos'))$('#setEftpos').value=eftOn()?'eftpos':'normal';eftUI();$('#setTheme').value=settings.theme;
   $('#setGstBase').value=settings.gstBase;gstBaseUI();
   var stState=$('#setState');if(stState)stState.value=settings.state||'VIC';
@@ -9399,7 +9554,7 @@ function mergeData(local,remote){
   out.fareo_settings=JSON.stringify(ls);
   return out;
 }
-function reloadAll(){settings=load('fareo_settings',settings)||settings;migrateSettings();entries=load('fareo_entries',[])||[];deductions=load('fareo_deductions',[])||[];recurring=load('fareo_recurring',[])||[];fuelManual=load('fareo_fuelManual',[])||[];if(KV.isOff())receipts=load('fareo_receipts',[])||[];names=load('fareo_names',[])||[];clients=load('fareo_clients',[])||[];if(!Array.isArray(clients))clients=[];runPlan=load('fareo_run_plan',[])||[];if(!Array.isArray(runPlan))runPlan=[];bookings=load('fareo_bookings',[])||[];if(!Array.isArray(bookings))bookings=[];draft=normalizeDraft(load('fareo_draft',draft));if(typeof draftHasWork==='function'&&!draftHasWork(draft)){draft.date=todayStr();draft.rego=''}clearReceiptAttach();try{renderNames();rowInputs();render();var a=document.querySelector('.screen.on');if(a){var t=a.dataset.tab;if(t==='weekly')renderWeekly();if(t==='reports')renderReports();if(t==='settings')renderSettings();if(t==='runs')renderRuns();if(t==='book')renderBook();if(t==='bookings')renderBookings()}try{renderBkHome()}catch(_){}}catch(_){}}
+function reloadAll(){settings=load('fareo_settings',settings)||settings;migrateSettings();entries=load('fareo_entries',[])||[];deductions=load('fareo_deductions',[])||[];recurring=load('fareo_recurring',[])||[];fuelManual=load('fareo_fuelManual',[])||[];if(KV.isOff())receipts=load('fareo_receipts',[])||[];names=load('fareo_names',[])||[];clients=load('fareo_clients',[])||[];if(!Array.isArray(clients))clients=[];runPlan=load('fareo_run_plan',[])||[];if(!Array.isArray(runPlan))runPlan=[];bookings=load('fareo_bookings',[])||[];if(!Array.isArray(bookings))bookings=[];draft=normalizeDraft(load('fareo_draft',draft));if(typeof draftHasWork==='function'&&!draftHasWork(draft)){draft.date=todayStr();draft.rego=''}clearReceiptAttach();try{renderNames();rowInputs();render();var a=document.querySelector('.screen.on');if(a){var t=a.dataset.tab;if(t==='weekly')renderWeekly();if(t==='reports')renderReports();if(t==='settings')renderSettings();if(t==='runs')renderRuns();if(t==='book')renderBook();if(t==='bookings')renderBookings()}try{renderBkHome()}catch(_){}}catch(_){}try{applyFeats();renderProf();if(settings.onboarded||settings.owner){var ov=$('#onb');if(ov&&!ov.hidden){ov.hidden=true;document.documentElement.classList.remove('onb-open')}}}catch(_){}}
 
 /* ================= Bookings: taxi booking reminders =================
    Lightweight: date, time, From, To (+ optional passenger, mobile, notes).
@@ -9472,7 +9627,7 @@ function bkIcs(b){function z(n){return String(n).padStart(2,'0')}function u(d){r
 /* ---------- editor ---------- */
 var bkDraft=null,bkActive='from',bkHotEditing=false;
 function bkDefaultTime(){var d=new Date(Date.now()+60*60000);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
-function openBooking(id){var b=id?bookings.filter(function(x){return x.id===id})[0]:null;
+function openBooking(id){if(!featOn('bookings')){openLock('bookings');return}var b=id?bookings.filter(function(x){return x.id===id})[0]:null;
   bkDraft=b?JSON.parse(JSON.stringify(b)):{id:null,date:todayStr(),time:bkDefaultTime(),from:'',to:'',name:'',phone:'',notes:'',remind:settings.bkRemind!=null?settings.bkRemind:30};
   $('#bkEyebrow').textContent=b?(b.status==='cancelled'?'Cancelled booking':'Edit booking'):'New booking';var dz=$('#bkEdDanger');if(dz){dz.hidden=!b;$('#bkEdCancelBk').hidden=!b||b.status!=='upcoming'}$('#bkSave').textContent=b?'Save changes':'Save booking';
   $('#bkDate').value=bkDraft.date;$('#bkDate').min=b?'':todayStr();$('#bkTime').value=bkDraft.time;
@@ -11292,6 +11447,215 @@ document.addEventListener('focusout',function(e){var t=e.target;if(!t)return;
   if(t.id==='clName'&&t.value.trim()){var n=abTidyName(t.value);if(n!==t.value)t.value=n}});
 if($('#bookSearch'))$('#bookSearch').onkeydown=function(e){if(e.key!=='Enter')return;e.preventDefault();var cards=$$('#cliList .cli');
   if(cards.length===1)openClient(cards[0].dataset.cid);else if(!cards.length&&String(bookQ||'').trim())openClientPrefill(abParse(bookQ));else{try{this.blur()}catch(_){}}};
+/* ---------- get started, feature locks, unlock codes, share ---------- */
+var FEAT_ICO={
+  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg>',
+  clients:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  bookings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/><path d="M12 12v8M9 15l3-3 3 3"/></svg>',
+  weather:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3.5"/><path d="M8 2v1.5M2 9h1.5M3.8 4.8l1 1M12.2 4.8l-1 1"/><path d="M9 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.2 1.6A2.8 2.8 0 0 0 9 20z"/></svg>'};
+var FEATS=[
+  {k:'reports',c:'RPT',t:'Reports & tax',s:'Your share by week, quarter and year, BAS and GST, tax set-aside, cash on hand and PDF reports.',tabs:['reports']},
+  {k:'clients',c:'CLI',t:'Clients & run plan',s:'Address book for regular passengers, school runs and one-tap navigation.',tabs:['runs']},
+  {k:'bookings',c:'BKG',t:'Bookings',s:'Save upcoming jobs with pickup reminders and a message for the customer.',tabs:['bookings']},
+  {k:'backup',c:'DRV',t:'Google Drive backup',s:'Automatic backups to your own Google Drive, with one-tap restore.',tabs:[]},
+  {k:'weather',c:'WTR',t:'Weather',s:'Today’s weather and rain alerts on the home screen.',tabs:[]}];
+function featDef(k){for(var i=0;i<FEATS.length;i++)if(FEATS[i].k===k)return FEATS[i];return null}
+function isOwner(){return !!settings.owner}
+function featOn(k){if(!settings.feats||isOwner())return true;return settings.feats[k]===true}
+function featOfTab(tab){for(var i=0;i<FEATS.length;i++)if(FEATS[i].tabs.indexOf(tab)>=0)return FEATS[i].k;return ''}
+function tabLocked(tab){var k=featOfTab(tab);return k&&!featOn(k)?k:''}
+function applyFeats(){
+  var root=document.documentElement;
+  FEATS.forEach(function(f){root.classList.toggle('lk-'+f.k,!featOn(f.k))});
+  $$('.hub-sat[data-hub]').forEach(function(b){var k=featOfTab(resolveTabPure(b.dataset.hub)),lk=!!(k&&!featOn(k));b.classList.toggle('is-locked',lk);if(lk)b.setAttribute('aria-label',(b.textContent||'').trim()+' (locked)');else b.removeAttribute('aria-label')});
+}
+function resolveTabPure(t){return t==='book'?'runs':(t==='refresh'?'settings':t)}
+/* short id for this phone and the codes made from it */
+function fxHash(str){var h1=0xdeadbeef^0,h2=0x41c6ce57^0;for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+var FX_AB='ACDEFHJKMNPRTUVWXY3479';
+function fxStr(n,len){var s='';for(var i=0;i<len;i++){s+=FX_AB[n%FX_AB.length];n=Math.floor(n/FX_AB.length)}return s}
+function fxDev(){return fxStr(fxHash('fareo-dev|'+deviceId()),6)}
+function fxCode(dev,k){return fxStr(fxHash('fareo-unlock|v1|'+String(dev).toUpperCase()+'|'+k+'|t4x1-route-meter'),6)}
+function fxReqId(k){var f=featDef(k);return 'FX-'+(f?f.c:'ALL')+'-'+fxDev()}
+function ownerInfo(){var o=settings.ownerContact||{};if(isOwner())return {n:settings.driverName||'',p:settings.ownerPhone||''};return {n:o.n||'',p:o.p||''}}
+function fxWaNum(p){var d=String(p||'').replace(/\D/g,'');if(/^0\d{9}$/.test(d))d='61'+d.slice(1);return d}
+/* try a code against the locked features on this phone */
+function fxTry(code){
+  code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<6)return null;
+  var dev=fxDev();
+  if(code===fxCode(dev,'owner')){settings.owner=1;return 'owner'}
+  if(code===fxCode(dev,'all')){if(!settings.feats)settings.feats={};FEATS.forEach(function(f){settings.feats[f.k]=true});return 'all'}
+  for(var i=0;i<FEATS.length;i++){if(code===fxCode(dev,FEATS[i].k)){if(!settings.feats)settings.feats={};settings.feats[FEATS[i].k]=true;return FEATS[i].k}}
+  return null}
+function fxApply(code){
+  var r=fxTry(code);
+  if(!r){toast('That code doesn’t work on this phone','warn');try{buzz(30)}catch(_){}return false}
+  if(settings.feats)settings.feats._at=Date.now();
+  if(settings.reqs){if(r==='all'||r==='owner')settings.reqs={};else delete settings.reqs[r]}
+  save('fareo_settings',settings);applyFeats();try{renderProf()}catch(_){}
+  var lbl=r==='owner'?'Owner tools unlocked':(r==='all'?'Every feature unlocked':featDef(r).t+' unlocked');
+  try{sfx('success');buzz(12)}catch(_){}
+  if(typeof vanFx==='function')vanFx(lbl,'Enjoy');else toast(lbl,'success');
+  return r}
+/* ----- lock sheet ----- */
+var lkFeat='';
+function openLock(k){var f=featDef(k);if(!f)return;lkFeat=k;
+  $('#lkTitle').textContent=f.t+' is locked';
+  var o=ownerInfo();$('#lkSub').textContent=f.s+' Ask '+(o.n||'whoever shared Fareo with you')+' for an unlock code.';
+  $('#lkAsk').textContent=o.n?'Ask '+o.n+' to unlock':'Ask for an unlock code';
+  var rq=(settings.reqs||{})[k],st=$('#lkState');st.hidden=!rq;if(rq)st.textContent='Asked '+gdAgoSafe(rq)+'. Enter the code when it arrives.';
+  $('#lkCode').value='';showModal('lockModal')}
+function gdAgoSafe(t){try{return gdAgo(t)}catch(_){return 'earlier'}}
+function fxRequest(k){
+  var f=featDef(k),o=ownerInfo(),me=settings.driverName||'a Fareo driver';
+  var msg='Hi'+(o.n?' '+o.n:'')+', it’s '+me+'. Can you unlock '+(f?f.t:'all features')+' in my Fareo?\nRequest: '+fxReqId(k);
+  settings.reqs=settings.reqs||{};settings.reqs[k]=Date.now();save('fareo_settings',settings);
+  var n=fxWaNum(o.p);
+  if(n){window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank')}
+  else if(navigator.share){navigator.share({text:msg,title:'Fareo unlock request'}).catch(function(){})}
+  else copyTxt(msg);
+  toast('Request ready to send');try{renderProf()}catch(_){}
+}
+/* ----- share link ----- */
+function fxB64(o){try{return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(_){return ''}}
+function fxUnB64(s){try{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(_){return null}}
+function appBase(){var u=location.origin+location.pathname;return u.replace(/(index|404)\.html$/,'')}
+function shareLink(){var o=ownerInfo(),pay={};if(o.n)pay.o=o.n;if(o.p)pay.p=o.p;pay.ws=settings.weekStart;pay.cd=settings.creditedDay;pay.st=settings.state||'VIC';if(isOwner())pay.pct=settings.pct;
+  return appBase()+'#join='+fxB64(pay)}
+function shareApp(){
+  var url=shareLink();
+  var text='Try Fareo — the taxi shift app '+(settings.driverName?settings.driverName+' uses':'I use')+' for pay, tax and bookings. Open the link, then Add to Home screen:';
+  try{sfx('tap')}catch(_){}
+  if(navigator.share){navigator.share({title:'Fareo',text:text,url:url}).catch(function(e){if(e&&e.name==='AbortError')return;copyTxt(text+' '+url)});return}
+  copyTxt(text+' '+url);toast('Link copied — paste it in a message');
+}
+/* ----- owner: make a code ----- */
+function cmRender(){
+  var txt=$('#cmReq').value||'',m=txt.toUpperCase().match(/FX-([A-Z]{3})-([A-Z0-9]{6})/),out=$('#cmOut');
+  var sel=$('#cmFeat');
+  if(m){var f=FEATS.filter(function(x){return x.c===m[1]})[0];if(f&&!sel._touched)sel.value=f.k;else if(m[1]==='ALL'&&!sel._touched)sel.value='all'}
+  var dev=m?m[2]:(/^[A-Z0-9]{6}$/.test(txt.trim().toUpperCase())?txt.trim().toUpperCase():'');
+  if(!dev){out.hidden=true;return}
+  var k=sel.value,code=fxCode(dev,k),f=featDef(k),lbl=k==='all'?'all features':(k==='owner'?'owner tools':f.t);
+  var link=appBase()+'#unlock='+code;
+  out.innerHTML='<small>Code for '+esc(lbl)+' on phone '+esc(dev)+'</small><b>'+code+'</b><button type="button" class="btn" id="cmSend">Send code to driver</button>';
+  out.hidden=false;out._msg='Your Fareo unlock code for '+lbl+': '+code+'\nTap to unlock: '+link;
+}
+function openCodeMaker(){
+  var sel=$('#cmFeat');sel.innerHTML=FEATS.map(function(f){return '<option value="'+f.k+'">'+esc(f.t)+'</option>'}).join('')+'<option value="all">All features</option><option value="owner">Owner tools (your other phone)</option>';sel._touched=false;
+  $('#cmReq').value='';$('#cmOut').hidden=true;$('#cmPhone').value=settings.ownerPhone||'';showModal('codeModal');
+}
+/* ----- profile card ----- */
+function renderProf(){
+  var box=$('#profCard');if(!box)return;
+  var own=isOwner(),full=!settings.feats,o=ownerInfo();
+  var on=FEATS.filter(function(f){return featOn(f.k)}),off=FEATS.filter(function(f){return !featOn(f.k)});
+  var h='<div class="pf-h"><b>Your Fareo</b><span class="pf-tag">'+(own?'Owner · full access':(full?'Full access':on.length+' of '+FEATS.length+' features'))+'</span></div>';
+  if(!full||own){
+    h+=FEATS.map(function(f){var lk=!featOn(f.k),rq=(settings.reqs||{})[f.k];
+      return '<div class="pf-feat'+(lk?' is-locked':'')+'"><i>'+FEAT_ICO[f.k]+'</i><span><b>'+esc(f.t)+'</b><small>'+(lk?(rq?'Requested · waiting for a code':'Locked'):'On')+'</small></span>'+(lk?'<button type="button" data-pflock="'+f.k+'">'+(rq?'Enter code':'Unlock')+'</button>':'<span class="pf-on">✓</span>')+'</div>'}).join('');
+  }
+  if(!full&&!own&&o.n)h+='<p class="onb-note" style="margin-top:6px">Set up by '+esc(o.n)+'. Locked features need a code from them.</p>';
+  h+='<div class="pf-acts"><button type="button" class="btn" id="pfShare">Share Fareo</button>'+(own?'<button type="button" class="btn neutral" id="pfCodes">Make an unlock code</button>':(off.length?'<button type="button" class="btn neutral" id="pfCode">Enter a code</button>':''))+'</div>';
+  if(own)h+='<p class="onb-note" style="margin-top:8px">Drivers who open your link get a guided setup. They ask you for codes to unlock more.'+(settings.ownerPhone?'':' Add your WhatsApp number under Make an unlock code so their requests come straight to you.')+'</p>';
+  box.innerHTML=h;
+}
+/* ----- onboarding ----- */
+var onbStep=1,onbPick={},onbPct=null;
+var ONB_DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function onbShow(){
+  var ov=$('#onb');if(!ov)return;
+  var inv=settings.ownerContact||{};
+  var fr=$('#onbFrom');if(inv.n){fr.textContent=inv.n+' shared Fareo with you.';fr.hidden=false}else fr.hidden=true;
+  $('#onbName').value=settings.driverName||'';
+  var ds=ONB_DAYS.map(function(d,i){return '<option value="'+i+'">'+d+'</option>'}).join('');
+  $('#onbWs').innerHTML=ds;$('#onbCd').innerHTML=ds;$('#onbWs').value=String(settings.weekStart!=null?settings.weekStart:4);$('#onbCd').value=String(settings.creditedDay!=null?settings.creditedDay:5);
+  $('#onbState').value=settings.state||'VIC';
+  $('#onbRego').value='';
+  onbPct=settings._invPct!=null?Number(settings._invPct):null;
+  $('#onbPcts').innerHTML=[45,50,55,60,65].map(function(p){return '<button type="button" data-opct="'+p+'">'+p+'%</button>'}).join('')+'<button type="button" data-opct="other">Other</button>';
+  onbPick={};
+  $('#onbFeats').innerHTML=FEATS.map(function(f){return '<button type="button" class="onb-feat" data-ofeat="'+f.k+'" aria-pressed="false"><span class="of-ico">'+FEAT_ICO[f.k]+'</span><span class="of-t"><b>'+esc(f.t)+'</b><small>'+esc(f.s)+'</small></span><span class="of-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>'}).join('');
+  onbPaintPct();onbGo(1);ov.hidden=false;document.documentElement.classList.add('onb-open');
+}
+function onbPaintPct(){
+  var std=[45,50,55,60,65],other=onbPct!=null&&std.indexOf(onbPct)<0||onbPct==='other';
+  $$('#onbPcts [data-opct]').forEach(function(b){var v=b.dataset.opct;b.classList.toggle('is-on',v==='other'?other:Number(v)===onbPct)});
+  $('#onbPctOther').hidden=!other;if(other&&onbPct!=='other'&&onbPct!=null)$('#onbPct').value=onbPct;
+  var p=onbPctVal(),hint=$('#onbPctHint');
+  hint.textContent=p?'On a $1,000 week you keep $'+(p*10).toFixed(2).replace(/\.00$/,'')+' before costs.':'Tap the share your operator pays you.';
+}
+function onbPctVal(){if(onbPct==='other'||(onbPct!=null&&[45,50,55,60,65].indexOf(onbPct)<0)){var v=parseFloat($('#onbPct').value);return v>0&&v<=100?v:null}return onbPct}
+function onbGo(n){
+  onbStep=n;$$('#onb .onb-step').forEach(function(s){s.hidden=Number(s.dataset.os)!==n});
+  $$('#onbDots i').forEach(function(d,i){d.classList.toggle('is-on',i<n)});
+  $('#onbN').textContent=n+' of 4';$('#onbBack').hidden=n===1;
+  $('#onbNext').textContent=n===1?'Get started':(n===3?(Object.keys(onbPick).filter(function(k){return onbPick[k]}).length?'Continue':'Continue with the basics'):(n===4?'Start using Fareo':'Continue'));
+  if(n===4)onbSummary();
+  var ov=$('#onb');if(ov)ov.scrollTop=0;
+}
+function onbSummary(){
+  var name=$('#onbName').value.trim(),picked=FEATS.filter(function(f){return onbPick[f.k]}),left=FEATS.filter(function(f){return !onbPick[f.k]}),o=settings.ownerContact||{};
+  $('#onbDoneT').textContent=name?'You’re all set, '+name:'You’re all set';
+  $('#onbDoneSub').textContent=left.length?'Locked features stay out of your way. Need one later? Settings › Profile › Unlock'+(o.n?' sends '+o.n+' a request.':'.'):'Everything is switched on.';
+  var regos=$('#onbRego').value.split(',').map(function(r){return r.trim().toUpperCase()}).filter(Boolean);
+  $('#onbSum').innerHTML='<div><span>Driver share</span><b>'+onbPctVal()+'%</b></div><div><span>Week</span><b>'+ONB_DAYS[$('#onbWs').value].slice(0,3)+' start · paid '+ONB_DAYS[$('#onbCd').value].slice(0,3)+'</b></div>'+(regos.length?'<div><span>Car</span><b>'+esc(regos.join(', '))+'</b></div>':'')+'<div><span>Features</span><b>'+esc(['Log Shift','Weekly'].concat(picked.map(function(f){return f.t})).join(', '))+'</b></div>'+(left.length?'<div><span>Locked</span><b>'+esc(left.map(function(f){return f.t}).join(', '))+'</b></div>':'');
+}
+function onbNext(){
+  if(onbStep===1){var nm=$('#onbName').value.trim();if(!nm){toast('Add your name','warn');$('#onbName').focus();return}onbGo(2);return}
+  if(onbStep===2){if(!onbPctVal()){toast('Pick your driver share','warn');return}onbGo(3);return}
+  if(onbStep===3){onbGo(4);return}
+  onbFinish();
+}
+function onbFinish(){
+  settings.driverName=abTidyName($('#onbName').value).slice(0,24);
+  settings.pct=onbPctVal();settings.weekStart=Number($('#onbWs').value);settings.creditedDay=Number($('#onbCd').value);settings.state=$('#onbState').value||'VIC';
+  settings.regos=$('#onbRego').value.split(',').map(function(r){return r.trim().toUpperCase().replace(/\s+/g,'')}).filter(Boolean);
+  settings.feats={};FEATS.forEach(function(f){settings.feats[f.k]=!!onbPick[f.k]});settings.feats._at=Date.now();
+  settings.onboarded=Date.now();delete settings._invPct;delete settings.owner;
+  try{draft=freshDraft(settings.regos[0]||'')}catch(_){}
+  persist();applyFeats();
+  var ov=$('#onb');ov.hidden=true;document.documentElement.classList.remove('onb-open');
+  try{renderNames();rowInputs();render();renderHub();renderProf()}catch(_){}
+  try{sfx('success');buzz(12)}catch(_){}
+  if(typeof vanFx==='function')vanFx('Welcome, '+settings.driverName,'Tap Log Shift to start');else toast('Welcome to Fareo','success');
+}
+document.addEventListener('click',function(e){
+  var t=e.target,x;if(!t||!t.closest)return;
+  if(t.closest('#onbNext')){onbNext();return}
+  if(t.closest('#onbBack')){if(onbStep>1)onbGo(onbStep-1);return}
+  if((x=t.closest('[data-opct]'))){var v=x.dataset.opct;onbPct=v==='other'?'other':Number(v);onbPaintPct();if(v==='other')try{$('#onbPct').focus()}catch(_){}try{sfx('tap')}catch(_){}return}
+  if((x=t.closest('[data-ofeat]'))){var k=x.dataset.ofeat;onbPick[k]=!onbPick[k];x.setAttribute('aria-pressed',onbPick[k]?'true':'false');try{sfx('tap');buzz(6)}catch(_){}onbGo(3);return}
+  if((x=t.closest('[data-pflock]'))){openLock(x.dataset.pflock);return}
+  if(t.closest('#pfCode')){var off=FEATS.filter(function(f){return !featOn(f.k)})[0];if(off)openLock(off.k);return}
+  if(t.closest('#pfShare')||t.closest('#shareApp')){shareApp();return}
+  if(t.closest('#pfCodes')){openCodeMaker();return}
+  if(t.closest('#lkAsk')){fxRequest(lkFeat);openLock(lkFeat);return}
+  if(t.closest('#lkGo')){var r=fxApply($('#lkCode').value);if(r){closeModal('lockModal');var f=featDef(lkFeat);if(f&&f.tabs[0]&&featOn(lkFeat))setTimeout(function(){go(f.tabs[0])},250)}return}
+  if(t.closest('#lkClose')){closeModal('lockModal');return}
+  if(t.closest('#cmSend')){var m=$('#cmOut')._msg;if(!m)return;if(navigator.share)navigator.share({text:m,title:'Fareo unlock code'}).catch(function(){copyTxt(m)});else copyTxt(m);return}
+  if(t.closest('#cmClose')){closeModal('codeModal');return}
+});
+document.addEventListener('input',function(e){var id=e.target&&e.target.id;
+  if(id==='onbPct')onbPaintPct();
+  if(id==='cmReq')cmRender();
+  if(id==='cmPhone'){settings.ownerPhone=e.target.value.trim();save('fareo_settings',settings);try{renderProf()}catch(_){}}
+});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='cmFeat'){e.target._touched=true;cmRender()}});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var id=e.target&&e.target.id;if(id==='onbName'||id==='onbPct'){e.preventDefault();onbNext()}if(id==='lkCode'){e.preventDefault();$('#lkGo').click()}});
+window.addEventListener('hashchange',function(){if(/^#(unlock|join)=/.test(location.hash||''))fxReadHash()});
+/* links: #join=… (shared app link) and #unlock=CODE */
+function fxReadHash(){
+  var h=location.hash||'',m;
+  if((m=h.match(/^#join=([\w-]+)/))){var d=fxUnB64(m[1]);
+    if(d&&!isOwner()){if(d.o||d.p)settings.ownerContact={n:String(d.o||'').slice(0,30),p:String(d.p||'').slice(0,20)};
+      if(FX_FRESH){if(d.ws!=null)settings.weekStart=Number(d.ws);if(d.cd!=null)settings.creditedDay=Number(d.cd);if(d.st)settings.state=String(d.st);if(d.pct)settings._invPct=Number(d.pct)}
+      save('fareo_settings',settings)}
+    try{history.replaceState(null,'','#hub')}catch(_){}return}
+  if((m=h.match(/^#unlock=([A-Za-z0-9]+)/))){try{history.replaceState(null,'','#hub')}catch(_){}setTimeout(function(){fxApply(m[1])},600)}
+}
 /* ---------- update popup ---------- */
 var updReg=null,updShown=false;
 /* ---------- update flow: progress → reload → celebration ---------- */
@@ -11639,7 +12003,7 @@ function syncTrailBtns(){
 }
 function applyTab(tab){
   tab=resolveTab(tab);
-  if(TABS.indexOf(tab)<0)tab='hub';
+  if(TABS.indexOf(tab)<0||tabLocked(tab))tab='hub';
   curTab=tab;
   $$('.screen').forEach(function(s){s.classList.toggle('on',s.dataset.tab===tab)});
   var home=$('#homeBtn');if(home)home.classList.toggle('on',tab==='hub');
@@ -11658,6 +12022,7 @@ function applyTab(tab){
 function go(tab){
   var want=tab;tab=resolveTab(tab);
   if(TABS.indexOf(tab)<0)return;
+  var lkk=tabLocked(tab);if(lkk){openLock(lkk);return}
   buzz(6);
   if(tab===curTab){if(want==='book')setClientPane('book');if(tab==='hub')window.scrollTo({top:0});return}
   applyTab(tab);
@@ -11715,6 +12080,11 @@ var _vl=$('#versionLine');if(_vl)_vl.textContent='Version '+APP_VERSION+' \u00b7
 applyCalm();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(settings.theme==='system')applyTheme()});
 applyTheme();renderNames();rowInputs();render();setSub(1);renderDeadlines();updateReceiptUI();
+try{
+  if(FX_FRESH){settings.onbPending=1;settings.regos=[];delete settings.driverName;try{draft=freshDraft('')}catch(_){}save('fareo_settings',settings)}
+  else if(!settings.onbPending&&!settings.onboarded&&settings.feats==null&&settings.owner==null){settings.owner=1;save('fareo_settings',settings)}
+  fxReadHash();applyFeats();
+}catch(_){}
 (function(){
   var h=(location.hash||'').replace(/^#/,'');
   if(h==='book'||h==='refresh'){applyTab(h);h=curTab}
@@ -11814,6 +12184,7 @@ function clearFieldsSummary(){var b=[];
   return b.length?b.join(' \u00b7 '):'everything entered so far'}
 var TAB_NAMES={hub:['Home','home'],shift:['Log shift','car'],weekly:['Weekly','week'],bookings:['Bookings','cal'],runs:['Clients','users'],reports:['Reports','chart'],settings:['Settings','gear']};
 function hubItems(tab){
+  var lkh=tabLocked(resolveTabPure(tab));if(lkh)return [{t:'Unlock '+featDef(lkh).t,s:'Ask for a code',i:'open',fn:function(){openLock(lkh)}}];
   var it=[{t:'Open '+TAB_NAMES[tab][0],i:TAB_NAMES[tab][1],fn:function(){go(tab)}}];
   if(tab==='shift'){it=[{t:'Log today’s shift',i:'car',fn:function(){go('shift');setTimeout(function(){setDraftDate(todayStr())},120)}},
     {t:'Log yesterday',s:fmtDayLong(yesterdayStr()),i:'cal',fn:function(){go('shift');setTimeout(function(){setDraftDate(yesterdayStr())},120)}},
@@ -12014,6 +12385,7 @@ if($('#waClear'))$('#waClear').onclick=function(){ask('Remove WhatsApp contact?'
 updateWaUI();
 try{busyHookUp()}catch(_){}
 try{galHookUp()}catch(_){}
+try{renderProf();if(settings.onbPending&&!settings.onboarded)onbShow()}catch(_){}
 (function(){var b=document.getElementById('boot');if(!b)return;var m=document.getElementById('bootMsg');if(m)m.textContent='Ready';requestAnimationFrame(function(){b.classList.add('out');setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},420)})})();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){bindUpdateReg(reg)}).catch(function(){})})}
 </script>
