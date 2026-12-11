@@ -3961,8 +3961,10 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.26';
+var APP_VERSION='16.27';
 var CHANGELOG=[
+  {v:'16.27',date:'December 11, 2026',notes:[
+    ['UI/UX','Share Fareo now sends the short link tinyurl.com/Fareoio. A small tag on the end keeps your name and number, so drivers\u2019 unlock requests still come to you. Unlock code links use the short link too.']]},
   {v:'16.26',date:'December 11, 2026',notes:[
     ['Feature','Get started: a new driver sets up Fareo in four short steps \u2014 name, driver share (commission), week and pay day, car rego, then picks the features they want.'],
     ['Feature','Features they don\u2019t pick stay locked. Tapping a locked one sends you a WhatsApp request; you make a code in Settings \u203a Profile \u203a Make an unlock code, and it only works on their phone.'],
@@ -11522,8 +11524,10 @@ function fxRequest(k){
 function fxB64(o){try{return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(_){return ''}}
 function fxUnB64(s){try{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(_){return null}}
 function appBase(){var u=location.origin+location.pathname;return u.replace(/(index|404)\.html$/,'')}
-function shareLink(){var o=ownerInfo(),pay={};if(o.n)pay.o=o.n;if(o.p)pay.p=o.p;pay.ws=settings.weekStart;pay.cd=settings.creditedDay;pay.st=settings.state||'VIC';if(isOwner())pay.pct=settings.pct;
-  return appBase()+'#join='+fxB64(pay)}
+var SHARE_URL='https://tinyurl.com/Fareoio';
+function shareLink(){var o=ownerInfo(),n=String(o.n||'').trim().split(/\s+/)[0]||'',d=String(o.p||'').replace(/\D/g,'');
+  if(!n&&!d)return SHARE_URL;
+  return SHARE_URL+'#j='+encodeURIComponent(n.replace(/~/g,''))+'~'+d+'~'+(settings.weekStart!=null?settings.weekStart:'')+(settings.creditedDay!=null?settings.creditedDay:'')}
 function shareApp(){
   var url=shareLink();
   var text='Try Fareo — the taxi shift app '+(settings.driverName?settings.driverName+' uses':'I use')+' for pay, tax and bookings. Open the link, then Add to Home screen:';
@@ -11539,7 +11543,7 @@ function cmRender(){
   var dev=m?m[2]:(/^[A-Z0-9]{6}$/.test(txt.trim().toUpperCase())?txt.trim().toUpperCase():'');
   if(!dev){out.hidden=true;return}
   var k=sel.value,code=fxCode(dev,k),f=featDef(k),lbl=k==='all'?'all features':(k==='owner'?'owner tools':f.t);
-  var link=appBase()+'#unlock='+code;
+  var link=SHARE_URL+'#unlock='+code;
   out.innerHTML='<small>Code for '+esc(lbl)+' on phone '+esc(dev)+'</small><b>'+code+'</b><button type="button" class="btn" id="cmSend">Send code to driver</button>';
   out.hidden=false;out._msg='Your Fareo unlock code for '+lbl+': '+code+'\nTap to unlock: '+link;
 }
@@ -11645,13 +11649,15 @@ document.addEventListener('input',function(e){var id=e.target&&e.target.id;
 });
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='cmFeat'){e.target._touched=true;cmRender()}});
 document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var id=e.target&&e.target.id;if(id==='onbName'||id==='onbPct'){e.preventDefault();onbNext()}if(id==='lkCode'){e.preventDefault();$('#lkGo').click()}});
-window.addEventListener('hashchange',function(){if(/^#(unlock|join)=/.test(location.hash||''))fxReadHash()});
+window.addEventListener('hashchange',function(){if(/^#(unlock|join|j)=/.test(location.hash||''))fxReadHash()});
 /* links: #join=… (shared app link) and #unlock=CODE */
 function fxReadHash(){
   var h=location.hash||'',m;
+  if((m=h.match(/^#j=([^&]+)/))){var q=String(m[1]).split('~'),nm='';try{nm=decodeURIComponent(q[0]||'')}catch(_){nm=q[0]||''}
+    var wc=String(q[2]||'');h='#join='+fxB64({o:nm,p:q[1]||'',ws:/^\d\d$/.test(wc)?Number(wc[0]):null,cd:/^\d\d$/.test(wc)?Number(wc[1]):null});m=null}
   if((m=h.match(/^#join=([\w-]+)/))){var d=fxUnB64(m[1]);
     if(d&&!isOwner()){if(d.o||d.p)settings.ownerContact={n:String(d.o||'').slice(0,30),p:String(d.p||'').slice(0,20)};
-      if(FX_FRESH){if(d.ws!=null)settings.weekStart=Number(d.ws);if(d.cd!=null)settings.creditedDay=Number(d.cd);if(d.st)settings.state=String(d.st);if(d.pct)settings._invPct=Number(d.pct)}
+      if(FX_FRESH){if(d.ws!=null&&d.ws>=0&&d.ws<=6)settings.weekStart=Number(d.ws);if(d.cd!=null&&d.cd>=0&&d.cd<=6)settings.creditedDay=Number(d.cd);if(d.st)settings.state=String(d.st);if(d.pct)settings._invPct=Number(d.pct)}
       save('fareo_settings',settings)}
     try{history.replaceState(null,'','#hub')}catch(_){}return}
   if((m=h.match(/^#unlock=([A-Za-z0-9]+)/))){try{history.replaceState(null,'','#hub')}catch(_){}setTimeout(function(){fxApply(m[1])},600)}
