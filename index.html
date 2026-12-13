@@ -908,6 +908,29 @@ a.addr-link{display:inline;font-size:12.5px}
 .ab-dup small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ab-dup button{border:1px solid var(--bd2);background:var(--card);color:var(--head);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;flex:0 0 auto}
 .sugg button small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:1px}
+.cq{width:100%;max-width:none;box-sizing:border-box;margin:-2px 0 12px;display:flex;align-items:center;gap:8px;grid-column:1/-1;animation:riseIn .45s var(--ease) both}
+.cq[hidden],html.lk-clients .cq{display:none!important}
+.cq-find{flex:0 0 auto;display:flex;align-items:center;gap:7px;height:42px;padding:0 12px 0 11px;border-radius:999px;border:1px solid var(--bd2);background:var(--card);color:var(--head);font-size:13px;font-weight:800;cursor:pointer;transition:transform .12s}
+.cq-find:active,.cq-chip:active{transform:scale(.95)}
+.cq-find svg{width:16px;height:16px;color:var(--accent,var(--inc))}
+.cq-find i{font-style:normal;font-size:10.5px;font-weight:800;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--field);color:var(--mut);display:grid;place-items:center}
+.cq-empty{width:100%;justify-content:center;border-style:dashed;background:transparent;color:var(--mut)}
+.cq-row{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.cq-row::-webkit-scrollbar{display:none}
+.cq-chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:42px;padding:0 12px 0 5px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--head);font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .12s}
+.cq-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--inc-bg);color:var(--on-inc);font-size:11px;font-weight:800;letter-spacing:.3px}
+.cq-chip.is-today{border-color:var(--accent-line,var(--inc))}
+.cq-chip.is-today .cq-av{background:var(--accent,var(--inc));color:#0b0f14}
+.nav-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.nav-pick button{display:flex;flex-direction:column;align-items:center;gap:8px;border:1.5px solid var(--bd2);background:var(--card);color:var(--head);border-radius:16px;padding:16px 8px;cursor:pointer;font-size:14px;transition:transform .12s,border-color .15s}
+.nav-pick button:active{transform:scale(.96)}
+.nav-pick button.is-last{border-color:var(--inc)}
+.np-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.np-ico svg{width:26px;height:26px}
+.np-g{background:#1a73e8}.np-w{background:#33ccff;color:#06283d}
+.nav-rem{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--head);cursor:pointer}
+.nav-rem input{width:18px;height:18px;margin:0;accent-color:var(--inc)}
+.nav-rem small{color:var(--mut);font-weight:600}
 /* get started + feature locks */
 .onb{position:fixed;inset:0;z-index:480;background:var(--pg);overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center}
 .onb[hidden]{display:none}
@@ -2750,6 +2773,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     <button type="button" class="gd-due" id="gdDue" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M8.3 3h7.4l7 12-3.7 6.4-7-12z"/><path fill="#FFC107" d="M8.3 3 1.3 15l3.7 6.4 7-12z"/><path fill="#4285F4" d="M5 21.4h14l3.7-6.4H8.7z"/></svg><span><b>Backup due</b><small id="gdDueSub">Tap to back up to Google Drive</small></span><i aria-hidden="true">&rsaquo;</i></button>
     <div class="inst-bar" id="installBar" hidden><span class="inst-ico"><img src="icon-192-v100.png" alt=""></span><div class="inst-txt"><b>Install Fareo</b><small>Home-screen app &middot; full screen &middot; works offline</small></div><button type="button" class="inst-go" id="installGo">Install</button><button type="button" class="inst-x" id="installX" aria-label="Not now">&times;</button></div>
     <div class="bk-home" id="bkHome"></div>
+    <div class="cq" id="cqHome"></div>
     <div class="hub">
       <div class="hub-wheel">
         <span class="hub-orbit" aria-hidden="true"></span>
@@ -3295,6 +3319,7 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
       <div class="set"><div class="sl"><b>Name suggestions</b><p>Suggest past payer &amp; account names</p></div><button class="tgl" id="setAuto" aria-label="Toggle name suggestions"></button></div>
       <div class="set"><div class="sl"><b>Read hail count from photos</b><p>Scans EOS slips for Rank / Hail trips</p></div><button class="tgl on" id="setOcrHail" aria-label="Toggle hail OCR"></button></div>
       <div class="set"><div class="sl"><b>Address region <span class="help" data-help="Prioritises and predicts addresses in your Australian state (Victoria by default)." aria-label="Help">?</span></b><p>Focus for address search</p></div><select id="setState"><option value="VIC">VIC (Victoria)</option><option value="NSW">NSW</option><option value="QLD">QLD</option><option value="SA">SA</option><option value="WA">WA</option><option value="TAS">TAS</option><option value="ACT">ACT</option><option value="NT">NT</option><option value="ALL">All Australia</option></select></div>
+      <div class="set"><div class="sl"><b>Directions app <span class="help" data-help="Which app opens when you tap Navigate or an address. Shared addresses always include both a Google Maps and a Waze link." aria-label="Help">?</span></b><p>For clients, bookings and run plans</p></div><select id="setNavApp"><option value="ask">Ask each time</option><option value="google">Google Maps</option><option value="waze">Waze</option></select></div>
     </div>
         </div>
         <div class="sp-sec"><p class="grp">Accounts</p>
@@ -3838,6 +3863,17 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
   <p class="onb-note" style="margin-top:4px">Saved on this phone and added to links you share, so requests come straight to you.</p>
   <button type="button" class="btn neutral" id="cmClose" style="margin-top:10px">Done</button>
 </div></div>
+<div class="modal" id="navPickModal"><div class="sheet">
+  <div class="grip"></div>
+  <h3>Get directions</h3>
+  <p class="csub" id="navPickTo">Choose an app</p>
+  <div class="nav-pick">
+    <button type="button" data-navapp="google"><span class="np-ico np-g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><b>Google Maps</b></button>
+    <button type="button" data-navapp="waze"><span class="np-ico np-w" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14.5A7.5 7.5 0 1 1 19.5 12c0 2.7-1.7 4.6-4 5.4H9.6c-1.2 0-2.2-.6-2.8-1.4"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/><path d="M9.5 10.5h.01M14.5 10.5h.01M10 13.5c1.2.9 2.8.9 4 0"/></svg></span><b>Waze</b></button>
+  </div>
+  <label class="nav-rem"><input type="checkbox" id="navPickRem"> Always use this app <small>(change in Settings)</small></label>
+  <button type="button" class="btn neutral" id="navPickClose" style="margin-top:10px">Cancel</button>
+</div></div>
 <div class="modal" id="shareAddrModal"><div class="sheet">
   <div class="grip"></div>
   <h3>Share address</h3>
@@ -3961,8 +3997,11 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.27';
+var APP_VERSION='16.28';
 var CHANGELOG=[
+  {v:'16.28',date:'December 14, 2026',notes:[
+    ['Feature','Waze as well as Google Maps: Navigate and address links ask which app to use, or always open your pick (Settings \u203a Shifts \u203a Directions app). Shared and copied addresses include both a Google Maps and a Waze link.'],
+    ['Feature','Clients on the home screen: a Clients search button plus your clients for today\u2019s run and the ones you use most. Tap a client for directions, call, share or open.']]},
   {v:'16.27',date:'December 11, 2026',notes:[
     ['UI/UX','Share Fareo now sends the short link tinyurl.com/Fareoio. A small tag on the end keeps your name and number, so drivers\u2019 unlock requests still come to you. Unlock code links use the short link too.']]},
   {v:'16.26',date:'December 11, 2026',notes:[
@@ -9071,6 +9110,7 @@ function renderSettings(){try{updateWaUI()}catch(_){}try{renderProf()}catch(_){}
   $('#setPct').value=settings.pct;$('#setLevy').value=settings.levy;if($('#setLevyMode'))$('#setLevyMode').value=levyByAmount()?'amount':'trips';levyModeUI();$('#setFuel').value=settings.fuel;if($('#setEftpos'))$('#setEftpos').value=eftOn()?'eftpos':'normal';eftUI();$('#setTheme').value=settings.theme;
   $('#setGstBase').value=settings.gstBase;gstBaseUI();
   var stState=$('#setState');if(stState)stState.value=settings.state||'VIC';
+  var stNav=$('#setNavApp');if(stNav)stNav.value=navPref();
   $('#setCashGst').classList.toggle('on',!!settings.cashGstFree);
   var ac=$('#archiveCount');if(ac)ac.textContent=receipts.length;
   var sc=$('#setCredit');sc.innerHTML=DAYS.map(function(d,i){return '<option value="'+i+'">'+d+'</option>'}).join('');sc.value=String(settings.creditedDay);
@@ -9136,6 +9176,7 @@ if($('#setEftpos'))$('#setEftpos').onchange=function(){settings.eftpos=this.valu
 $('#setGstBase').onchange=function(){settings.gstBase=this.value;persist();gstBaseUI();try{renderReports()}catch(_){}toast(this.value==='weekly'?'BAS from weekly totals (no cash, Square or fuel)':this.value==='share'?'GST set aside on driver share':'GST set aside on full gross')};
 function gstBaseUI(){var p=$('#gstBaseSub');if(p)p.textContent=settings.gstBase==='weekly'?'Weekly totals \u00b7 no cash, Square or fuel':'What BAS sales (G1) are worked out from'}
 $('#setCashGst').onclick=function(){settings.cashGstFree=!settings.cashGstFree;persist();this.classList.toggle('on',settings.cashGstFree);renderReports();toast(settings.cashGstFree?'Cash & Square: tax-free — not in G1 or 1A':'Cash & Square: GST applies (in G1)')};
+if($('#setNavApp'))$('#setNavApp').onchange=function(){settings.navApp=this.value;persist();toast(this.value==='ask'?'Fareo will ask which app':'Directions open in '+NAV_APPS[this.value])};
 if($('#setState'))$('#setState').onchange=function(){settings.state=this.value;persist();toast('Address search focused on '+this.value)};
 if($('#setName'))$('#setName').oninput=function(){settings.driverName=this.value.trim().slice(0,24);persist();renderHub()};
 if($('#setStart'))$('#setStart').onchange=function(){settings.startTab=this.value;persist();toast('Fareo will open on '+this.options[this.selectedIndex].text)};
@@ -9709,7 +9750,7 @@ function bkCardRow(b){var at=bkAt(b),ms=at-Date.now(),late=ms<-5*60000,soon=!lat
     +'<span class="bk-t"><b>'+bkClock(at)+'</b><small>'+esc(bkDayLbl(b.date))+'</small></span>'
     +'<span class="bk-m"><span class="bk-rt">'+route+'</span>'+(b.name?'<small>'+esc(b.name)+'</small>':'')+'</span>'
     +(late?'<button type="button" class="bk-chip done" data-bkdone="'+b.id+'">Done?</button>':'<span class="bk-chip">'+(rel==='now'?'now':/^\d/.test(rel)?'in '+rel:rel)+'</span>')+'</div>'}
-function renderBkHome(){var box=$('#bkHome');if(!box)return;var up=bkUpcoming();
+function renderBkHome(){try{renderCq()}catch(_){}var box=$('#bkHome');if(!box)return;var up=bkUpcoming();
   if(!up.length){box.className='bk-home empty';box.innerHTML='<button type="button" class="bk-empty" id="bkHomeNew"><span class="bk-ico">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.6-4.3A2 2 0 0 1 8.5 7.4h7a2 2 0 0 1 1.9 1.3L19 13"/><path d="M4 13h16v4.5H4z"/><circle cx="7.5" cy="17.5" r="1.4"/><circle cx="16.5" cy="17.5" r="1.4"/></svg>'+'</span><span>Add a booking</span><i aria-hidden="true">+</i></button>';return}
   var first=up[0],ms=bkAt(first)-Date.now(),state=ms<-5*60000?'late':ms<=Math.max(60,first.remind||0)*60000?'soon':'';
   box.className='bk-home'+(state?' '+state:'');
@@ -9858,7 +9899,28 @@ function mapsUrl(addr){
   if(addr.lat!=null&&addr.lng!=null&&isFinite(addr.lat)&&isFinite(addr.lng))return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr.lat+','+addr.lng);
   return addr.line?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr.line):'';
 }
-function openMaps(addr){var u=mapsUrl(addr);if(!u){toast('No address yet');return}window.open(u,'_blank')}
+var NAV_APPS={google:'Google Maps',waze:'Waze'};
+function navPref(){var v=settings.navApp;return v==='google'||v==='waze'?v:'ask'}
+function wazeUrl(addr){
+  if(!addr)return '';
+  if(addr.lat!=null&&addr.lng!=null&&isFinite(addr.lat)&&isFinite(addr.lng))return 'https://waze.com/ul?ll='+encodeURIComponent(addr.lat+','+addr.lng)+'&navigate=yes';
+  return addr.line?'https://waze.com/ul?q='+encodeURIComponent(addr.line)+'&navigate=yes':'';
+}
+function navUrl(addr,app){return app==='waze'?wazeUrl(addr):mapsUrl(addr)}
+/* both links, for anything that gets shared or copied */
+function navLinkLines(addr,pad){pad=pad||'';var g=mapsUrl(addr),w=wazeUrl(addr),out=[];if(g)out.push(pad+'Google Maps: '+g);if(w)out.push(pad+'Waze: '+w);return out}
+var navPickAddr=null;
+function navGo(addr,app){var u=navUrl(addr,app);if(!u){toast('No address yet');return}settings.navLast=app;try{save('fareo_settings',settings)}catch(_){}window.open(u,'_blank')}
+function openMaps(addr,app){
+  if(!mapsUrl(addr)){toast('No address yet');return}
+  app=app||navPref();
+  if(app!=='ask'){navGo(addr,app);return}
+  navPickAddr=addr;
+  var to=$('#navPickTo');if(to)to.textContent=addr.line?'To '+addr.line:'Choose an app';
+  var rm=$('#navPickRem');if(rm)rm.checked=false;
+  $$('#navPickModal [data-navapp]').forEach(function(b){b.classList.toggle('is-last',b.dataset.navapp===settings.navLast)});
+  showModal('navPickModal');
+}
 function parseMapsPaste(s){
   s=String(s||'').trim();
   if(!/^https?:\/\//i.test(s)&&s.indexOf('maps')<0)return null;
@@ -9901,13 +9963,13 @@ function addrCopyText(addr,owner){
   if(who)parts.push(who);
   if(addr&&addr.title)parts.push(addr.title);
   if(addr&&addr.line)parts.push(addr.line);
-  if(u)parts.push(u);
+  if(u)parts=parts.concat(navLinkLines(addr));
   return parts.join('\n');
 }
 function copyAddr(addr,owner){
   var txt=addrCopyText(addr,owner);if(!txt){toast('Nothing to copy');return}
   var u=mapsUrl(addr);
-  var html=u?'<a href="'+u+'">'+(addr.line||addr.title||'Navigate')+'</a>':txt;
+  var html=u?'<a href="'+u+'">'+esc(addr.line||addr.title||'Navigate')+'</a><br>Google Maps: <a href="'+u+'">'+u+'</a><br>Waze: <a href="'+wazeUrl(addr)+'">'+wazeUrl(addr)+'</a>':txt;
   if(navigator.clipboard&&window.ClipboardItem){
     try{
       var item=new ClipboardItem({'text/plain':new Blob([txt],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})});
@@ -9941,7 +10003,7 @@ function shareAllAddrs(c){
     lines.push('');
     lines.push(addrLabel(a));
     if(a.line)lines.push(a.line);
-    var u=mapsUrl(a);if(u)lines.push(u);
+    lines=lines.concat(navLinkLines(a));
   });
   sharePlain(lines.join('\n'), clientLabel(c));
 }
@@ -10390,7 +10452,7 @@ function renderRuns(){
           var s = runPlan[i];
           if(s){
             var u = mapsUrl(s);
-            var txt = 'Stop #' + (i + 1) + ': ' + (s.name || '') + '\n' + (s.title ? s.title + ' — ' : '') + (s.line || '') + (u ? '\n' + u : '');
+            var txt = 'Stop #' + (i + 1) + ': ' + (s.name || '') + '\n' + (s.title ? s.title + ' — ' : '') + (s.line || '') + (u ? '\n' + navLinkLines(s).join('\n') : '');
             sharePlain(txt, s.name || 'Stop');
           }
         };
@@ -10768,8 +10830,7 @@ if($('#shareFullRun')) $('#shareFullRun').onclick = function(){
     var flStr = (s.needs && s.needs.length) ? (' [' + s.needs.join(', ') + ']') : '';
     lines.push((idx + 1) + '. ' + (s.name || 'Stop') + flStr);
     if(s.title || s.line) lines.push('   ' + (s.title ? s.title + ': ' : '') + (s.line || 'No address'));
-    var u = mapsUrl(s);
-    if(u) lines.push('   Maps: ' + u);
+    lines = lines.concat(navLinkLines(s, '   '));
   });
   sharePlain(lines.join('\n'), 'Run Plan');
 };
@@ -10951,7 +11012,7 @@ function abCardHtml(r){
   +'</div>';
 }
 function renderBook(){
-  cleanOrphanClients();
+  cleanOrphanClients();try{renderCq()}catch(_){}
   var q=String(bookQ||'').trim(),searching=!!abNorm(q);
   var chips=$('#abChips');if(chips){chips.innerHTML=abChipsHtml();chips.hidden=!clients.length}
   var sort=settings.abSort==='az'?'az':'smart';
@@ -11470,6 +11531,7 @@ function tabLocked(tab){var k=featOfTab(tab);return k&&!featOn(k)?k:''}
 function applyFeats(){
   var root=document.documentElement;
   FEATS.forEach(function(f){root.classList.toggle('lk-'+f.k,!featOn(f.k))});
+  try{renderCq()}catch(_){}
   $$('.hub-sat[data-hub]').forEach(function(b){var k=featOfTab(resolveTabPure(b.dataset.hub)),lk=!!(k&&!featOn(k));b.classList.toggle('is-locked',lk);if(lk)b.setAttribute('aria-label',(b.textContent||'').trim()+' (locked)');else b.removeAttribute('aria-label')});
 }
 function resolveTabPure(t){return t==='book'?'runs':(t==='refresh'?'settings':t)}
@@ -11662,6 +11724,52 @@ function fxReadHash(){
     try{history.replaceState(null,'','#hub')}catch(_){}return}
   if((m=h.match(/^#unlock=([A-Za-z0-9]+)/))){try{history.replaceState(null,'','#hub')}catch(_){}setTimeout(function(){fxApply(m[1])},600)}
 }
+
+/* directions app picker */
+document.addEventListener('click',function(e){
+  var t=e.target,x;if(!t||!t.closest)return;
+  if((x=t.closest('#navPickModal [data-navapp]'))){var app=x.dataset.navapp,addr=navPickAddr;
+    if($('#navPickRem')&&$('#navPickRem').checked){settings.navApp=app;persist();var sn=$('#setNavApp');if(sn)sn.value=app;toast('Directions will open in '+NAV_APPS[app])}
+    closeModal('navPickModal');navPickAddr=null;if(addr)navGo(addr,app);return}
+  if(t.closest('#navPickClose')){closeModal('navPickModal');navPickAddr=null;return}
+  var a=t.closest('a.addr-link,a[href^="https://www.google.com/maps/dir/"]');
+  if(a&&navPref()!=='google'){var d=parseMapsPaste(a.getAttribute('href'));if(d){e.preventDefault();openMaps(d)}}
+},true);
+/* quick clients on the home screen */
+function cqPick(){
+  var az=function(a,b){return clientLabel(a).localeCompare(clientLabel(b))};
+  var today=clients.filter(abToday).sort(az);
+  var used=clients.filter(function(c){return today.indexOf(c)<0&&abFrec(c)>0.05}).sort(function(a,b){return abFrec(b)-abFrec(a)});
+  var rest=clients.filter(function(c){return today.indexOf(c)<0&&used.indexOf(c)<0}).sort(function(a,b){return (Number(b.usedAt)||0)-(Number(a.usedAt)||0)||az(a,b)});
+  return today.concat(used,rest).slice(0,6);
+}
+function cqShort(c){var n=String(c.nick||'').trim()||String(c.name||'').split(',')[0].trim().split(/\s+/)[0]||clientLabel(c);return n.length>10?n.slice(0,9)+'…':n}
+function renderCq(){
+  var box=$('#cqHome');if(!box)return;
+  if(!featOn('clients')){box.innerHTML='';box.hidden=true;return}
+  box.hidden=false;
+  if(!clients.length){box.innerHTML='<button type="button" class="cq-find cq-empty" id="cqAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add your first client</span></button>';return}
+  var L=cqPick();
+  box.innerHTML='<button type="button" class="cq-find" id="cqFind" aria-label="Find a client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Clients</span><i>'+clients.length+'</i></button>'
+    +'<div class="cq-row" role="list">'+L.map(function(c){var td=abToday(c);
+      return '<button type="button" role="listitem" class="cq-chip'+(td?' is-today':'')+'" data-cq="'+esc(c.id)+'" title="'+esc(clientLabel(c))+'"><span class="cq-av">'+esc(clientInitials(c))+'</span><span class="cq-nm">'+esc(cqShort(c))+'</span></button>'}).join('')+'</div>';
+}
+function cqOpen(c){
+  if(!c)return;
+  var list=filledAddrs(c),items=[];
+  list.slice(0,4).forEach(function(a){items.push({t:list.length>1?'Directions to '+addrLabel(a):'Directions',s:a.line,i:'nav',fn:function(){abTouch(c);openMaps(a)}})});
+  if(c.phone)items.push({t:'Call',s:c.phone,i:'phone',fn:function(){abTouch(c);location.href='tel:'+abDigits(c.phone)}});
+  if(list.length)items.push({t:'Share address',s:'Google Maps and Waze links',i:'share',fn:function(){abTouch(c);openSharePicker(c)}});
+  items.push({t:'Open client',s:list.length?'':'Add an address',i:'open',fn:function(){go('book');setTimeout(function(){openClient(c.id)},120)}});
+  var fl=flagLabels(c);
+  openHold({eb:abToday(c)?'On today’s run':'Client',t:clientLabel(c),s:[clientSub(c),fl.join(' · ')].filter(Boolean).join(' · '),items:items});
+}
+document.addEventListener('click',function(e){
+  var t=e.target,x;if(!t||!t.closest)return;
+  if((x=t.closest('#cqHome [data-cq]'))){try{sfx('tap')}catch(_){}cqOpen(findClient(x.dataset.cq));return}
+  if(t.closest('#cqFind')){try{sfx('tap')}catch(_){}go('book');setTimeout(function(){var s=$('#bookSearch');if(s)try{s.focus()}catch(_){}},260);return}
+  if(t.closest('#cqAdd')){go('book');setTimeout(function(){openClient(null)},200);return}
+});
 /* ---------- update popup ---------- */
 var updReg=null,updShown=false;
 /* ---------- update flow: progress → reload → celebration ---------- */
