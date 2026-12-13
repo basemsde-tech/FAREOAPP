@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fareo-v16.28';
+const CACHE_NAME = 'fareo-v16.29';
 const ROLLBACK_CACHE = 'fareo-rollback';
 const META_CACHE = 'fareo-meta';
 

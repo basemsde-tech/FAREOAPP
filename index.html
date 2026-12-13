@@ -982,7 +982,7 @@ a.addr-link{display:inline;font-size:12.5px}
 .hub-sat.is-locked{opacity:.55}
 .hub-sat.is-locked::after{content:"";position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/10px no-repeat;border:1px solid var(--bd2)}
 
-html.lk-bookings #bkHome,html.lk-backup #gdHomeRestore,html.lk-backup #gdDue,html.lk-backup .sp-sec:has(.gd-card),html.lk-backup #shSync,html.lk-weather #wxCard,html.lk-weather .sn[data-sp="weather"],html.lk-weather .set-pane[data-spane="weather"]{display:none!important}
+html.lk-bookings #bkHome,html.lk-backup #gdHomeRestore,html.lk-backup #gdHomeBackup,html.lk-backup #gdDue,html.lk-backup .sp-sec:has(.gd-card),html.lk-backup #shSync,html.lk-weather #wxCard,html.lk-weather .sn[data-sp="weather"],html.lk-weather .set-pane[data-spane="weather"]{display:none!important}
 .lk-ico{width:52px;height:52px;border-radius:16px;background:var(--field);border:1px solid var(--bd2);display:grid;place-items:center;color:var(--head);margin:2px 0 8px}
 .lk-ico svg{width:26px;height:26px}
 .lk-code{display:flex;gap:8px}
@@ -2641,7 +2641,23 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .gd-rest.busy{opacity:.75;pointer-events:none}
 .gd-rest.busy svg{animation:gdSpin 1s linear infinite}
 @keyframes gdSpin{to{rotate:360deg}}
-@media (max-width:360px){.gd-rest span{display:none}.gd-rest{width:36px;padding:0;justify-content:center}}
+.gd-home{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px}
+.gd-home .gd-rest{margin-left:0}
+.gd-bk{position:relative;width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--bd2);background:var(--card);color:var(--head);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,color .2s}
+.gd-bk:active{scale:.94}
+.gd-bk svg{width:18px;height:18px}
+.gd-bk .gb-tick{display:none}
+.gd-bk .gb-dot{position:absolute;top:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--mut);border:2px solid var(--pg);box-sizing:content-box;display:none}
+.gd-bk.is-ok .gb-dot{display:block;background:var(--inc)}
+.gd-bk.is-due .gb-dot{display:block;background:var(--fuel)}
+.gd-bk.is-err .gb-dot{display:block;background:#FF5D5D}
+.gd-bk.busy{pointer-events:none;color:var(--accent,var(--inc));border-color:var(--accent-line,var(--inc))}
+.gd-bk.busy .gb-arrow{animation:gbUp .9s ease-in-out infinite}
+@keyframes gbUp{0%{transform:translateY(3px);opacity:.3}60%{transform:translateY(-1px);opacity:1}100%{transform:translateY(-3px);opacity:0}}
+.gd-bk.done{color:var(--inc);border-color:var(--inc)}
+.gd-bk.done .gb-arrow{display:none}
+.gd-bk.done .gb-tick{display:inline}
+@media (max-width:480px){.gd-rest span{display:none}.gd-rest{width:36px;padding:0;justify-content:center}}
 
 /* ---------- Fareo 16.15 · Passenger runs counter ---------- */
 .tx-runs .run-row{margin-top:4px}
@@ -2768,7 +2784,10 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
     <div class="hub-hello">
       <div class="av" id="hubAv" aria-hidden="true">F</div>
       <div><p class="hub-date" id="today">Today</p><h1 class="hub-greet" id="greet">Welcome back</h1></div>
-      <button type="button" class="gd-rest" id="gdHomeRestore" title="Restore the newest backup from Google Drive" aria-label="Restore the newest backup from Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M8.3 3h7.4l7 12-3.7 6.4-7-12z"/><path fill="#FFC107" d="M8.3 3 1.3 15l3.7 6.4 7-12z"/><path fill="#4285F4" d="M5 21.4h14l3.7-6.4H8.7z"/></svg><span>Restore</span></button>
+      <div class="gd-home">
+      <button type="button" class="gd-bk" id="gdHomeBackup" title="Back up to Google Drive" aria-label="Back up to Google Drive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="gb-cloud" d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/><path class="gb-arrow" d="M12 20v-8M9 15l3-3 3 3"/><path class="gb-tick" d="m8.8 15 2.2 2.2 4.2-4.4"/></svg><i class="gb-dot" aria-hidden="true"></i></button>
+<button type="button" class="gd-rest" id="gdHomeRestore" title="Restore the newest backup from Google Drive" aria-label="Restore the newest backup from Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M8.3 3h7.4l7 12-3.7 6.4-7-12z"/><path fill="#FFC107" d="M8.3 3 1.3 15l3.7 6.4 7-12z"/><path fill="#4285F4" d="M5 21.4h14l3.7-6.4H8.7z"/></svg><span>Restore</span></button>
+      </div>
     </div>
     <button type="button" class="gd-due" id="gdDue" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M8.3 3h7.4l7 12-3.7 6.4-7-12z"/><path fill="#FFC107" d="M8.3 3 1.3 15l3.7 6.4 7-12z"/><path fill="#4285F4" d="M5 21.4h14l3.7-6.4H8.7z"/></svg><span><b>Backup due</b><small id="gdDueSub">Tap to back up to Google Drive</small></span><i aria-hidden="true">&rsaquo;</i></button>
     <div class="inst-bar" id="installBar" hidden><span class="inst-ico"><img src="icon-192-v100.png" alt=""></span><div class="inst-txt"><b>Install Fareo</b><small>Home-screen app &middot; full screen &middot; works offline</small></div><button type="button" class="inst-go" id="installGo">Install</button><button type="button" class="inst-x" id="installX" aria-label="Not now">&times;</button></div>
@@ -3997,8 +4016,11 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='16.28';
+var APP_VERSION='16.29';
 var CHANGELOG=[
+  {v:'16.29',date:'December 14, 2026',notes:[
+    ['Feature','Back up from the home screen: tap the cloud button next to Restore to back up to Google Drive any time. A green dot means backed up in the last day, amber means a backup is due, red means the last one failed.'],
+    ['UI/UX','On phones the home Backup and Restore buttons are compact icons so the greeting stays on two lines.']]},
   {v:'16.28',date:'December 14, 2026',notes:[
     ['Feature','Waze as well as Google Maps: Navigate and address links ask which app to use, or always open your pick (Settings \u203a Shifts \u203a Directions app). Shared and copied addresses include both a Google Maps and a Waze link.'],
     ['Feature','Clients on the home screen: a Clients search button plus your clients for today\u2019s run and the ones you use most. Tap a client for directions, call, share or open.']]},
@@ -9447,6 +9469,7 @@ function gdIsDue(){var st=gdState();if(!st.on||st.conflict||gdBusy)return false;
   if(f.ms===0)return (st.dirtyAt||0)>(st.lastAt||0);
   if(f.cycle)return Math.max(st.lastAt||0,st.checkedAt||0)<gdCycleStart();
   return Date.now()-Math.max(st.lastAt||0,st.checkedAt||0)>=f.ms}
+function gdIsDueQuiet(){try{var b=gdBusy;gdBusy=false;var r=gdIsDue();gdBusy=b;return r}catch(_){return false}}
 function gdTick(){if(!gdIsDue())return;gdBackup().catch(function(){})}
 function gdChanged(){var st=gdState();if(!st.on)return;gdSet({dirtyAt:Date.now()});if((st.freq||'daily')==='change'){clearTimeout(gdTimer);gdTimer=setTimeout(gdTick,20000)}}
 function gdAgo(t){if(!t)return 'never';var m=Math.round((Date.now()-t)/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';var d=new Date(t);return d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})}
@@ -9461,13 +9484,19 @@ function gdUI(busyMsg){
   var now=$('#gdNow');if(now)now.disabled=!!busyMsg;
   var due=$('#gdDue'),need=on&&!busyMsg&&(!!st.conflict||(st.due&&!gdToken()));
   if(due){due.hidden=!need;var sub=$('#gdDueSub');if(sub)sub.textContent=st.conflict?'Your Drive backup has more shifts — tap to choose':'Google needs you to sign in again — tap to back up'}
+  var hb=$('#gdHomeBackup');if(hb){var hbBusy=!!busyMsg||gdBusy;hb.classList.toggle('busy',hbBusy);
+    var cls=st.conflict||st.err?'is-err':(!st.lastAt||(on&&gdIsDueQuiet())||(st.due&&!gdToken())?'is-due':(Date.now()-(st.lastAt||0)<36*3600e3?'is-ok':'is-due'));
+    ['is-ok','is-due','is-err'].forEach(function(k){hb.classList.toggle(k,!hbBusy&&k===cls)});
+    var tip=hbBusy?'Backing up\u2026':(st.conflict?'Drive has more shifts \u2014 tap to choose':(st.err?'Last backup failed \u2014 tap to try again':(st.lastAt?'Back up to Google Drive \u00b7 last '+gdAgo(st.lastAt):'Back up to Google Drive \u00b7 never backed up')));
+    hb.title=tip;hb.setAttribute('aria-label',tip)}
   var ss=$('#shSync');if(ss){ss.textContent=on?(st.conflict||st.err?'Drive: check':'Drive on'):'Drive off';ss.classList.toggle('on',on&&!st.conflict&&!st.err)}
 }
 /* One tap: sign in if needed, then back up (or show the choice). */
-function gdBackupNow(manual){var st=gdState();if(st.conflict){gdShowChoice();return}
-  gdTokenOrSignIn().then(function(tok){return gdBackup({token:tok,manual:manual})}).then(function(r){
+function gdBackupNow(manual){var st=gdState();if(st.conflict){gdShowChoice();return Promise.resolve('conflict')}
+  return gdTokenOrSignIn().then(function(tok){return gdBackup({token:tok,manual:manual})}).then(function(r){
     if(r==='ok'){toast('Backed up to Google Drive','success')}else if(r==='same'){toast('Drive backup is already up to date','success')}
-  }).catch(function(e){if(e&&e.code&&/cancel|closed/.test(e.code))return;toast(gdErrMsg(e),'error');gdUI()})}
+    return r;
+  }).catch(function(e){if(e&&e.code&&/cancel|closed/.test(e.code))return 'cancel';toast(gdErrMsg(e),'error');gdUI();return 'fail'})}
 async function gdConnect(){
   try{
     var tok=await gdSignIn();var st=gdSet({on:true,freq:gdState().freq||'daily',err:''});gdUI('Checking your Drive…');
@@ -9494,6 +9523,10 @@ document.addEventListener('click',function(e){
   if(c('#gdOn')){var st=gdState();if(st.on){ask('Turn off Drive backup?','Fareo stops backing up. The last backup stays in your Google Drive and your data stays on this device.','Turn off',function(){gdSet({on:false,due:false,conflict:null});gdSetToken(null);gdUI()},{danger:false,noLbl:'Keep on',noUndo:true})}else gdConnect();return}
   var fq=c('#gdFreq [data-f]');if(fq){gdSet({freq:fq.dataset.f});gdUI();sfx('tap');gdTick();return}
   if(c('#gdNow')||c('#gdDue')){gdBackupNow(true);return}
+  var hbk=c('#gdHomeBackup');if(hbk){if(hbk.classList.contains('busy'))return;sfx('tap');try{buzz(8)}catch(_){}
+    hbk.classList.add('busy');
+    Promise.resolve(gdBackupNow(true)).catch(function(){return 'fail'}).then(function(r){hbk.classList.remove('busy');if(r!=='ok'&&r!=='same'){gdUI();return}
+      hbk.classList.add('done');setTimeout(function(){hbk.classList.remove('done')},1800);gdUI()});return}
   if(c('#gdRestore')){gdRestoreFlow();return}
   var hr=c('#gdHomeRestore');if(hr){if(hr.classList.contains('busy'))return;hr.classList.add('busy');hr.querySelector('span').textContent='Checking\u2026';sfx('tap');
     Promise.resolve(gdRestoreFlow()).catch(function(){}).then(function(){hr.classList.remove('busy');hr.querySelector('span').textContent='Restore'});return}
