@@ -34,9 +34,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="application-name" content="Fareo">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v100.png">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64-v100.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v100.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v170.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64-v170.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v170.png">
 <title>Fareo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2890,6 +2890,8 @@ html[data-accent="slate"] .calculating .sk-meter{color:transparent!important;-we
 html[data-accent="slate"] .calculating .sk-meter::before,html[data-accent="slate"] .calculating .sk-meter::after{opacity:0}
 html[data-accent="slate"] .totrow{border-top:0!important;position:relative}
 html[data-accent="slate"] .totrow::before{content:"";position:absolute;left:0;right:0;top:-1px;height:5px;border-top:1.5px solid color-mix(in srgb,var(--sk-chalk) 55%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--sk-chalk) 22%,transparent);filter:url(#skChalk);pointer-events:none}
+.brand-img{display:block;object-fit:cover;background:#1B2124}
+html[data-accent="slate"] .brand-img{box-shadow:inset 0 0 0 1px var(--accent-line),0 0 14px -4px var(--glow)}
 /* theme swatch preview */
 .tsw[data-accent="slate"] .tp{background-image:repeating-linear-gradient(135deg,rgba(235,240,232,.06) 0 1px,transparent 1px 5px)}
 /* ===== Fareo 17.1 · Slate layout: dashboard home + bottom tab bar ===== */
@@ -2997,7 +2999,7 @@ html[data-accent="slate"]:not([data-tab="shift"]) .toast{bottom:calc(92px + env(
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><div class="bt-card"><div class="bt-logo"><img src="icon-192-v100.png" alt=""></div><b>Fareo</b><small id="bootMsg">Loading your shifts&hellip;</small><div class="bt-bar"><i></i></div></div></div>
+<div id="boot" aria-hidden="true"><div class="bt-card"><div class="bt-logo"><img src="icon-192-v170.png" alt=""></div><b>Fareo</b><small id="bootMsg">Loading your shifts&hellip;</small><div class="bt-bar"><i></i></div></div></div>
 <script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.classList.add('out')},5000)</script>
 <div id="busyBar" aria-hidden="true"></div>
 <div id="busyPill" role="status" aria-live="polite"><i class="bp-spin" aria-hidden="true"></i><span id="busyLbl">Working&hellip;</span></div>
@@ -3007,7 +3009,7 @@ html[data-accent="slate"]:not([data-tab="shift"]) .toast{bottom:calc(92px + env(
       <div class="trail">
         <button type="button" id="navBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       </div>
-      <button type="button" class="brand" id="brandHome" aria-label="Fareo home"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bmG" gradientUnits="userSpaceOnUse" x1="150" y1="130" x2="370" y2="380"><stop offset="0" style="stop-color:var(--gold-hi)"/><stop offset=".55" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--accent) 70%,#000)"/></linearGradient></defs><g transform="translate(-14 0)"><path d="M214 352V178a26 26 0 0 1 26-26h88" fill="none" stroke="url(#bmG)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 258h58" fill="none" stroke="url(#bmG)" stroke-width="40" stroke-linecap="round"/><circle cx="322" cy="258" r="23" fill="url(#bmG)"/></g></svg><span class="brand-word">Fareo</span></button>
+      <button type="button" class="brand" id="brandHome" aria-label="Fareo home"><img class="brand-mark brand-img" src="logo-96-v170.png" alt="" width="30" height="30" decoding="async"><span class="brand-word">Fareo</span></button>
     </div>
     <div class="tg"><button type="button" class="wx" id="wx" aria-label="Fareo"><span class="wx-pip" aria-hidden="true"></span><span class="wx-txt">Fareo</span></button>
       <button class="theme" id="themeBtn" aria-label="Theme"></button></div>
@@ -3024,7 +3026,7 @@ html[data-accent="slate"]:not([data-tab="shift"]) .toast{bottom:calc(92px + env(
       </div>
     </div>
     <button type="button" class="gd-due" id="gdDue" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M8.3 3h7.4l7 12-3.7 6.4-7-12z"/><path fill="#FFC107" d="M8.3 3 1.3 15l3.7 6.4 7-12z"/><path fill="#4285F4" d="M5 21.4h14l3.7-6.4H8.7z"/></svg><span><b>Backup due</b><small id="gdDueSub">Tap to back up to Google Drive</small></span><i aria-hidden="true">&rsaquo;</i></button>
-    <div class="inst-bar" id="installBar" hidden><span class="inst-ico"><img src="icon-192-v100.png" alt=""></span><div class="inst-txt"><b>Install Fareo</b><small>Home-screen app &middot; full screen &middot; works offline</small></div><button type="button" class="inst-go" id="installGo">Install</button><button type="button" class="inst-x" id="installX" aria-label="Not now">&times;</button></div>
+    <div class="inst-bar" id="installBar" hidden><span class="inst-ico"><img src="icon-192-v170.png" alt=""></span><div class="inst-txt"><b>Install Fareo</b><small>Home-screen app &middot; full screen &middot; works offline</small></div><button type="button" class="inst-go" id="installGo">Install</button><button type="button" class="inst-x" id="installX" aria-label="Not now">&times;</button></div>
     <div class="bk-home" id="bkHome"></div>
     <div class="cq" id="cqHome"></div>
     <div class="hub">
@@ -3650,7 +3652,7 @@ html[data-accent="slate"]:not([data-tab="shift"]) .toast{bottom:calc(92px + env(
       <div class="set" id="newFy"><div class="sl"><b class="danger">Start new financial year</b><p>Clears shifts &amp; income &middot; keeps settings and clients</p></div><span class="chev danger">&rsaquo;</span></div>
     </div>
         </div>
-        <div class="about" id="versionRow"><svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-14 0)"><path d="M214 352V178a26 26 0 0 1 26-26h88" fill="none" stroke="url(#bmG)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 258h58" fill="none" stroke="url(#bmG)" stroke-width="40" stroke-linecap="round"/><circle cx="322" cy="258" r="23" fill="url(#bmG)"/></g></svg><b>Fareo</b><p id="versionLine">Version &middot; tap for release notes</p></div>
+        <div class="about" id="versionRow"><img class="brand-mark brand-img" src="logo-96-v170.png" alt="" width="30" height="30" decoding="async"><b>Fareo</b><p id="versionLine">Version &middot; tap for release notes</p></div>
       </section>
         <p class="set-empty" id="setEmpty" hidden>No settings match &ldquo;<span id="setEmptyQ"></span>&rdquo;</p>
       </div>
@@ -4052,7 +4054,7 @@ html[data-accent="slate"]:not([data-tab="shift"]) .toast{bottom:calc(92px + env(
   <div class="onb-in">
     <div class="onb-top"><button type="button" class="onb-back" id="onbBack" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="onb-dots" id="onbDots"><i></i><i></i><i></i><i></i></div><span class="onb-n" id="onbN">1 of 4</span></div>
     <section class="onb-step" data-os="1">
-      <div class="onb-logo"><img src="icon-192-v100.png" alt=""></div>
+      <div class="onb-logo"><img src="icon-192-v170.png" alt=""></div>
       <h2 id="onbT1">Welcome to Fareo</h2>
       <p class="onb-sub">Your shifts, pay and tax in one place. Let&rsquo;s set it up for you &mdash; it takes about a minute.</p>
       <p class="onb-from" id="onbFrom" hidden></p>
@@ -4250,8 +4252,10 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='17.2';
+var APP_VERSION='17.3';
 var CHANGELOG=[
+  {v:'17.3',date:'December 14, 2026',notes:[
+    ['UI/UX','New Fareo logo: a frosted-glass F with a lime glow. It\u2019s the home-screen icon, the browser tab icon, the header logo and the start-up screen. Re-add Fareo to your home screen if the old icon stays.']]},
   {v:'17.2',date:'December 14, 2026',notes:[
     ['UI/UX','Clients: the directions button now shows a road-sign turn arrow and Share shows a box with an up arrow, so the two no longer look alike. Same in the run plan and hold menus.']]},
   {v:'17.1',date:'December 14, 2026',notes:[
@@ -10050,7 +10054,7 @@ function bkListRow(b,past){var at=bkAt(b);return '<div class="bk-li'+(past?' pas
 /* ---------- reminders ---------- */
 function bkAlert(b){var at=bkAt(b),title='Taxi pickup '+bkRel(at-Date.now()),body=bkClock(at)+' \u00b7 '+bkShort(b.from)+(b.to?' \u2192 '+bkShort(b.to):'')+(b.name?' \u00b7 '+b.name:'');
   sfx('warn');buzz([120,80,120]);toast(title+' \u00b7 '+bkShort(b.from),'warn');
-  try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'){var opts={body:body,tag:b.id,icon:'icon-192-v100.png',badge:'favicon-64-v100.png'};
+  try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'){var opts={body:body,tag:b.id,icon:'icon-192-v170.png',badge:'favicon-64-v170.png'};
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)r.showNotification(title,opts);else new Notification(title,opts)}).catch(function(){});else new Notification(title,opts)}}catch(_){}}
 function bkTick(){var now=Date.now(),ch=false;
   bookings.forEach(function(b){if(b.status!=='upcoming'||!b.remind||b.alerted)return;var at=bkAt(b).getTime();if(now>=at-b.remind*60000&&now<at+20*60000){b.alerted=true;ch=true;bkAlert(b)}});
@@ -12145,7 +12149,7 @@ function showUpdatePrompt(later){
     showModal('updModal');
   }
   if(!later&&typeof Notification!=='undefined'&&Notification.permission==='granted'&&!updShown){
-    try{new Notification('Fareo update ready',{body:'Tap Update now in the app to load it. Your data stays.',tag:'fareo-update',icon:'icon-192-v100.png'})}catch(_){}
+    try{new Notification('Fareo update ready',{body:'Tap Update now in the app to load it. Your data stays.',tag:'fareo-update',icon:'icon-192-v170.png'})}catch(_){}
   }
   updShown=true;
 }

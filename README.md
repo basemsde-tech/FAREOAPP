@@ -5,7 +5,7 @@ client run planner,
 weekly payout tracker, and ATO-ready tax/BAS reports. Works offline, installs
 to your home screen. All data is stored locally in your browser.
 
-**Current version:** 17.2
+**Current version:** 17.3
 
 ---
 
@@ -66,9 +66,10 @@ Run it before every release, and update `TAX_TABLES` / `MEDICARE_LOW` in `index.
 | `manifest.webmanifest` | PWA install metadata |
 | `404.html` | SPA fallback (copy of index.html) |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll |
-| `icon-*-v100.png` | App icons (standard + maskable) |
-| `apple-touch-icon-v100.png` | iOS home-screen icon |
-| `favicon-64-v100.png` | Browser tab icon |
+| `icon-*-v170.png` | App icons (standard + maskable) |
+| `apple-touch-icon-v170.png` | iOS home-screen icon |
+| `favicon-64-v170.png` | Browser tab icon |
+| `logo-96-v170.png` | Header logo |
 
 ---
 
