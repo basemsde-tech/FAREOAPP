@@ -4281,8 +4281,10 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='17.5';
+var APP_VERSION='17.6';
 var CHANGELOG=[
+  {v:'17.6',date:'December 23, 2026',notes:[
+    ['UI/UX','Shared and copied client addresses now start with the client\u2019s name, then the kind of address and the address \u2014 still no links.']]},
   {v:'17.5',date:'December 17, 2026',notes:[
     ['UI/UX','Sharing or copying a client address now sends just the kind of address and the address, e.g. \u201cHome: 12 Smith St, Dandenong\u201d \u2014 no map links.']]},
   {v:'17.4',date:'December 14, 2026',notes:[
@@ -10277,11 +10279,12 @@ function peopleLine(addr,owner){return peopleOf(addr,owner).map(function(p){retu
 function addrCopyText(addr,owner){
   /* just the kind of address and the address itself, no links */
   if(!addr||!String(addr.line||'').trim())return '';
-  return addrLabel(addr)+': '+String(addr.line).trim();
+  var nm=owner?String(clientLabel(owner)||'').trim():'';
+  return (nm?nm+'\n':'')+addrLabel(addr)+': '+String(addr.line).trim();
 }
 function copyAddr(addr,owner){
   var txt=addrCopyText(addr,owner);if(!txt){toast('Nothing to copy');return}
-  var html=esc(txt);
+  var html=esc(txt).replace(/\n/g,'<br>');
   if(navigator.clipboard&&window.ClipboardItem){
     try{
       var item=new ClipboardItem({'text/plain':new Blob([txt],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})});
@@ -10309,7 +10312,7 @@ function shareAllAddrs(c){
   var list=filledAddrs(c);
   if(!list.length){toast('No address saved for this client');return}
   if(list.length===1){shareAddr(list[0],c);return}
-  var lines=list.map(function(a){return addrCopyText(a,c)}).filter(Boolean);
+  var lines=[clientLabel(c)].concat(list.map(function(a){return addrCopyText(a,null)}).filter(Boolean));
   sharePlain(lines.join('\n'), clientLabel(c));
 }
 var sharePickClient=null;
@@ -12064,7 +12067,7 @@ function cqOpen(c){
   var list=filledAddrs(c),items=[];
   list.slice(0,4).forEach(function(a){items.push({t:list.length>1?'Directions to '+addrLabel(a):'Directions',s:a.line,i:'nav',fn:function(){abTouch(c);openMaps(a)}})});
   if(c.phone)items.push({t:'Call',s:c.phone,i:'phone',fn:function(){abTouch(c);location.href='tel:'+abDigits(c.phone)}});
-  if(list.length)items.push({t:'Share address',s:'Address and type, no links',i:'share',fn:function(){abTouch(c);openSharePicker(c)}});
+  if(list.length)items.push({t:'Share address',s:'Name, address type and address',i:'share',fn:function(){abTouch(c);openSharePicker(c)}});
   items.push({t:'Open client',s:list.length?'':'Add an address',i:'open',fn:function(){go('book');setTimeout(function(){openClient(c.id)},120)}});
   var fl=flagLabels(c);
   openHold({eb:abToday(c)?'On today’s run':'Client',t:clientLabel(c),s:[clientSub(c),fl.join(' · ')].filter(Boolean).join(' · '),items:items});
