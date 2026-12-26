@@ -2906,6 +2906,11 @@ html[data-accent] .totrow{border-top:0!important;position:relative}
 html[data-accent] .totrow::before{content:"";position:absolute;left:0;right:0;top:-1px;height:5px;border-top:1.5px solid color-mix(in srgb,var(--sk-chalk) 55%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--sk-chalk) 22%,transparent);filter:url(#skChalk);pointer-events:none}
 .brand-img{display:block;object-fit:cover;background:#1B2124}
 html[data-accent] .brand-img{box-shadow:inset 0 0 0 1px var(--accent-line),0 0 14px -4px var(--glow)}
+.carry-note{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.carry-note span{font-size:12.5px;font-weight:700;line-height:1.3;padding:6px 9px;border-radius:9px}
+.carry-note .cy-in{background:var(--fuel-bg);color:var(--fuel)}
+.carry-note .cy-out{background:var(--hail-bg);color:var(--hail)}
+.wk-row .am small{display:block;font-size:10.5px;font-weight:700;color:var(--fuel);text-align:right}
 /* theme swatch preview */
 .tsw[data-accent="slate"] .tp{background-image:repeating-linear-gradient(135deg,rgba(235,240,232,.06) 0 1px,transparent 1px 5px)}
 /* ===== Fareo 17.1 · Slate layout: dashboard home + bottom tab bar ===== */
@@ -3131,6 +3136,7 @@ html[data-accent]:not([data-tab="shift"]) .toast{bottom:calc(92px + env(safe-are
         <div class="lbl">Net take-home</div>
         <div class="total" id="total">$0.00</div>
         <div class="formula" id="formula">(0 x 0.55) - 0</div>
+        <div class="carry-note" id="carryNote" hidden></div>
         <div class="shift-net-acts">
           <small>Live settlement after all fields above</small>
           <button class="btn neutral" id="clearShift" style="border-color:var(--dgr);color:var(--dgr)">Clear all</button>
@@ -3599,6 +3605,7 @@ html[data-accent]:not([data-tab="shift"]) .toast{bottom:calc(92px + env(safe-are
         <div class="sp-sec"><p class="grp">Shift form</p>
         <div class="card set-card">
       <div class="set"><div class="sl"><b>Default fuel</b><p>Pre-filled on new fill-ups</p></div><select id="setFuel"><option>Diesel</option><option>Petrol</option><option>LPG</option></select></div>
+      <div class="set"><div class="sl"><b>Carry money owed <span class="help" data-help="When cash and Square leave you holding more than your share, the operator is owed the difference. With this on, that shift shows $0 and the amount comes off your next shift (and the one after, if needed). Weekly and Reports use the carried amounts." aria-label="Help">?</span></b><p>Take extra cash &amp; Square off the next shift</p></div><button type="button" class="tgl on" id="setCarry" role="switch" aria-checked="true" aria-label="Carry money owed to the next shift"></button></div>
       <div class="set"><div class="sl"><b>Amount entry <span class="help" data-help="EFTPOS style: amounts fill from the cents up, like a card machine. Type 1, 2, 5, 0 and you get $0.01, $0.12, $1.25, $12.50 &mdash; no decimal point needed, and the keypad shows digits only. Backspace takes the last digit off. When you tap a box that already has an amount, the first digit starts a new amount. Applies to EOS, cash, Square, account jobs, fuel, expenses and other dollar boxes. Normal: type the amount with a decimal point as usual." aria-label="Help">?</span></b><p id="eftSub">Type amounts with a decimal point</p></div><select id="setEftpos"><option value="normal">Normal</option><option value="eftpos">EFTPOS</option></select></div>
       <div class="set"><div class="sl"><b>Name suggestions</b><p>Suggest past payer &amp; account names</p></div><button class="tgl" id="setAuto" aria-label="Toggle name suggestions"></button></div>
       <div class="set"><div class="sl"><b>Read hail count from photos</b><p>Scans EOS slips for Rank / Hail trips</p></div><button class="tgl on" id="setOcrHail" aria-label="Toggle hail OCR"></button></div>
@@ -4281,8 +4288,11 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='17.6';
+var APP_VERSION='17.7';
 var CHANGELOG=[
+  {v:'17.7',date:'December 26, 2026',notes:[
+    ['Feature','Money owed to the operator now carries to your next shift. When cash and Square leave you holding more than your share, that shift shows $0 and the extra comes off your next shift (and the one after, if needed). The Log screen, the shift message, Weekly and Reports all show what was carried.'],
+    ['Settings','Settings \u203a Shifts \u203a Carry money owed \u2014 on by default; turn it off to go back to showing a negative take-home.']]},
   {v:'17.6',date:'December 23, 2026',notes:[
     ['UI/UX','Shared and copied client addresses now start with the client\u2019s name, then the kind of address and the address \u2014 still no links.']]},
   {v:'17.5',date:'December 17, 2026',notes:[
@@ -5042,7 +5052,7 @@ function draftLiveState(){
   var date=draft.date||todayStr();
   var today=todayStr();
   var yest=typeof yesterdayStr==='function'?yesterdayStr():'';
-  var take=typeof takeT==='function'?takeT():0;
+  var take=typeof draftSettle==='function'?draftSettle().eff:0;
   var editing=!!draft._edit;
   var mode=editing?'edit':(date===today?'live':'stale');
   var hasTake=Math.abs(take)>0.005;
@@ -5566,8 +5576,11 @@ function buildShareLines(){
   if(acctT()>0){var ab=draft.accounts.filter(function(a){return nn(a.amount)>0}).map(function(a){return (a.name||'Account')+' '+money(nn(a.amount))}).join(', ');L.push('\ud83e\uddfe *Accounts:* '+money(acctT())+(ab?' ('+ab+')':''));}
   settings.payTypes.forEach(function(pt){var amt=customAmt(pt);if(amt>0)L.push('\u2795 *'+pt.name+':* '+money(amt));});
   if(fuelIPaidT()>0)L.push('\u26fd *Fuel:* '+money(fuelIPaidT()));
+  var dsx=draftSettle();
+  if(dsx.cin>0)L.push('\u21a9\ufe0f *Owed from '+carryFromTxt(dsx.from)+':* \u2212'+money(dsx.cin));
   L.push('');
-  L.push('\ud83d\udcb0 *TOTAL EARNINGS: '+money(takeT())+'*');
+  L.push('\ud83d\udcb0 *TOTAL EARNINGS: '+money(dsx.eff)+'*');
+  if(dsx.cout>0)L.push('\u21aa\ufe0f *I hold '+money(dsx.cout)+' for you \u2014 taking it off my next shift*');
   return L;
 }
 function loadImgFromUrl(url){return new Promise(function(res){var img=new Image();img.onload=function(){res(img)};img.onerror=function(){res(null)};img.src=url})}
@@ -6092,6 +6105,42 @@ function fareShareT(){
   if(!(isFinite(s)&&s>=0))return grossT()*(settings.pct/100);
   return s;
 }
+
+/* ---------- money owed to the operator carries to the next shift ----------
+   A shift's own settlement (e.take) is kept as saved. When cash/Square leave the driver
+   holding more than their share, the result is negative: the operator is owed. With
+   carry on, that shift pays $0 and the amount owed comes off the next shift(s).
+   Worked out on the fly in date order, so edits and deletes re-flow by themselves. */
+function carryOn(){return settings.carryOwed!==false}
+function carrySort(a,b){return a.date<b.date?-1:a.date>b.date?1:((Number(a.savedAt)||Number(a.id)||0)-(Number(b.savedAt)||Number(b.id)||0))}
+var _carryC=null;
+function carryChain(){
+  if(_carryC)return _carryC;
+  var on=carryOn(),map={},carry=0,from=null,list=entries.slice().sort(carrySort);
+  list.forEach(function(e){var raw=Number(e.take)||0,r;
+    if(!on)r={raw:raw,cin:0,eff:raw,cout:0,from:null};
+    else{var v=round2(raw-carry);r={raw:raw,cin:carry,from:carry>0?from:null,eff:v<0?0:v,cout:v<0?-v:0}}
+    map[String(e.id)]=r;carry=r.cout;if(r.cout>0)from=e});
+  _carryC={map:map,list:list,end:carry,endFrom:carry>0?from:null};setTimeout(function(){_carryC=null},0);return _carryC;
+}
+function carryOf(e){var r=e&&carryChain().map[String(e.id)];if(r)return r;var t=Number(e&&e.take)||0;return {raw:t,cin:0,eff:t,cout:0,from:null}}
+function payOf(e){return e?carryOf(e).eff:0}
+/* what the shift being logged right now picks up from earlier shifts */
+function draftCarryIn(){
+  if(!carryOn())return {amt:0,from:null};
+  var src=draft._sourceEntryId!=null?String(draft._sourceEntryId):'',d=draft.date||todayStr(),src0=null;
+  if(src)src0=entries.filter(function(x){return String(x.id)===src})[0];
+  var carry=0,from=null;
+  entries.slice().sort(carrySort).forEach(function(e){
+    if(String(e.id)===src)return;
+    if(src0){if(carrySort(e,src0)>=0)return}else if(e.date>d)return;
+    var v=round2((Number(e.take)||0)-carry);carry=v<0?-v:0;if(carry>0)from=e});
+  return {amt:carry,from:carry>0?from:null};
+}
+function draftSettle(){var raw=takeT(),ci=draftCarryIn(),v=round2(raw-ci.amt);
+  if(!carryOn())return {raw:raw,cin:0,eff:raw,cout:0,from:null};
+  return {raw:raw,cin:ci.amt,from:ci.from,eff:v<0?0:v,cout:v<0?-v:0}}
+function carryFromTxt(f){if(!f)return 'an earlier shift';var d=asDate(f.date);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}
 function levyByAmount(){return settings.levyMode==='amount'}
 function round2(n){return Math.round((Number(n)||0)*100)/100}
 function levyT(){return levyByAmount()?nn(draft.levyAmt):nn(draft.hail)*levyRate()}
@@ -6254,13 +6303,18 @@ function rowInputs(){
   }
 }
 function render(){
-  var g=grossT(),t=takeT(),op=fuelOpPaidT();
+  var g=grossT(),ds=draftSettle(),t=ds.eff,op=fuelOpPaidT();
   tally($('#total'),t,{dur:260});
+  var cn=$('#carryNote');if(cn){var ch='';
+    if(ds.cin>0)ch+='<span class="cy-in">\u2212 '+money(ds.cin)+' owed to the operator from '+esc(carryFromTxt(ds.from))+'</span>';
+    if(ds.cout>0)ch+='<span class="cy-out">You hold '+money(ds.cout)+' of the operator\u2019s money \u2014 it comes off your next shift</span>';
+    cn.innerHTML=ch;cn.hidden=!ch}
   /* Settlement formula: gross×pct, less driver-held, plus fuel I paid (reimbursed).
      Must match takeT(), including custom driver types and formula adjustments. */
   var p=settings.pct/100,held=heldT(),adj=formulaAdjT();
   var ftxt='('+g.toFixed(2)+' \u00d7 '+p.toFixed(2)+') \u2212 '+held.toFixed(2)+' + '+fuelIPaidT().toFixed(2);
   if(Math.abs(adj)>0.005)ftxt+=(adj>=0?' + ':' \u2212 ')+Math.abs(adj).toFixed(2);
+  if(ds.cin>0)ftxt+=' \u2212 '+ds.cin.toFixed(2)+' carried';
   if(op>0)ftxt+=' ('+money(op)+' op. fuel excl.)';
   $('#formula').textContent=ftxt;
   $('#eosSub').textContent=money(eosT());
@@ -6270,7 +6324,7 @@ function render(){
   $('#acctSub').textContent=money(acctT());
   var acN=acctCount(),acC=$('#acctCnt');if(acC)acC.textContent=acN+(acN===1?' job':' jobs');
   var acB=$('#stpAcctN');if(acB)acB.textContent=acN?String(acN):'';
-  var acNet=$('#acctNet');if(acNet)acNet.textContent=money(takeT());
+  var acNet=$('#acctNet');if(acNet)acNet.textContent=money(ds.eff);
   $('#fuelSub').textContent=money(fuelT());
   settings.payTypes.forEach(function(pt){
     var el=document.querySelector('#shiftFields .shift-field[data-field="pt:'+String(pt.id).replace(/"/g,'')+'"] .sub-amt');
@@ -6536,7 +6590,7 @@ function ensureShiftRego(){
 }
 function updateReviewSum(){
   var d=$('#reviewSumDate');if(d)d.textContent=friendlyDate(draft.date||todayStr());
-  var t=$('#reviewSumTake');if(t)t.textContent=money(takeT());
+  var t=$('#reviewSumTake');if(t)t.textContent=money(draftSettle().eff);
   var m=$('#reviewSumMeta');if(!m)return;
   var bits=[];
   bits.push(levyByAmount()?(hailEnteredOk()?'Levy '+money(levyT()):'Levy not set'):(hailEnteredOk()?('Hail '+String(draft.hail)):'Hail not set'));
@@ -7139,7 +7193,7 @@ function saveShift(shared){
   if(prevE&&(prevDate!==e.date||prevRego!==e.rego)){var moved=relinkShiftReceipts(e,prevDate,prevRego);if(moved)setTimeout(function(){toast(moved+' shift photo'+(moved===1?'':'s')+' moved to '+fmtDayDMY(e.date))},1600)}
   archiveShiftAttachments(e,eosReceipts.slice(),fuelReceipts.slice(),acctRcList(e.date));
   toast(shared?'Saved & sharing…':'Saved to Weekly');
-  vanFx('Shift saved',money(nn(e.take))+' take-home \u00b7 '+fmtDayDMY(e.date));
+  var cyS=carryOf(e);vanFx('Shift saved',money(cyS.eff)+' take-home \u00b7 '+fmtDayDMY(e.date)+(cyS.cout>0?' \u00b7 '+money(cyS.cout)+' carried to next shift':''));
   var savedDate=e.date;
   draft=freshDraft('');
   clearReceiptAttach();
@@ -7228,9 +7282,9 @@ function renderWeekly(){
   $('#wkRange').textContent=fmtDayDMY(base)+' \u2013 '+fmtDayDMY(end);
   var bs=iso(base),es=iso(end);
   var rows=entries.filter(function(e){return e.date>=bs&&e.date<=es}).sort(function(a,b){return a.date<b.date?-1:1});
-  var tot=rows.reduce(function(a,b){return a+(Number(b.take)||0)},0);
+  var tot=rows.reduce(function(a,b){return a+payOf(b)},0);
   /* Every day of the pay week: shifts, or Off for days with no shift. */
-  function shiftRow(e){return '<div class="tr wk-row" data-id="'+esc(e.id)+'"><span class="when"><b>'+fmtDayDMY(e.date)+'</b><span class="rg">'+esc(e.rego||'')+'</span></span><span class="am">'+money(e.take)+'</span><button type="button" class="wk-share" data-share="'+esc(e.id)+'">Share</button></div>';
+  function shiftRow(e){return '<div class="tr wk-row" data-id="'+esc(e.id)+'"><span class="when"><b>'+fmtDayDMY(e.date)+'</b><span class="rg">'+esc(e.rego||'')+'</span></span><span class="am">'+money(payOf(e))+(function(c){return c.cout>0?'<small>'+money(c.cout)+' carried on</small>':(c.cin>0?'<small>\u2212'+money(c.cin)+' carried in</small>':'')})(carryOf(e))+'</span><button type="button" class="wk-share" data-share="'+esc(e.id)+'">Share</button></div>';
   }
   var T=todayStr(),worked=0,off=0,html='';
   weekDays(base).forEach(function(ds){var dayRows=rows.filter(function(e){return e.date===ds});
@@ -7253,7 +7307,7 @@ function renderWeekly(){
 }
 $('#wkPrev').onclick=function(){wkOffset--;renderWeekly()};
 $('#wkNext').onclick=function(){wkOffset++;renderWeekly()};
-function weekData(){var base=weekStartOf(new Date());base.setDate(base.getDate()+wkOffset*7);var end=new Date(base);end.setDate(base.getDate()+6);var bs=iso(base),es=iso(end);var rows=entries.filter(function(e){return e.date>=bs&&e.date<=es}).sort(function(a,b){return a.date<b.date?-1:1});var tot=rows.reduce(function(a,b){return a+(Number(b.take)||0)},0);return{rows:rows,tot:tot,days:weekDays(base),label:fmtDMY(base)+' \u2013 '+fmtDMY(end),range:fmtDayDMY(base)+' \u2013 '+fmtDayDMY(end)}}
+function weekData(){var base=weekStartOf(new Date());base.setDate(base.getDate()+wkOffset*7);var end=new Date(base);end.setDate(base.getDate()+6);var bs=iso(base),es=iso(end);var rows=entries.filter(function(e){return e.date>=bs&&e.date<=es}).sort(function(a,b){return a.date<b.date?-1:1});var tot=rows.reduce(function(a,b){return a+payOf(b)},0);return{rows:rows,tot:tot,days:weekDays(base),label:fmtDMY(base)+' \u2013 '+fmtDMY(end),range:fmtDayDMY(base)+' \u2013 '+fmtDayDMY(end)}}
 function buildWeekImage(){return new Promise(function(res){try{
   var W=weekData(),dpr=2,pad=32,rowH=44,headH=70,colH=32,footH=58,WD=720;
   var T0=todayStr(),lines=[];W.days.forEach(function(ds){var r=W.rows.filter(function(e){return e.date===ds});if(r.length)r.forEach(function(e){lines.push({e:e})});else if(ds<=T0)lines.push({off:ds})});
@@ -7283,7 +7337,7 @@ function buildWeekImage(){return new Promise(function(res){try{
     x.fillStyle='#4B5563';
     x.fillText(e.rego||'\u2014',pad+248,y+20);
     x.fillStyle='#111827';x.font='700 15px system-ui,sans-serif';x.textAlign='right';
-    x.fillText(money(e.take),WD-pad,y+20);x.textAlign='left';
+    x.fillText(money(payOf(e)),WD-pad,y+20);x.textAlign='left';
     y+=rowH;
   });
   x.strokeStyle='#111827';x.beginPath();x.moveTo(pad,y+2);x.lineTo(WD-pad,y+2);x.stroke();
@@ -7374,7 +7428,9 @@ function entryShareText(e){
   var hail=sp.hail!=null?sp.hail:e.hail;
   if(e.levyMode==='amount'){if(entryLevy(e)>0)L.push('Levy: '+money(entryLevy(e)))}
   else if(hail!=null&&String(hail)!=='')L.push('Hail trips: '+hail);
-  L.push('*Take-home: '+money(e.take)+'*');
+  var cy=carryOf(e);if(cy.cin>0)L.push('Owed from '+carryFromTxt(cy.from)+': \u2212'+money(cy.cin));
+  L.push('*Take-home: '+money(payOf(e))+'*');
+  if(cy.cout>0)L.push('I hold '+money(cy.cout)+' for you \u2014 taking it off my next shift');
   L.push('Fareo \u00b7 '+fmtDMY(e.date));
   return L.join('\n');
 }
@@ -7405,7 +7461,7 @@ function renderShiftView(first){
   $('#svTitle').textContent=fmtDayLong(e.date);
   $('#svEyebrow').textContent='Shift · '+(e.rego||'no rego')+(e.manual?' · edited by hand':'');
   var same=entries.filter(function(x){return x.date===e.date});
-  $('#svRegos').innerHTML=same.length>1?same.map(function(x){return '<button type="button" class="'+(String(x.id)===String(e.id)?'on':'')+'" data-svid="'+x.id+'">'+esc(x.rego||'no rego')+' · '+money(x.take)+'</button>'}).join(''):'';
+  $('#svRegos').innerHTML=same.length>1?same.map(function(x){return '<button type="button" class="'+(String(x.id)===String(e.id)?'on':'')+'" data-svid="'+x.id+'">'+esc(x.rego||'no rego')+' · '+money(payOf(x))+'</button>'}).join(''):'';
   /* amounts */
   var eosL=(sp.eos||[]).map(nn).filter(function(v){return v>0});if(!eosL.length&&nn(e.eos)>0)eosL=[nn(e.eos)];
   var cashL=(sp.cash||[]).filter(function(c){return nn(c.amount)>0});if(!cashL.length&&nn(e.cash)>0)cashL=[{name:'Cash',amount:e.cash}];
@@ -7420,7 +7476,7 @@ function renderShiftView(first){
   var fuelI=e.fuelIPaid!=null?nn(e.fuelIPaid):svSum(fuelL.filter(function(f){return !f.opPaid}),function(f){return f.amount});
   var fuelOp=svSum(fuelL.filter(function(f){return f.opPaid}),function(f){return f.amount});
   /* hero */
-  body+='<div class="sv-hero"><div><small>Take-home</small><b class="tally" id="svTake">'+money(e.take)+'</b><span>paid by the operator'+(held>0?' · plus '+money(held)+' you already hold':'')+'</span></div></div>';
+  body+='<div class="sv-hero"><div><small>Take-home</small><b class="tally" id="svTake">'+money(payOf(e))+'</b><span>paid by the operator'+(held>0?' · plus '+money(held)+' you already hold':'')+'</span></div></div>';
   body+='<div class="sv-kpis"><div><small>Gross fares</small><b>'+money(gross)+'</b></div><div><small>Your share · '+pc+'%</small><b>'+money(share)+'</b></div><div><small>Hail · levy</small><b>'+hail+' · '+money(levy)+'</b></div></div>';
   /* income */
   var IC={eos:'🧾',cash:'💵',sq:'💳',acct:'🏢',fuel:'⛽',hail:'🚕',math:'🧮',pic:'📷',day:'📅'};
@@ -7440,7 +7496,11 @@ function renderShiftView(first){
   if(fuelI>0)m+=svRow('Fuel you paid','+'+money(fuelI),'reimbursed');
   if(fuelOp>0)m+=svRow('Fuel on operator’s card',''+money(fuelOp),'not added — operator paid','mut');
   if(Math.abs(diff)>=0.01)m+=svRow(e.manual?'Edited by hand':'Formula adjustments',(diff>0?'+':'−')+money(Math.abs(diff)),e.manual?'amount changed in Weekly':'custom pay types');
-  m+=svRow('Take-home',money(e.take),'what the operator pays you','tot');
+  var cyV=carryOf(e);
+  if(cyV.cin>0||cyV.cout>0)m+=svRow('This shift on its own',money(cyV.raw),cyV.raw<0?'you held more than your share':'before carry-over');
+  if(cyV.cin>0)m+=svRow('Owed from '+esc(carryFromTxt(cyV.from)),'\u2212'+money(cyV.cin),'carried from the operator\u2019s money you held');
+  if(cyV.cout>0)m+=svRow('Carried to next shift','+'+money(cyV.cout),'you hold it \u2014 comes off the next shift');
+  m+=svRow('Take-home',money(payOf(e)),'what the operator pays you','tot');
   if(levy>0)m+=svRow('Levy to remit',money(levy),(e.levyMode==='amount'?'Entered amount':hail+' hail trip'+(hail===1?'':'s')+' × '+money(levyRate()))+' · SRO','mut');
   body+=svSec(IC.math,'How the payout adds up',null,m,i++);
   /* photos */
@@ -7465,7 +7525,7 @@ document.addEventListener('click',function(e){var t=e.target,x;
   if(t.id==='svEdit'){var en2=entries.filter(function(q){return String(q.id)===String(svId)})[0];if(!en2)return;closeModal('svModal');loadEntryToCalc(en2);go('shift');setSub(1);toast('Loaded — adjust & save');return}
   if(t.id==='svQuick'){var id=svId;closeModal('svModal');setTimeout(function(){openEntry(id)},220);return}
   if(t.id==='svDelete'){var en3=entries.filter(function(q){return String(q.id)===String(svId)})[0];if(!en3)return;
-    ask('Delete this shift?',fmtDayLong(en3.date)+' · '+(en3.rego||'')+' · '+money(en3.take)+'. You can undo straight after.','Delete',function(){entries=entries.filter(function(q){return String(q.id)!==String(en3.id)});save('fareo_entries',entries);closeModal('svModal');renderWeekly();toast('Shift deleted')});return}
+    ask('Delete this shift?',fmtDayLong(en3.date)+' · '+(en3.rego||'')+' · '+money(payOf(en3))+'. You can undo straight after.','Delete',function(){entries=entries.filter(function(q){return String(q.id)!==String(en3.id)});save('fareo_entries',entries);closeModal('svModal');renderWeekly();toast('Shift deleted')});return}
 });
 (function(){var x0=0,y0=0,on=false;document.addEventListener('touchstart',function(e){on=!!(e.target.closest&&e.target.closest('#svBody'));if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
   document.addEventListener('touchend',function(e){if(!on)return;on=false;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)svGo(dx<0?1:-1)},{passive:true})})();
@@ -7531,7 +7591,7 @@ if($('#enSave'))$('#enSave').onclick=function(){var date=$('#enDate').value,rego
 if($('#enDelete'))$('#enDelete').onclick=function(){
   if(curEntryId==null)return;
   var e=entries.filter(function(x){return String(x.id)===String(curEntryId)})[0];
-  var body=e?(fmtDayLong(e.date)+' \u00b7 '+(e.rego||'')+' \u00b7 '+money(e.take)+'. This cannot be undone.'):'This cannot be undone.';
+  var body=e?(fmtDayLong(e.date)+' \u00b7 '+(e.rego||'')+' \u00b7 '+money(payOf(e))+'. This cannot be undone.'):'This cannot be undone.';
   ask('Delete this shift?',body,'Delete',function(){
     entries=entries.filter(function(x){return String(x.id)!==String(curEntryId)});
     save('fareo_entries',entries);closeModal('entryModal');renderWeekly();toast('Shift deleted');
@@ -7599,7 +7659,7 @@ function smartSuggest(){var base=suggestShiftDate();
     var y=yesterdayStr();if(base!==y&&!dayLogged(y).length)return y;var m=missedDay();if(m)return m}
   return base}
 var dwStart=null;
-function dayTake(ds){return dayLogged(ds).reduce(function(a,e){return a+(Number(e.take)||0)},0)}
+function dayTake(ds){return dayLogged(ds).reduce(function(a,e){return a+payOf(e)},0)}
 function renderDatePicker(){
   var quick=$('#dateQuick'),daysEl=$('#dwDays');if(!quick||!daysEl)return;
   var set=!!draft.dateSet,sel=set?draft.date:null,sug=smartSuggest(),T=todayStr(),Y=yesterdayStr(),miss=missedDay(),usual=usualWorkdays();
@@ -7630,7 +7690,7 @@ function renderDatePicker(){
     if(!set&&sug===Y&&suggestShiftDate()===Y)h='<span class="dh-ico">✦</span><span>Late finish? This shift probably started <b>yesterday</b>.</span>';
     else if(!set&&sug!==T&&dayLogged(T).length)h='<span class="dh-ico">✦</span><span>Today is already logged. <b>'+esc(friendlyDate(sug))+'</b> isn’t.</span><button type="button" class="dh-btn" data-d="'+sug+'">Use it</button>';
     else if(lg2.length){var same=lg2.filter(function(e){return e.rego&&e.rego===draft.rego&&String(e.id)!==String(draft._sourceEntryId)});
-      h='<span class="dh-ico warn">!</span><span>Already logged '+esc(fmtDayLong(sel))+': '+lg2.map(function(e){return esc(e.rego||'no rego')+' '+money(e.take)}).join(', ')+(same.length?'. Saving with <b>'+esc(draft.rego)+'</b> replaces it.':'.')+'</span>'}
+      h='<span class="dh-ico warn">!</span><span>Already logged '+esc(fmtDayLong(sel))+': '+lg2.map(function(e){return esc(e.rego||'no rego')+' '+money(payOf(e))}).join(', ')+(same.length?'. Saving with <b>'+esc(draft.rego)+'</b> replaces it.':'.')+'</span>'}
     hint.innerHTML=h;hint.className='date-hint'+(h?' show':'')+(lg2.length?' warn':'');}
 }
 function dwShift(n){if(!dwStart)return;var d=new Date(dwStart);d.setDate(d.getDate()+7*n);if(iso(d)>todayStr())return;dwStart=d;dwStart._for=draft.dateSet?draft.date:smartSuggest();var el=$('#dwDays');renderDatePicker();if(el){el.classList.remove('slide-l','slide-r');void el.offsetWidth;el.classList.add(n<0?'slide-r':'slide-l')}sfx('tap')}
@@ -7976,7 +8036,7 @@ function shiftFuelCostItems(es){
 var repFiltOn=false;
 function rangeAgg(){
   var es=entries.filter(function(e){return inRange(e.date)&&(!repFiltOn||passFilt(e))});
-  var inc=es.reduce(function(a,b){return a+(Number(b.take)||0)},0);
+  var inc=es.reduce(function(a,b){return a+payOf(b)},0);
   var gross=es.reduce(function(a,b){return a+(Number(b.gross)||0)},0);
   var share=es.reduce(function(a,b){return a+entryShare(b)},0);
   /* Tax-free cash/Square is left out of G1 (entrySales / entryGstBase), so 1A
@@ -8508,7 +8568,7 @@ function renderCyclePulse(a){
     for(var i=0;i<7;i++){
       var d=new Date(cyc.base);d.setDate(cyc.base.getDate()+i);
       var ds=iso(d);
-      var take=a.es.filter(function(e){return e.date===ds}).reduce(function(s,e){return s+(Number(e.take)||0)},0);
+      var take=a.es.filter(function(e){return e.date===ds}).reduce(function(s,e){return s+payOf(e)},0);
       var day=DAYS[d.getDay()].slice(0,2);
       html+='<div class="cyc-day'+(ds===today?' today':'')+(take?' has':'')+'"><small>'+day+'</small><b>'+(take?Math.round(take):'\u00b7')+'</b></div>';
     }
@@ -9395,7 +9455,7 @@ function shiftExport(){
   var cols=['Date','Day','Rego','Gross fares','EOS / EFTPOS','Cash','Square','Accounts','Runs','Other income','Driver share','Operator share','Fuel you paid','Fuel operator paid','Payout from operator','Hail trips','Levy','Taxable sales (G1 basis)','GST on sales (1/11)'];
   var T={};var rows=es.map(function(e){
     var g=Number(e.gross)||0,sh=entryShare(e),hail=Number(e.hail)||0,lev=entryLevy(e),g1=entrySales(e),gst=entryGstBase(e)/11;
-    var v={gross:g,eos:Number(e.eos)||0,cash:Number(e.cash)||0,square:Number(e.square)||0,acct:entryAccounts(e),runs:(Number(e.runs)||0)*RUN,other:customSum(e),share:sh,op:Math.max(0,g-sh),fi:fuelYouPaid(e),fo:fuelOpPaid(e),take:Number(e.take)||0,hail:hail,levy:lev,g1:g1,gst:gst};
+    var v={gross:g,eos:Number(e.eos)||0,cash:Number(e.cash)||0,square:Number(e.square)||0,acct:entryAccounts(e),runs:(Number(e.runs)||0)*RUN,other:customSum(e),share:sh,op:Math.max(0,g-sh),fi:fuelYouPaid(e),fo:fuelOpPaid(e),take:payOf(e),hail:hail,levy:lev,g1:g1,gst:gst};
     Object.keys(v).forEach(function(k){T[k]=(T[k]||0)+v[k]});
     return {e:e,v:v};
   });
@@ -9414,7 +9474,7 @@ $('#csvBtn').onclick=function(){
 };
 /* ---------- settings ---------- */
 function renderSettings(){try{updateWaUI()}catch(_){}try{renderProf()}catch(_){}
-  $('#setPct').value=settings.pct;$('#setLevy').value=settings.levy;if($('#setLevyMode'))$('#setLevyMode').value=levyByAmount()?'amount':'trips';levyModeUI();$('#setFuel').value=settings.fuel;if($('#setEftpos'))$('#setEftpos').value=eftOn()?'eftpos':'normal';eftUI();$('#setTheme').value=settings.theme;
+  $('#setPct').value=settings.pct;$('#setLevy').value=settings.levy;if($('#setLevyMode'))$('#setLevyMode').value=levyByAmount()?'amount':'trips';levyModeUI();$('#setFuel').value=settings.fuel;if($('#setEftpos'))$('#setEftpos').value=eftOn()?'eftpos':'normal';if($('#setCarry')){$('#setCarry').classList.toggle('on',carryOn());$('#setCarry').setAttribute('aria-checked',carryOn())}eftUI();$('#setTheme').value=settings.theme;
   $('#setGstBase').value=settings.gstBase;gstBaseUI();
   var stState=$('#setState');if(stState)stState.value=settings.state||'VIC';
   var stNav=$('#setNavApp');if(stNav)stNav.value=navPref();
@@ -9477,6 +9537,7 @@ if($('#setLevyMode'))$('#setLevyMode').onchange=function(){var was=levyByAmount(
   persist();levyModeUI();render();try{renderHailSum()}catch(_){}
   toast(levyByAmount()?'Levy: you\u2019ll enter a dollar amount each shift':'Levy: you\u2019ll enter hail trips each shift','success')};
 $('#setFuel').onchange=function(){settings.fuel=this.value;persist()};
+if($('#setCarry'))$('#setCarry').onclick=function(){settings.carryOwed=!carryOn();persist();this.classList.toggle('on',carryOn());this.setAttribute('aria-checked',carryOn());try{render();renderWeekly()}catch(_){}toast(carryOn()?'Money owed carries to the next shift':'Carry-over off');};
 if($('#setEftpos'))$('#setEftpos').onchange=function(){settings.eftpos=this.value==='eftpos';persist();eftUI();
   toast(eftOn()?'EFTPOS entry on: type 1250 for $12.50':'Normal entry: type amounts with a decimal point','success')};
 /* Fuel mode removed — always reimbursed */
@@ -12405,10 +12466,10 @@ function renderHub(){
   var base=weekStartOf(new Date()),end=new Date(base);end.setDate(base.getDate()+6);
   var bs=iso(base),es=iso(end);
   var rows=entries.filter(function(e){return e.date>=bs&&e.date<=es});
-  var tot=rows.reduce(function(a,b){return a+(Number(b.take)||0)},0);
+  var tot=rows.reduce(function(a,b){return a+payOf(b)},0);
   var gt=$('#glTake');if(gt)tally(gt,tot,{delay:hubTallyDelay});hubTallyDelay=0;
   var pb=new Date(base);pb.setDate(pb.getDate()-7);var pe=new Date(base);pe.setDate(pe.getDate()-1);var pbs=iso(pb),pes=iso(pe);
-  var prev=entries.filter(function(e){return e.date>=pbs&&e.date<=pes}).reduce(function(a,b){return a+(Number(b.take)||0)},0);
+  var prev=entries.filter(function(e){return e.date>=pbs&&e.date<=pes}).reduce(function(a,b){return a+payOf(b)},0);
   var gd=$('#glDelta');if(gd){var d=prev>0?(tot-prev)/prev:null;gd.className='delta'+(d==null?'':d>=0?' up':' down');gd.textContent=d==null?'First week':((d>=0?'\u25B2 ':'\u25BC ')+Math.abs(Math.round(d*100))+'% vs last')}
   var gs=$('#glShifts');if(gs)gs.textContent=rows.length?(rows.length+(rows.length===1?' shift':' shifts')):'No shifts yet';
   var cd=new Date(end);do{cd.setDate(cd.getDate()+1)}while(cd.getDay()!==settings.creditedDay);
@@ -12528,14 +12589,14 @@ function skNavSync(){
     var lk=false;try{lk=!!tabLocked(k)}catch(_){}b.classList.toggle('is-lock',lk)});
 }
 function skWeekTakes(n){var out=[],base=weekStartOf(new Date());for(var i=n-1;i>=0;i--){var a=new Date(base);a.setDate(a.getDate()-7*i);var b=new Date(a);b.setDate(a.getDate()+6);var as=iso(a),bs=iso(b);
-  out.push(entries.filter(function(e){return e.date>=as&&e.date<=bs}).reduce(function(s,e){return s+(Number(e.take)||0)},0))}return out}
+  out.push(entries.filter(function(e){return e.date>=as&&e.date<=bs}).reduce(function(s,e){return s+payOf(e)},0))}return out}
 function skTel(sat,html){var t=sat.querySelector('.sk-tel');if(!t){t=document.createElement('span');t.className='sk-tel';sat.appendChild(t)}if(t.innerHTML!==html)t.innerHTML=html}
 function skHubTel(){
   var core=$('#hubLog');
   if(core){
     var lbl=$('#hubLogLbl'),wrap=core.querySelector('.sk-core-txt');
     if(!wrap&&lbl){wrap=document.createElement('span');wrap.className='sk-core-txt';lbl.parentNode.insertBefore(wrap,lbl);wrap.appendChild(lbl);var sb=document.createElement('span');sb.className='sk-core-sub';wrap.appendChild(sb)}
-    var td=todayStr(),te=entries.filter(function(e){return e.date===td}),take=te.reduce(function(s,e){return s+(Number(e.take)||0)},0);
+    var td=todayStr(),te=entries.filter(function(e){return e.date===td}),take=te.reduce(function(s,e){return s+payOf(e)},0);
     var sub=core.querySelector('.sk-core-sub');if(sub)sub.textContent=te.length?'Today logged · '+money(take):'Start today’s shift';
     var fl=core.querySelector('.sk-flag');if(!fl){fl=document.createElement('span');fl.className='sk-flag';fl.setAttribute('aria-hidden','true');core.appendChild(fl)}
     fl.textContent=te.length?'LOGGED':'VACANT';fl.classList.toggle('is-done',!!te.length);
@@ -12659,7 +12720,7 @@ function latestEntry(){var l=null;entries.forEach(function(e){if(!l||e.date>l.da
 /* Short "what's in the form" line for the Clear all fields action. */
 function clearFieldsSummary(){var b=[];
   if(draft.dateSet&&draft.date)b.push(fmtDayLong(draft.date));
-  var t=takeT();if(eosT()>0||t)b.push(money(t)+' take-home');
+  var t=draftSettle().eff;if(eosT()>0||t)b.push(money(t)+' take-home');
   var ph=(eosReceipts||[]).length+(fuelReceipts||[]).length+Object.keys(acctRcpts||{}).length;if(ph)b.push(ph+' photo'+(ph===1?'':'s'));
   var ac=draft.accounts.filter(function(a){return nn(a.amount)>0}).length;if(ac)b.push(ac+' account job'+(ac===1?'':'s'));
   return b.length?b.join(' \u00b7 '):'everything entered so far'}
@@ -12670,14 +12731,14 @@ function hubItems(tab){
   if(tab==='shift'){it=[{t:'Log today’s shift',i:'car',fn:function(){go('shift');setTimeout(function(){setDraftDate(todayStr())},120)}},
     {t:'Log yesterday',s:fmtDayLong(yesterdayStr()),i:'cal',fn:function(){go('shift');setTimeout(function(){setDraftDate(yesterdayStr())},120)}},
     {t:'New booking',s:'Taxi booking reminder',i:'plus',fn:function(){openBooking(null)}}];
-    var le=latestEntry();if(le)it.push({t:'Preview last shift',s:fmtDayLong(le.date)+' · '+money(le.take),i:'eye',fn:function(){openShiftView(le.id)}});
+    var le=latestEntry();if(le)it.push({t:'Preview last shift',s:fmtDayLong(le.date)+' · '+money(payOf(le)),i:'eye',fn:function(){openShiftView(le.id)}});
     var open=draftHasOpenLog(draft)||(draft&&draft.dateSet);
     it.push({t:'Clear all fields',s:open?clearFieldsSummary():'Nothing entered yet',i:'del',danger:1,fn:function(){
       if(!(draftHasOpenLog(draft)||(draft&&draft.dateSet))){toast('Log shift is already empty');return}
       ask('Clear all fields?','Empties the shift you\u2019re logging'+(draft._edit?' (your saved shift in Weekly stays as it is)':'')+': '+clearFieldsSummary()+'. You can undo straight after.','Clear',function(){
         draft=freshDraft('');clearReceiptAttach();persist();rowInputs();render();if(curTab==='shift')setSub(1);sfx('pop');buzz(10);
       })}})}
-  if(tab==='weekly'){var l2=latestEntry();if(l2)it.push({t:'Preview last shift',s:fmtDayLong(l2.date)+' · '+money(l2.take),i:'eye',fn:function(){openShiftView(l2.id)}});
+  if(tab==='weekly'){var l2=latestEntry();if(l2)it.push({t:'Preview last shift',s:fmtDayLong(l2.date)+' · '+money(payOf(l2)),i:'eye',fn:function(){openShiftView(l2.id)}});
     it.push({t:'Add a past shift',s:'Enter a total by hand',i:'plus',fn:function(){go('weekly');setTimeout(openAddEntry,150)}})}
   if(tab==='reports')it.push({t:'Receipts & EOS archive',i:'box',fn:openArchive});
   if(tab==='runs')it.push({t:'Add client',i:'plus',fn:function(){go('runs');setTimeout(function(){openClient(null)},150)}});
@@ -12690,7 +12751,7 @@ var HOLD=[
   {sel:'#homeBtn',get:function(){return {eb:'Jump to',t:'Go anywhere',items:Object.keys(TAB_NAMES).filter(function(k){return k!==curTab}).map(function(k){return {t:TAB_NAMES[k][0],i:TAB_NAMES[k][1],fn:function(){go(k)}}})}}},
   {sel:'[data-hub]',get:function(el){var tab=el.dataset.hub;if(!TAB_NAMES[tab])return null;return {t:TAB_NAMES[tab][0],items:hubItems(tab)}}},
   {sel:'#wkRows .wk-row',get:function(el){var id=el.dataset.id,e=holdEntry(id);if(!e)return null;
-    return {eb:'Shift',t:fmtDayLong(e.date)+' · '+money(e.take),s:e.rego||'',items:[
+    return {eb:'Shift',t:fmtDayLong(e.date)+' · '+money(payOf(e)),s:e.rego||'',items:[
       {t:'Preview',s:'Everything logged for this shift',i:'eye',fn:function(){openShiftView(id)}},
       {t:'Edit shift',s:'Load it into Log shift',i:'edit',fn:function(){holdSv(id,'svEdit')}},
       {t:'Quick edit amount',i:'cash',fn:function(){openEntry(id)}},
@@ -12848,7 +12909,7 @@ async function waShareShift(){
   saveShift(true);
 }
 function waWeekText(){var W=weekData();if(!W.rows.length)return '';
-  return [W.label].concat(W.rows.map(function(e){return fmtDayLong(e.date)+' — '+money(e.take)+(e.rego?' ('+e.rego+')':'')})).concat(['Total '+money(W.tot)]).join('\n')}
+  return [W.label].concat(W.rows.map(function(e){return fmtDayLong(e.date)+' — '+money(payOf(e))+(e.rego?' ('+e.rego+')':'')})).concat(['Total '+money(W.tot)]).join('\n')}
 if($('#waShift'))$('#waShift').onclick=waShareShift;
 if($('#waWeek'))$('#waWeek').onclick=function(){var t=waWeekText();if(!t){toast('No shifts this week to send');return}waOpen(t)};
 if($('#waSummary'))$('#waSummary').onclick=function(){waOpen(summaryText(curSummaryMode))};
