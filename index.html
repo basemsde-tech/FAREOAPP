@@ -3050,6 +3050,13 @@ html[data-accent] .modal.show .sheet{animation:inkSheet .42s var(--spr) both}
 .ws-carry{margin:10px 0 0;font-size:12.5px;font-weight:600;color:var(--hail);background:var(--hail-bg);border-radius:10px;padding:7px 10px}
 #wkBadge:empty{display:none}
 html[data-accent] #wkBadge .badge.st-cur{display:none}
+.job-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.job-chip{display:inline-flex;align-items:center;gap:7px;border:1px dashed var(--bd2);background:transparent;color:var(--head);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:650;cursor:pointer;transition:transform .15s var(--spr,ease),background .2s,border-color .2s}
+.job-chip:active{transform:scale(.94)}
+.job-chip.has{border-style:solid;border-color:var(--head)}
+.job-chip i{font:700 11px/1 var(--mono);font-style:normal;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;display:grid;place-items:center;background:var(--head);color:var(--pg)}
+.mini.job-new{animation:jobNew .7s var(--ez,ease)}
+@keyframes jobNew{0%{background:var(--accent-dim)}100%{background:transparent}}
 </style>
 </head>
 <body>
@@ -3141,7 +3148,7 @@ html[data-accent] #wkBadge .badge.st-cur{display:none}
       <div class="card tx-fuel shift-field" data-field="fuel"><h5 class="sf-h5"><button type="button" class="sf-grip" aria-label="Drag to reorder" title="Drag to reorder"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></button><span class="dot" style="background:var(--fuel-fill)"></span>Fuel <span id="fuelReqBadge" class="danger" style="font-size:10px;margin-left:auto;display:none">required</span><span class="help" data-help="Required when a fuel receipt is attached. Tick Paid by operator for operator card fuel." aria-label="Help">?</span><span class="sub-amt" id="fuelSub">$0</span></h5>
         <div id="fuelRows"></div><button class="add" id="addFuel">+ Add Fuel Fill-up</button></div>
       <div class="card tx-cash shift-field" data-field="cash"><h5 class="sf-h5"><button type="button" class="sf-grip" aria-label="Drag to reorder" title="Drag to reorder"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></button><span class="dot" style="background:var(--levy)"></span>Cash Fares<span class="help" data-help="Cash you collected. It stays in take-home. When Cash &amp; Square tax-free is on, it is not taxable income — left out of G1 and 1A." aria-label="Help">?</span><span class="sub-amt" id="cashSub">$0</span></h5>
-        <div id="cashRows"></div><button class="add" id="addCash">+ Add Cash Payer</button></div>
+        <div id="cashRows"></div><div class="job-chips" id="jobChips" role="group" aria-label="Add a job type"></div><button class="add" id="addCash">+ Add Cash Payer</button></div>
       <div class="card tx-square shift-field" data-field="square"><h5 class="sf-h5"><button type="button" class="sf-grip" aria-label="Drag to reorder" title="Drag to reorder"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></button><span class="dot" style="background:var(--acct)"></span>Square Payments<span class="help" data-help="Taken on your own Square reader. You hold the money, like cash. When Cash &amp; Square tax-free is on, it is not taxable income — left out of G1 and 1A." aria-label="Help">?</span><span class="sub-amt" id="squareSub">$0</span></h5>
         <div id="squareRows"></div><button class="add" id="addSquare">+ Add Square Payer</button></div>
       <div class="card tx-runs shift-field" data-field="runs"><h5 class="sf-h5"><button type="button" class="sf-grip" aria-label="Drag to reorder" title="Drag to reorder"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></button><span class="dot" style="background:var(--hail-fill)"></span>Run Passengers<span class="help" data-help="Passengers on your fixed-price runs, $5 each. Enter the morning run and the afternoon run separately; Fareo adds them up and only the total shows in your summary and shared message." aria-label="Help">?</span><span class="sub-amt" id="runsSub">$0</span></h5>
@@ -4309,8 +4316,11 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='18.1';
+var APP_VERSION='18.2';
 var CHANGELOG=[
+  {v:'18.2',date:'December 30, 2026',notes:[
+    ['UI/UX','Reports now leads with Paid to you: what the operator pays you for the period (cash and Square you kept are left out, carry-overs included, no tax taken off). The 8-week chart and per shift use the same figure.'],
+    ['Feature','Quick job types for cash fares: tap + Airport job, + Maxi job or + Regular job and a cash line is added already named and numbered (Airport job 1, Airport job 2\u2026), ready for the amount. Delete one and the rest renumber. Typing \u201cair\u201d suggests Airport job too, and the cash tracker adds up each job type together.']]},
   {v:'18.1',date:'December 30, 2026',notes:[
     ['Feature','Cash names finish themselves: type \u201cRo\u201d and Rodney appears faded \u2014 tap the name or the small tick to use it (space still works).'],
     ['Feature','A better cash tracker in Reports: who paid you cash and how much, your biggest cash fare, cash as a share of your fares, and a banking history.'],
@@ -6307,6 +6317,7 @@ function rowInputs(){
   $('#eosRows').innerHTML=draft.eos.map(function(v,i){return '<div class="two" style="grid-template-columns:1fr 34px"><input type="number" min="0" inputmode="decimal" data-eos="'+i+'" value="'+esc(v||'')+'" placeholder="EOS '+(i+1)+'"><button class="x" data-deos="'+i+'">&times;</button></div>'}).join('');
   var hailEl=$('#hail');if(hailEl)hailEl.value=draft.hail==null||draft.hail===''?'':draft.hail;
   $('#cashRows').innerHTML=draft.cash.map(function(r,i){return '<div class="mini"><div class="gh-wrap"><input data-cn="'+i+'" autocomplete="off" autocapitalize="words" spellcheck="false" value="'+esc(r.name||'')+'" placeholder="Payer"><span class="gh" aria-hidden="true"><span class="gh-t"></span><mark class="gh-r"></mark></span><button type="button" class="gh-ok" tabindex="-1" aria-label="Use suggested name" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><input type="number" min="0" inputmode="decimal" data-ca="'+i+'" value="'+esc(r.amount||'')+'" placeholder="Amount"><button class="x" data-dc="'+i+'">&times;</button></div>'}).join('');
+  try{renderJobChips()}catch(_){}
   $('#squareRows').innerHTML=draft.square.map(function(r,i){return '<div class="mini"><input data-sn="'+i+'"'+LA+' value="'+esc(r.name||'')+'" placeholder="Payer"><input type="number" min="0" inputmode="decimal" data-sa="'+i+'" value="'+esc(r.amount||'')+'" placeholder="Amount"><button class="x" data-ds="'+i+'">&times;</button></div>'}).join('');
   renderAcctRows();
   /* Custom pay-type cards — each is its own reorderable field (order only; maths unchanged) */
@@ -6553,7 +6564,7 @@ document.addEventListener('click',function(e){
     var had=(d.deos!=null&&nn(draft.eos[d.deos])>0)||(d.dc!=null&&rowHas(draft.cash[d.dc]))||(d.ds!=null&&rowHas(draft.square[d.ds]))||(d.da!=null&&rowHas(draft.accounts[d.da]))||(d.df!=null&&rowHas(draft.fuel[d.df]));
     if(had){var xSnap=snapState();setTimeout(function(){offerUndo(xSnap,'Line removed')},0)}
     if(d.deos!=null){draft.eos.splice(d.deos,1);if(!draft.eos.length)draft.eos=['']}
-    if(d.dc!=null){draft.cash.splice(d.dc,1);if(!draft.cash.length)draft.cash=[{name:'',amount:0}]}
+    if(d.dc!=null){draft.cash.splice(d.dc,1);if(!draft.cash.length)draft.cash=[{name:'',amount:0}];try{jobRenumber()}catch(_){}}
     if(d.ds!=null){draft.square.splice(d.ds,1);if(!draft.square.length)draft.square=[{name:'',amount:0}]}
     if(d.da!=null){var gone=draft.accounts[d.da];if(gone&&gone.id)acctRcDrop(gone.id);draft.accounts.splice(d.da,1)}
     if(d.df!=null){draft.fuel.splice(d.df,1);if(!draft.fuel.length)draft.fuel=[{amount:0,type:settings.fuel,opPaid:false}]}
@@ -6903,9 +6914,10 @@ $$('.rp-in').forEach(function(i){i.addEventListener('keydown',function(e){if(e.k
    the box; space fills it in (backspace straight after gives back your text + the space). */
 var ghState={el:null,sug:null,typed:'',undo:null};
 function ghNames(){var R={};
-  entries.forEach(function(e){var c=(e.snap&&e.snap.cash)||[];c.forEach(function(r){var n=String(r&&r.name||'').trim();if(!n)return;var k=n.toLowerCase(),o=R[k]||(R[k]={n:n,c:0,last:''});o.c++;if(String(e.date)>=o.last){o.last=String(e.date);o.n=n}})});
-  (draft.cash||[]).forEach(function(r){var n=String(r&&r.name||'').trim();if(n){var k=n.toLowerCase();if(!R[k])R[k]={n:n,c:0,last:''}}});
-  (names||[]).forEach(function(n){n=String(n||'').trim();var k=n.toLowerCase();if(k&&!R[k])R[k]={n:n,c:0,last:''}});
+  entries.forEach(function(e){var c=(e.snap&&e.snap.cash)||[];c.forEach(function(r){var n=String(r&&r.name||'').trim();if(!n)return;var jb=jobBase(n);if(jb)n=jb;var k=n.toLowerCase(),o=R[k]||(R[k]={n:n,c:0,last:''});o.c++;if(String(e.date)>=o.last){o.last=String(e.date);o.n=n}})});
+  (draft.cash||[]).forEach(function(r){var n=String(r&&r.name||'').trim();if(n&&!jobBase(n)){var k=n.toLowerCase();if(!R[k])R[k]={n:n,c:0,last:''}}});
+  (names||[]).forEach(function(n){n=String(n||'').trim();if(jobBase(n))return;var k=n.toLowerCase();if(k&&!R[k])R[k]={n:n,c:0,last:''}});
+  jobTypes().forEach(function(t){var k=t.toLowerCase();if(!R[k])R[k]={n:t,c:0,last:''}});
   return R}
 var ghCache=null;
 function ghSuggest(typed){if(!settings.autocomplete)return null;var t=String(typed||'');if(!t.trim())return null;
@@ -6924,7 +6936,9 @@ function ghPaint(el){var w=el.parentNode,g=w&&w.querySelector('.gh');if(!g)retur
 function ghAccept(el){if(!ghState.sug||ghState.el!==el)return false;var typed=el.value,full=ghState.sug;
   el.value=full;try{el.setSelectionRange(full.length,full.length)}catch(_){}
   ghState.undo={el:el,typed:typed,full:full};ghState.sug=null;
-  el.dispatchEvent(new Event('input',{bubbles:true}));var g=el.parentNode.querySelector('.gh');if(g)g.classList.remove('on');var okb=el.parentNode.querySelector('.gh-ok');if(okb)okb.hidden=true;el.parentNode.classList.remove('gh-has');try{sfx('accept')}catch(_){}
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+  if(jobBase(el.value)&&jobRenumber()){var ci=Number(el.dataset.cn);el.value=draft.cash[ci].name;render();try{renderJobChips()}catch(_){}}
+  var g=el.parentNode.querySelector('.gh');if(g)g.classList.remove('on');var okb=el.parentNode.querySelector('.gh-ok');if(okb)okb.hidden=true;el.parentNode.classList.remove('gh-has');try{sfx('accept')}catch(_){}
   el.classList.remove('gh-pop');void el.offsetWidth;el.classList.add('gh-pop');buzz(6);return true}
 function isGhInput(el){return el&&el.tagName==='INPUT'&&el.dataset&&el.dataset.cn!=null}
 document.addEventListener('focusin',function(e){if(isGhInput(e.target)){ghCache=null;ghState.undo=null;ghPaint(e.target)}});
@@ -7007,7 +7021,7 @@ function renderCash(){var card=$('#cashCard');if(!card)return;
   $('#ccBankTxt').textContent=bd?'Last banked '+fmtDayLong(bd):'Not marked as banked yet';
   /* who pays cash, how much, and how it compares */
   var P={},big=null,cashShifts=0,gross=0;es.forEach(function(e){cashShifts++;gross+=nn(e.gross);var rs=(e.snap&&e.snap.cash)||[];if(!rs.length)rs=[{name:'',amount:nn(e.cash)}];
-    rs.forEach(function(r){var amt=nn(r&&r.amount);if(!(amt>0))return;var nm=String(r.name||'').trim()||'No name',k=nm.toLowerCase(),o=P[k]||(P[k]={n:nm,a:0,c:0,last:''});o.a+=amt;o.c++;if(e.date>=o.last)o.last=e.date;if(!big||amt>big.a)big={a:amt,n:nm,d:e.date}})});
+    rs.forEach(function(r){var amt=nn(r&&r.amount);if(!(amt>0))return;var nm=String(r.name||'').trim()||'No name';nm=jobBase(nm)||nm;var k=nm.toLowerCase(),o=P[k]||(P[k]={n:nm,a:0,c:0,last:''});o.a+=amt;o.c++;if(e.date>=o.last)o.last=e.date;if(!big||amt>big.a)big={a:amt,n:nm,d:e.date}})});
   var allGross=withFilt(rangeAgg),pctCash=mode==='range'&&allGross&&allGross.gross>0?tot/allGross.gross*100:null;
   var stats=[['Per shift',cashShifts?money(tot/cashShifts):'\u2014'],['Biggest fare',big?money(big.a):'\u2014'],[pctCash!=null?'Of your fares':'Shifts with cash',pctCash!=null?Math.round(pctCash)+'%':String(cashShifts)]];
   $('#ccStats').innerHTML=tot>0?stats.map(function(q,i){return '<div class="cc-st" style="--i:'+i+'"><small>'+q[0]+'</small><b>'+esc(q[1])+'</b></div>'}).join(''):'';
@@ -8975,7 +8989,7 @@ document.addEventListener('click',function(e){var t=e.target,x;
 /* ---------- Overview ---------- */
 function ovWeekShares(){var out=[],base=weekStartOf(new Date());
   for(var k=7;k>=0;k--){var s0=new Date(base);s0.setDate(base.getDate()-7*k);var e0=new Date(s0);e0.setDate(s0.getDate()+6);var fs=iso(s0),ts=iso(e0),sum=0,n=0;
-    entries.forEach(function(e){if(e.date>=fs&&e.date<=ts&&(!filtActive()||passFilt(e))){sum+=entryWeeklyBasis(e);n++}});out.push({from:fs,to:ts,share:sum,n:n})}
+    entries.forEach(function(e){if(e.date>=fs&&e.date<=ts&&(!filtActive()||passFilt(e))){sum+=payOf(e);n++}});out.push({from:fs,to:ts,share:sum,n:n})}
   return out}
 function renderOverview(){var card=$('#ovCard');if(!card)return;
   var fon=filtActive(),a=withFilt(rangeAgg);
@@ -8985,16 +8999,16 @@ function renderOverview(){var card=$('#ovCard');if(!card)return;
   card.classList.toggle('filtered',fon);
   $('#ovRange').textContent=fmtDMY(repRange.from)+' – '+fmtDMY(repRange.to);
   $('#ovShifts').textContent=x.shifts+(x.shifts===1?' shift':' shifts');
-  var earned=(a.es||[]).reduce(function(s2,e){return s2+entryWeeklyBasis(e)},0),heldShare=Math.max(0,x.share-earned);
-  $('#ovKeptLbl').textContent='Earned \u00b7 cash & Square not included';
+  var earned=(a.es||[]).reduce(function(s2,e){return s2+payOf(e)},0),heldShare=(a.es||[]).reduce(function(s2,e){return s2+Math.max(0,entryShare(e)-entryWeeklyBasis(e))},0);
+  $('#ovKeptLbl').textContent='Paid to you \u00b7 before tax';
   var wd=function(v){return (v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-AU')};
   tally($('#ovKept'),earned,{delay:dl});tally($('#ovShare'),heldShare,{delay:dl+50,fmt:wd});tally($('#ovGross'),x.shifts?earned/x.shifts:0,{delay:dl+100,fmt:wd});tally($('#ovSet'),x.setAside,{delay:dl+150,fmt:wd});
-  $('#ovGrossSub').textContent='earned';
-  $('#ovShareSub').textContent='not in Earned';
+  $('#ovGrossSub').textContent='paid to you';
+  $('#ovShareSub').textContent='you kept on the day';
   $('#ovSetSub').textContent='GST + tax';
   /* vs the previous equal-length range */
   var dEl=$('#ovDelta'),pr=repRange.name==='All Time'?null:prevRangeOf(repRange.from,repRange.to);
-  if(dEl){if(pr){var pa=withFilt(function(){return aggBetween(pr[0],pr[1])});if(fon)pa=Object.assign({},pa,{expDed:0,expCred:0,fuelManualDed:0,fuelManualCred:0,oneB:(pa.fuelShiftCred||0)});var px=execFigures(pa),pEarn=(pa.es||[]).reduce(function(s3,e){return s3+entryWeeklyBasis(e)},0),dv=earned-pEarn;
+  if(dEl){if(pr){var pa=withFilt(function(){return aggBetween(pr[0],pr[1])});if(fon)pa=Object.assign({},pa,{expDed:0,expCred:0,fuelManualDed:0,fuelManualCred:0,oneB:(pa.fuelShiftCred||0)});var px=execFigures(pa),pEarn=(pa.es||[]).reduce(function(s3,e){return s3+payOf(e)},0),dv=earned-pEarn;
       dEl.className='ov-delta '+(Math.abs(dv)<0.5?'flat':dv>0?'up':'down');dEl.textContent=px.shifts?((dv>=0?'▲ ':'▼ ')+money(Math.abs(dv))+' vs last '+(repRange.name==='Fin Year'?'year':repRange.name==='Quarter'?'quarter':repRange.name==='Pay Week'||repRange.name==='This Week'?'week':'period')):'';if(!px.shifts)dEl.className='ov-delta'}else{dEl.textContent='';dEl.className='ov-delta'}}
   /* where each fare dollar goes */
   var segs=[['Levy',x.levy,'var(--hail)'],['GST',Math.max(0,x.gstNet),'var(--ov-gst)'],['Costs',x.costs,'var(--fuel)'],['Tax',x.tax,'var(--ov-tax)'],['Kept',Math.max(0,x.kept),'var(--accent)']].filter(function(g){return g[1]>0.004});
@@ -9078,7 +9092,7 @@ function repMoreSums(){
    be hidden from Customise, and "one at a time" keeps a single card open.
    Stored in settings.repUI so it comes back with a backup. */
 var REP_CARDS=[
-  {id:'ovCard',name:'Overview',head:'.ov-head',peek:function(){return 'Earned '+txt('#ovKept')+' \u00b7 '+txt('#ovShifts')}},
+  {id:'ovCard',name:'Overview',head:'.ov-head',peek:function(){return 'Paid '+txt('#ovKept')+' \u00b7 '+txt('#ovShifts')}},
   {id:'cashCard',name:'Cash on hand',head:'.cc-head',peek:function(){return 'Holding '+txt('#ccAmt')+' \u00b7 '+txt('#ccCount')}},
   {id:'taxEngCard',name:'Tax & BAS engine',head:'.te-head',peek:function(){return 'Put aside '+txt('#teSet')+' \u00b7 '+txt('#teQ')}},
   {id:'taxCard',name:'Costs & deductions',head:'.ph-head',peek:function(){var t=txt('#taxRangeLbl');return t||'No costs yet'}},
@@ -12263,6 +12277,23 @@ function calcFx(amount,sub){
       if(k<1)el._raf=requestAnimationFrame(step);else{b.textContent=money(amount);el.classList.add('done');sp.textContent=sub||'Saved';try{sfx(/carried on/.test(sub||'')?'carry':'success');buzz([10,40,14])}catch(_){}}})(t0);
     el._t2=setTimeout(function(){el.classList.remove('on');el._t3=setTimeout(function(){el.classList.remove('done')},250)},countMs+1100)},calcMs);
 }
+
+/* ---------- quick job types for cash fares, numbered automatically ---------- */
+var JOB_TYPES=['Airport job','Maxi job','Regular job'];
+function jobTypes(){return Array.isArray(settings.jobTypes)&&settings.jobTypes.length?settings.jobTypes:JOB_TYPES}
+function jobBase(n){n=String(n||'').trim();if(!n)return null;var L=jobTypes();for(var i=0;i<L.length;i++){var re=new RegExp('^'+L[i].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:\\s*#?\\d+)?$','i');if(re.test(n))return L[i]}return null}
+function jobRenumber(){var cnt={},changed=false;(draft.cash||[]).forEach(function(r){var b=r&&jobBase(r.name);if(!b)return;cnt[b]=(cnt[b]||0)+1;var nm=b+' '+cnt[b];if(r.name!==nm){r.name=nm;changed=true}});return changed}
+function renderJobChips(){var box=$('#jobChips');if(!box)return;var cnt={};(draft.cash||[]).forEach(function(r){var b=r&&jobBase(r.name);if(b)cnt[b]=(cnt[b]||0)+1});
+  box.innerHTML=jobTypes().map(function(t){var n=cnt[t]||0;return '<button type="button" class="job-chip'+(n?' has':'')+'" data-job="'+esc(t)+'">+ '+esc(t)+(n?'<i>'+n+'</i>':'')+'</button>'}).join('')}
+function addJob(base){
+  jobRenumber();var n=(draft.cash||[]).filter(function(r){return jobBase(r.name)===base}).length+1,row={name:base+' '+n,amount:0};
+  var idx=-1;(draft.cash||[]).some(function(r,i){if(!String(r.name||'').trim()&&!(nn(r.amount)>0)){idx=i;return true}return false});
+  if(idx>=0)draft.cash[idx]=row;else{draft.cash.push(row);idx=draft.cash.length-1}
+  rowInputs();render();try{sfx('pop');buzz(6)}catch(_){}
+  setTimeout(function(){var a=$('#cashRows [data-ca="'+idx+'"]');if(a){try{a.focus()}catch(_){}var m=a.closest('.mini');if(m){m.classList.add('job-new');setTimeout(function(){m.classList.remove('job-new')},700)}}},40);
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#jobChips [data-job]');if(!b)return;addJob(b.dataset.job)});
+document.addEventListener('change',function(e){var d=e.target.dataset;if(d&&d.cn!=null&&jobBase(e.target.value)){if(jobRenumber()){rowInputs();render()}else renderJobChips()}});
 /* ---------- update popup ---------- */
 var updReg=null,updShown=false;
 /* ---------- update flow: progress → reload → celebration ---------- */
