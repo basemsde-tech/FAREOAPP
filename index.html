@@ -3047,6 +3047,11 @@ html[data-accent] .modal.show .sheet{animation:inkSheet .42s var(--spr) both}
 .ws-chips small{display:block;font:600 9.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .ws-chips b{display:block;margin-top:4px;font:700 17px/1 var(--f-disp,Georgia,serif);letter-spacing:-.02em;color:var(--head);font-variant-numeric:lining-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ws-chips i{display:block;font:500 10px/1.2 var(--mono);font-style:normal;color:var(--accent);margin-top:3px}
+.ws-made{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px;padding:9px 12px;border:1px solid var(--bd2);border-radius:12px}
+.ws-made span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ws-made small{font:600 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ws-made i{font-style:normal;font-size:12px;color:var(--mut)}
+.ws-made b{font-family:var(--f-disp,inherit);font-size:21px;font-weight:600;color:var(--head);white-space:nowrap}
 .ws-carry{margin:10px 0 0;font-size:12.5px;font-weight:600;color:var(--hail);background:var(--hail-bg);border-radius:10px;padding:7px 10px}
 #wkBadge:empty{display:none}
 html[data-accent] #wkBadge .badge.st-cur{display:none}
@@ -4316,8 +4321,10 @@ var RUN=5, RATE=1.20;
    Single source of truth. APP_VERSION drives the UI; add a new entry at the TOP
    of CHANGELOG for every release. `tag` values: Feature, UI/UX, Integration,
    Bug Fix, Maintenance, Tax. */
-var APP_VERSION='18.2';
+var APP_VERSION='18.3';
 var CHANGELOG=[
+  {v:'18.3',date:'January 1, 2027',notes:[
+    ['Feature','Weekly: a small \u201cMade this week\u201d line in the summary shows your full share for the week with the cash and Square you kept included. It is only a preview and changes no totals or settlement.']]},
   {v:'18.2',date:'December 30, 2026',notes:[
     ['UI/UX','Reports now leads with Paid to you: what the operator pays you for the period (cash and Square you kept are left out, carry-overs included, no tax taken off). The 8-week chart and per shift use the same figure.'],
     ['Feature','Quick job types for cash fares: tap + Airport job, + Maxi job or + Regular job and a cash line is added already named and numbered (Airport job 1, Airport job 2\u2026), ready for the amount. Delete one and the rest renumber. Typing \u201cair\u201d suggests Airport job too, and the cash tracker adds up each job type together.']]},
@@ -7359,10 +7366,12 @@ function renderWkSum(base,rows,tot){
   var pace=pc==null?(tot>0?'First week logged':'Nothing logged yet'):(diff>=0?'\u25B2 ':'\u25BC ')+money(Math.abs(diff))+' vs last week';
   var pay=new Date(base);var cd=Number(settings.creditedDay);pay.setDate(base.getDate()+7);while(pay.getDay()!==cd)pay.setDate(pay.getDate()+1);
   var dTo=Math.round((asDate(iso(pay))-asDate(T))/864e5),payTxt=dTo>1?'in '+dTo+' days':(dTo===1?'tomorrow':(dTo===0?'today':'paid'));
+  var made=rows.reduce(function(a,e){return a+entryShare(e)},0),held=rows.reduce(function(a,e){return a+entryHeldOf(e)},0);
   var shifts=rows.length,avg=shifts?tot/shifts:0,ch=carryChain(),carry=isCur&&ch.end>0?ch.end:0;
   var bars=days.map(function(ds,i){var v=per[i],off=isDayOff(ds),fut=ds>T,cls='wb'+(ds===T?' today':'')+(v>0?' on':'')+(off?' off':'')+(fut?' fut':'');
     return '<div class="'+cls+'" style="--h:'+(v>0?Math.max(10,v/mx*100):0).toFixed(1)+'%;--i:'+i+'" title="'+esc(fmtDayDMY(ds))+(v?': '+money(v):'')+'"><i></i><small>'+DOW[asDate(ds).getDay()]+'</small></div>'}).join('');
   el.innerHTML='<div class="ws-top"><div class="ws-l"><small>'+(isCur?'This week so far':'Week total')+'</small><b>'+money(tot)+'</b><span class="ws-pace '+(pc==null?'':diff>=0?'up':'down')+'" title="'+(isCur?'Compared with the same days last week':'Compared with last week')+'">'+esc(pace)+'</span></div><div class="ws-bars">'+bars+'</div></div>'
+    +(shifts?'<div class="ws-made" id="wsMade"><span><small>Made '+(isCur?'this week':'that week')+'</small><i>incl. '+esc(money(held))+' cash &amp; Square</i></span><b>'+money(made)+'</b></div>':'')
     +'<div class="ws-chips"><span><small>Shifts</small><b>'+shifts+'</b></span><span><small>Per shift</small><b>'+(shifts?money(avg):'\u2014')+'</b></span><span><small>Payday</small><b>'+esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][pay.getDay()]+' '+pay.getDate())+'</b><i>'+payTxt+'</i></span></div>'
     +(carry?'<p class="ws-carry">\u21aa '+money(carry)+' you hold comes off your next shift</p>':'');
 }
