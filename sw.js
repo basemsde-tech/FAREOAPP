@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fareo-v18.3';
+const CACHE_NAME = 'fareo-v18.4';
 const ROLLBACK_CACHE = 'fareo-rollback';
 const META_CACHE = 'fareo-meta';
 
@@ -10,13 +10,13 @@ const ASSETS = [
   './index.html',
   './404.html',
   './manifest.webmanifest',
-  './icon-192-v170.png',
-  './icon-512-v170.png',
-  './icon-maskable-192-v170.png',
-  './icon-maskable-512-v170.png',
-  './favicon-64-v170.png',
-  './apple-touch-icon-v170.png',
-  './logo-96-v170.png'
+  './icon-192-v184.png',
+  './icon-512-v184.png',
+  './icon-maskable-192-v184.png',
+  './icon-maskable-512-v184.png',
+  './favicon-64-v184.png',
+  './apple-touch-icon-v184.png',
+  './logo-96-v184.png'
 ];
 
 async function copyCache(fromName, toName) {
